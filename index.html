@@ -1,11 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-palette="teal">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dr. Sripati Jana — Academic Profile</title>
   <meta name="description" content="Dr. Sripati Jana — Scientist at EPFL working on asymmetric catalysis, organic synthesis, photochemistry and computational chemistry.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    (function () {
+      var p = localStorage.getItem('sj_palette') || 'teal';
+      document.documentElement.setAttribute('data-palette', p);
+    })();
+  </script>
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css" />
@@ -26,11 +32,13 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </nav>
 
-  <!-- Cover banner -->
-  <div class="home-cover">
-    <img src="cover.jpg" alt="" role="presentation" />
+  <!-- Cover banner with subtle Ken Burns + interactive constellation -->
+  <div class="home-cover" id="home-cover">
+    <img src="cover.jpg" alt="" role="presentation" id="cover-img" />
+    <canvas class="cover-canvas" id="cover-canvas" aria-hidden="true"></canvas>
   </div>
 
   <!-- Two-column content area -->
@@ -52,13 +60,13 @@
             catalysis, and computational chemistry. My work advances mechanism-guided
             reaction development, integrating experiment and theory to address complex
             synthetic challenges. I currently pursue this research at EPFL in the group
-            of Prof. Nicolai Cramer, following doctoral studies with Prof. René M.
+            of Prof. Nicolai Cramer, following doctoral studies with Prof. Ren&eacute; M.
             Koenigs at RWTH Aachen University.
           </p>
           <div class="contact-links">
             <a href="mailto:sripati.jana@epfl.ch"><i class="fas fa-envelope"></i> sripati.jana@epfl.ch</a>
             <a href="https://orcid.org/0000-0001-7155-8384" target="_blank" rel="noopener"><i class="ai ai-orcid"></i> ORCID</a>
-            <a href="https://scholar.google.com/citations?user=dK_K_C8AAAAJ&hl=en" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i> Google Scholar</a>
+            <a href="https://scholar.google.com/citations?user=dK_K_C8AAAAJ&amp;hl=en" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i> Google Scholar</a>
             <a href="https://www.linkedin.com/in/dr-sripati-jana123" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
             <a href="https://www.epfl.ch/labs/lcsa/" target="_blank" rel="noopener"><i class="fas fa-flask"></i> Cramer Group — EPFL</a>
           </div>
@@ -69,34 +77,49 @@
           <h2 class="section-title">News &amp; Updates</h2>
           <ul class="news-list">
 
-            <li class="news-item">
-              <span class="news-tag news-tag--conf">Conference</span>
+            <li class="news-item reveal" style="--delay: 120ms;">
+              <div class="news-tag-row">
+                <span class="news-live-dot" aria-hidden="true"></span>
+                <span class="news-tag news-tag--conf">Conference</span>
+              </div>
               <div class="news-body">
-                <p class="news-title">Pacifichem 2025</p>
+                <p class="news-title"><a href="conferences.html">Pacifichem 2025</a></p>
                 <p class="news-meta">Honolulu, Hawaii &middot; 15&#8211;20 December 2025</p>
               </div>
             </li>
 
-            <li class="news-item">
-              <span class="news-tag news-tag--paper">New Paper</span>
+            <li class="news-item reveal" style="--delay: 220ms;">
+              <div class="news-tag-row">
+                <span class="news-tag news-tag--paper">New Paper</span>
+              </div>
               <div class="news-body">
-                <p class="news-title">Enantioselective acyl-trifluoromethylation of olefins by bulky thiazolium carbene catalysis.</p>
+                <p class="news-title">
+                  <a href="https://doi.org/10.1038/s41467-025-58423-z" target="_blank" rel="noopener">
+                    Enantioselective acyl-trifluoromethylation of olefins by bulky thiazolium carbene catalysis.
+                  </a>
+                </p>
                 <p class="news-meta"><em>Nature Communications</em>, 2025 &middot; <strong>Jana, Sripati</strong>; Wodrich, Matthew D; Cramer, Nicolai.</p>
               </div>
             </li>
 
-            <li class="news-item">
-              <span class="news-tag news-tag--paper">New Paper</span>
+            <li class="news-item reveal" style="--delay: 320ms;">
+              <div class="news-tag-row">
+                <span class="news-tag news-tag--paper">New Paper</span>
+              </div>
               <div class="news-body">
-                <p class="news-title">Tunable thiazolium carbenes for enantioselective radical three-component dicarbofunctionalizations.</p>
+                <p class="news-title">
+                  <a href="https://doi.org/10.1021/jacs.4c11947" target="_blank" rel="noopener">
+                    Tunable thiazolium carbenes for enantioselective radical three-component dicarbofunctionalizations.
+                  </a>
+                </p>
                 <p class="news-meta"><em>Journal of the American Chemical Society</em>, 2024 &middot; <strong>Jana, Sripati</strong>; Cramer, Nicolai.</p>
               </div>
             </li>
 
           </ul>
-          <a class="view-all" href="publications.html">All publications &rarr;</a>
-          &nbsp;&nbsp;
-          <a class="view-all" href="conferences.html">All conferences &rarr;</a>
+          <a class="view-all" href="publications.html">All publications <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          &nbsp;&nbsp;&nbsp;
+          <a class="view-all" href="conferences.html">All conferences <span class="arrow" aria-hidden="true">&rarr;</span></a>
         </div>
 
       </div>
@@ -107,54 +130,167 @@
   <div class="home-below">
     <div class="home-below-inner">
       <div class="quicknav-grid">
-        <a class="quicknav-card" href="about.html">
+        <a class="quicknav-card reveal" style="--delay: 0ms;" href="about.html">
+          <div class="quicknav-card-head">
+            <i class="fas fa-user-graduate quicknav-icon" aria-hidden="true"></i>
+            <span class="quicknav-arrow" aria-hidden="true">&rarr;</span>
+          </div>
           <h3>About Me</h3>
           <p>Background, training, and research overview</p>
         </a>
-        <a class="quicknav-card" href="research.html">
+
+        <a class="quicknav-card reveal" style="--delay: 90ms;" href="research.html">
+          <div class="quicknav-card-head">
+            <i class="fas fa-atom quicknav-icon" aria-hidden="true"></i>
+            <span class="quicknav-arrow" aria-hidden="true">&rarr;</span>
+          </div>
           <h3>Research</h3>
           <p>Current interests and focus areas</p>
         </a>
-        <a class="quicknav-card" href="publications.html">
+
+        <a class="quicknav-card reveal" style="--delay: 180ms;" href="publications.html">
+          <div class="quicknav-card-head">
+            <i class="fas fa-book-open quicknav-icon" aria-hidden="true"></i>
+            <span class="quicknav-arrow" aria-hidden="true">&rarr;</span>
+          </div>
           <h3>Publications</h3>
-          <p>43 publications &middot; 2017&#8211;2025</p>
+          <p><span data-count-to="43">43</span> publications &middot; 2017&#8211;2025</p>
         </a>
-        <a class="quicknav-card" href="contact.html">
+
+        <a class="quicknav-card reveal" style="--delay: 270ms;" href="contact.html">
+          <div class="quicknav-card-head">
+            <i class="fas fa-paper-plane quicknav-icon" aria-hidden="true"></i>
+            <span class="quicknav-arrow" aria-hidden="true">&rarr;</span>
+          </div>
           <h3>Contact</h3>
           <p>Get in touch or find me online</p>
         </a>
       </div>
     </div>
     <div class="home-below-inner">
-      <p class="home-gallery-link"><a href="gallery.html">Also: Photography &rarr;</a></p>
+      <p class="home-gallery-link reveal" style="--delay: 320ms;">
+        <a href="gallery.html">Also: Photography <span aria-hidden="true">&rarr;</span></a>
+      </p>
     </div>
   </div>
 
   <footer>
     &copy; 2026 Dr. Sripati Jana &middot; EPFL &middot; Updated June 2026
     &middot; <a class="footer-link" href="gallery.html">Photography</a>
-    <br><img src="https://hits.sh/sripatijana.github.io.svg?style=flat&label=Visitors&color=2c5f8a&labelColor=1a2e4a" alt="Visitor counter" style="margin-top:0.5rem;vertical-align:middle;" />
+    <br><img src="https://hits.sh/sripatijana.github.io.svg?style=flat&amp;label=Visitors&amp;color=0d7a75&amp;labelColor=0f3538" alt="Visitor counter" style="margin-top:0.5rem;vertical-align:middle;" />
   </footer>
 
   <button class="dark-toggle" id="dark-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
   <button class="back-to-top" id="back-to-top" aria-label="Back to top">&#8679;</button>
+
   <script>
-    // Dark mode
-    var toggle = document.getElementById('dark-toggle');
-    if (localStorage.getItem('dark') === '1') document.body.classList.add('dark-mode');
-    toggle.addEventListener('click', function() {
-      document.body.classList.toggle('dark-mode');
-      localStorage.setItem('dark', document.body.classList.contains('dark-mode') ? '1' : '0');
+    // Dark mode + Back to top + Cover banner constellation
+    (function () {
+      var toggle = document.getElementById('dark-toggle');
+      if (localStorage.getItem('dark') === '1') document.body.classList.add('dark-mode');
+      toggle.addEventListener('click', function () {
+        document.body.classList.toggle('dark-mode');
+        localStorage.setItem('dark', document.body.classList.contains('dark-mode') ? '1' : '0');
+        toggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+      });
       toggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
-    });
-    toggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
-    // Back to top
-    var btn = document.getElementById('back-to-top');
-    window.addEventListener('scroll', function() {
-      btn.classList.toggle('visible', window.scrollY > 300);
-    });
-    btn.addEventListener('click', function() { window.scrollTo({top:0, behavior:'smooth'}); });
+
+      var btn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        btn.classList.toggle('visible', window.scrollY > 280);
+      }, { passive: true });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Subtle glowing bond constellation over the waterfall cover banner
+      var canvas = document.getElementById('cover-canvas');
+      var cover = document.getElementById('home-cover');
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (canvas && cover && !prefersReduced) {
+        var ctx = canvas.getContext('2d');
+        var nodes = [];
+        var mouse = { x: -9999, y: -9999 };
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        function resizeCanvas() {
+          var w = cover.clientWidth;
+          var h = cover.clientHeight;
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          var count = Math.max(16, Math.min(32, Math.floor(w / 46)));
+          nodes = [];
+          for (var i = 0; i < count; i++) {
+            nodes.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              vx: (Math.random() - 0.5) * 0.34,
+              vy: (Math.random() - 0.5) * 0.26,
+              r: 1.6 + Math.random() * 1.7
+            });
+          }
+        }
+
+        cover.addEventListener('mousemove', function (e) {
+          var r = cover.getBoundingClientRect();
+          mouse.x = e.clientX - r.left;
+          mouse.y = e.clientY - r.top;
+        });
+        cover.addEventListener('mouseleave', function () {
+          mouse.x = -9999;
+          mouse.y = -9999;
+        });
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function draw() {
+          var w = cover.clientWidth;
+          var h = cover.clientHeight;
+          ctx.clearRect(0, 0, w, h);
+          for (var i = 0; i < nodes.length; i++) {
+            var a = nodes[i];
+            a.x += a.vx;
+            a.y += a.vy;
+            if (a.x < 0 || a.x > w) a.vx *= -1;
+            if (a.y < 0 || a.y > h) a.vy *= -1;
+
+            var dxm = mouse.x - a.x;
+            var dym = mouse.y - a.y;
+            var dm = Math.sqrt(dxm * dxm + dym * dym);
+            if (dm < 130 && dm > 1) {
+              a.x -= (dxm / dm) * 0.35;
+              a.y -= (dym / dm) * 0.35;
+            }
+
+            for (var j = i + 1; j < nodes.length; j++) {
+              var b = nodes[j];
+              var dx = a.x - b.x;
+              var dy = a.y - b.y;
+              var dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 115) {
+                var alpha = (1 - dist / 115) * 0.34;
+                ctx.strokeStyle = 'rgba(255, 255, 255, ' + alpha.toFixed(3) + ')';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+            ctx.beginPath();
+            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          requestAnimationFrame(draw);
+        }
+        requestAnimationFrame(draw);
+      }
+    })();
   </script>
+  <script src="site-effects.js?v=4"></script>
   <script data-goatcounter="https://sripatijana.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
