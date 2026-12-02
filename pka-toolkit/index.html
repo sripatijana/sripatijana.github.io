@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pKa Toolkit — Multi-Solvent Organic Acidity &amp; "Will This Base Deprotonate It?" Calculator</title>
+  <meta name="description" content="Interactive multi-solvent pKa database (DMSO, MeCN, THF, H2O) with 2D structures, stoichiometric & catalytic deprotonation equilibrium solver, base recommendations, and bench safety alerts." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <div class="brand-icon" aria-hidden="true">pKₐ</div>
+        <div>
+          <h1 class="brand-title">pKa Toolkit</h1>
+          <p class="brand-sub">Multi-solvent organic acidity, equilibrium deprotonation &amp; base selection</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="stat-chip" id="hdr-sub-count">70 Substrates</span>
+        <span class="stat-chip" id="hdr-base-count">33 Lab Bases</span>
+        <a class="home-pill" href="../useful-links.html">← All Chemistry Tools</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle light / dark mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Segmented Tab Bar -->
+  <div class="tab-nav-wrap">
+    <nav class="tab-nav" aria-label="Toolkit sections">
+      <button class="tab-btn active" type="button" data-tab="calc">Will This Base Deprotonate It?</button>
+      <button class="tab-btn" type="button" data-tab="subs">Substrates &amp; Acids <span class="tab-count" id="tab-sub-cnt">70</span></button>
+      <button class="tab-btn" type="button" data-tab="bases">Lab Bases <span class="tab-count" id="tab-base-cnt">33</span></button>
+      <button class="tab-btn" type="button" data-tab="ladder">Visual pKa Ladder</button>
+      <button class="tab-btn" type="button" data-tab="guide">Sources &amp; Guide</button>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ================= TAB 1: WILL THIS BASE DEPROTONATE IT? ================= -->
+    <section class="tab-panel active" id="panel-calc">
+      <div class="card">
+        <div class="presets-bar" id="presets-bar">
+          <span class="presets-label">Quick Presets:</span>
+        </div>
+
+        <div class="calc-controls">
+          <!-- Substrate Picker -->
+          <div>
+            <div class="field-label">
+              <label for="calc-sub">1. Substrate / Acid (SH)</label>
+              <button type="button" class="custom-toggle" id="toggle-custom-sub">+ Enter custom pKa</button>
+            </div>
+            <select id="calc-sub"></select>
+            <div id="custom-sub-wrap" style="display:none;">
+              <input type="number" id="custom-sub-pka" step="0.1" value="18.9" placeholder="Enter substrate pKa in chosen solvent" />
+            </div>
+          </div>
+
+          <!-- Base Picker -->
+          <div>
+            <div class="field-label">
+              <label for="calc-base">2. Base (B)</label>
+              <button type="button" class="custom-toggle" id="toggle-custom-base">+ Enter custom pKa(BH⁺)</button>
+            </div>
+            <select id="calc-base"></select>
+            <div id="custom-base-wrap" style="display:none;">
+              <input type="number" id="custom-base-pka" step="0.1" value="21.0" placeholder="Enter conjugate acid pKa(BH+)" />
+            </div>
+          </div>
+
+          <!-- Solvent & Stoichiometry -->
+          <div>
+            <div class="field-label">
+              <span>3. Reaction Solvent</span>
+            </div>
+            <div class="solvent-pills" role="group" aria-label="Reaction solvent">
+              <button type="button" class="solv-btn active" data-solv="DMSO">DMSO</button>
+              <button type="button" class="solv-btn" data-solv="MeCN">MeCN</button>
+              <button type="button" class="solv-btn" data-solv="THF">THF</button>
+              <button type="button" class="solv-btn" data-solv="H2O">H₂O</button>
+            </div>
+
+            <div class="sub-params-row">
+              <div>
+                <label class="field-label" for="calc-equiv" style="margin-bottom:0.25rem;">Base equiv</label>
+                <input type="number" id="calc-equiv" step="0.05" min="0.01" max="20" value="1.10" />
+              </div>
+              <div>
+                <label class="field-label" for="calc-conc" style="margin-bottom:0.25rem;">[Substrate] (M)</label>
+                <input type="number" id="calc-conc" step="0.05" min="0.001" max="10" value="0.10" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2D Chemical Structure Stage -->
+        <div class="rxn-stage">
+          <div class="mol-card">
+            <div class="mol-card-top">
+              <div>
+                <div class="mol-role">Substrate (Proton Donor)</div>
+                <div class="mol-name" id="sub-card-name">—</div>
+              </div>
+              <span class="pka-big-badge" id="sub-card-pka">pKa —</span>
+            </div>
+            <div class="mol-canvas-box">
+              <canvas id="canvas-sub" width="290" height="136"></canvas>
+            </div>
+            <div class="mol-meta-strip">
+              <span class="site-pill" id="sub-card-site">—</span>
+              <div class="multi-solv-mini" id="sub-solv-mini"></div>
+            </div>
+          </div>
+
+          <div class="rxn-bridge">
+            <div class="mol-role">Equilibrium</div>
+            <div class="rxn-arrow" id="rxn-arrow">⇌</div>
+            <span class="dpka-chip" id="dpka-chip">ΔpKa = 0.0</span>
+          </div>
+
+          <div class="mol-card">
+            <div class="mol-card-top">
+              <div>
+                <div class="mol-role">Base (Conjugate Acid BH⁺)</div>
+                <div class="mol-name" id="base-card-name">—</div>
+              </div>
+              <span class="pka-big-badge" id="base-card-pka">pKaH —</span>
+            </div>
+            <div class="mol-canvas-box">
+              <canvas id="canvas-base" width="290" height="136"></canvas>
+            </div>
+            <div class="mol-meta-strip">
+              <span class="nuc-pill" id="base-card-nuc">—</span>
+              <div class="multi-solv-mini" id="base-solv-mini"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thermodynamic Verdict & Exact Concentrations -->
+        <div class="verdict-panel" id="verdict-panel">
+          <div class="verdict-top">
+            <div>
+              <div class="verdict-headline" id="verdict-headline">—</div>
+              <p class="verdict-sub" id="verdict-sub">—</p>
+            </div>
+          </div>
+
+          <div class="pct-meter-wrap">
+            <div class="pct-meter-track">
+              <div class="pct-meter-fill" id="pct-fill"></div>
+            </div>
+          </div>
+
+          <div class="metrics-4">
+            <div class="metric-box">
+              <div class="metric-k">% Substrate Deprotonated</div>
+              <div class="metric-v" id="m-pct">—</div>
+              <div class="metric-hint" id="m-pct-hint">at 1.1 equiv base</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-k">[Active Anion / Carbene]</div>
+              <div class="metric-v" id="m-conc">—</div>
+              <div class="metric-hint" id="m-conc-hint">equilibrium concentration</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-k">Equilibrium Constant K<sub>eq</sub></div>
+              <div class="metric-v" id="m-keq">—</div>
+              <div class="metric-hint">10^(pKa(BH⁺) − pKa(SH))</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-k">Driving Force ΔG° (25 °C)</div>
+              <div class="metric-v" id="m-dg">—</div>
+              <div class="metric-hint">−1.364 · ΔpKa</div>
+            </div>
+          </div>
+
+          <!-- Visual Solvent Window & Scale Strip -->
+          <div class="ruler-box">
+            <div class="ruler-head">
+              <span><b>Thermodynamic Position on pKa Scale (−5 to +55)</b></span>
+              <span id="ruler-ceil-txt">Solvent leveling ceiling</span>
+            </div>
+            <div class="ruler-track">
+              <div class="ruler-window" id="ruler-window"></div>
+              <div class="ruler-leveled" id="ruler-leveled" title="Solvent leveling zone"></div>
+              <div class="ruler-pin pin-sub" id="pin-sub">
+                <span class="ruler-pin-label" id="pin-sub-lbl">Acid</span>
+              </div>
+              <div class="ruler-pin pin-base" id="pin-base">
+                <span class="ruler-pin-label" id="pin-base-lbl">Base</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smart Bench Alerts -->
+        <div class="alerts-stack" id="alerts-stack"></div>
+
+        <!-- Auto-Suggested Bases for Current Substrate -->
+        <div class="rec-grid">
+          <div class="rec-box">
+            <div class="rec-title">Mildest Quantitative Bases (&gt;99% stoichiometric)</div>
+            <div class="rec-chips" id="rec-quant"></div>
+          </div>
+          <div class="rec-box">
+            <div class="rec-title">Reversible / Catalytic Window Bases (NHC, Enolate, HWE)</div>
+            <div class="rec-chips" id="rec-cat"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: SUBSTRATES & ACIDS DATABASE ================= -->
+    <section class="tab-panel" id="panel-subs">
+      <div class="card">
+        <div class="filter-toolbar">
+          <div style="flex:1;min-width:240px;">
+            <input type="search" id="sub-search" placeholder="Search substrate, functional group, C(2)–H, NHC, indole, malonate, alkyne…" />
+          </div>
+          <button type="button" class="action-btn" id="export-sub-csv">Download CSV</button>
+        </div>
+
+        <div class="class-pills" id="sub-class-pills"></div>
+
+        <p class="brand-sub" style="margin-bottom:0.75rem;">Click any column header (`DMSO`, `MeCN`, `THF`, `H₂O`) to sort by acidity. Click <b>2D</b> to inspect structure or <b>Test Base →</b> to load into the calculator.</p>
+
+        <div class="table-wrap">
+          <table id="sub-table">
+            <thead>
+              <tr>
+                <th data-sort="name">Substrate / Acid</th>
+                <th>Acidic Bond</th>
+                <th data-sort="DMSO">DMSO</th>
+                <th data-sort="MeCN">MeCN</th>
+                <th data-sort="THF">THF</th>
+                <th data-sort="H2O">H₂O</th>
+                <th>Synthetic Notes</th>
+                <th>Source</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: LABORATORY BASES REFERENCE ================= -->
+    <section class="tab-panel" id="panel-bases">
+      <div class="card">
+        <div class="filter-toolbar">
+          <div style="flex:1;min-width:240px;">
+            <input type="search" id="base-search" placeholder="Search base (DBU, BTMG, Cs2CO3, LiHMDS, LDA, TMPMgCl, P4-tBu…)" />
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:0.45rem;font-size:0.83rem;font-weight:600;cursor:pointer;">
+            <input type="checkbox" id="base-nonnuc-chk" />
+            <span>Hindered / Non-nucleophilic only</span>
+          </label>
+        </div>
+
+        <div class="class-pills" id="base-class-pills"></div>
+
+        <p class="brand-sub" style="margin-bottom:0.75rem;">Values shown are <b>pKa(BH⁺)</b> of the conjugate acid in each solvent (higher = stronger base). Click a column header to sort.</p>
+
+        <div class="table-wrap">
+          <table id="base-table">
+            <thead>
+              <tr>
+                <th data-sort="name">Base</th>
+                <th>Nucleophilicity</th>
+                <th data-sort="DMSO">DMSO</th>
+                <th data-sort="MeCN">MeCN</th>
+                <th data-sort="THF">THF</th>
+                <th data-sort="H2O">H₂O</th>
+                <th>Bench Notes &amp; Reactivity</th>
+                <th>Source</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: VISUAL PKA LADDER ================= -->
+    <section class="tab-panel" id="panel-ladder">
+      <div class="card">
+        <div class="filter-toolbar">
+          <div>
+            <h2 style="font-size:1.15rem;margin-bottom:0.2rem;">Interactive Visual pKa Ladder</h2>
+            <p class="brand-sub">Any base positioned <b>lower</b> down the column (higher pKaH) than a substrate on the left will favourably deprotonate it.</p>
+          </div>
+          <div class="solvent-pills" style="min-width:260px;">
+            <button type="button" class="solv-btn ladder-solv-btn active" data-lsolv="DMSO">DMSO</button>
+            <button type="button" class="solv-btn ladder-solv-btn" data-lsolv="MeCN">MeCN</button>
+            <button type="button" class="solv-btn ladder-solv-btn" data-lsolv="THF">THF</button>
+            <button type="button" class="solv-btn ladder-solv-btn" data-lsolv="H2O">H₂O</button>
+          </div>
+        </div>
+
+        <div class="bench-alert info" id="ladder-compare-bar" style="margin-bottom:1rem;"></div>
+
+        <div class="ladder-layout">
+          <div>
+            <div class="ladder-col-head">Substrates / Acids (Ordered Strongest → Weakest Acid)</div>
+            <div class="ladder-items" id="ladder-subs"></div>
+          </div>
+
+          <div class="ladder-axis" aria-hidden="true">
+            <span>pKa 0 (Strong Acid)</span>
+            <span>pKa 10</span>
+            <span>pKa 18 (NHCs / Phenols)</span>
+            <span>pKa 25 (Ketones / Esters)</span>
+            <span>pKa 35+ (Superbases)</span>
+          </div>
+
+          <div>
+            <div class="ladder-col-head">Bases (Ordered Weakest → Strongest Base pKaH)</div>
+            <div class="ladder-items" id="ladder-bases"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 5: PHYSICAL ORGANIC GUIDE & SOURCES ================= -->
+    <section class="tab-panel" id="panel-guide">
+      <div class="card">
+        <h2 style="font-size:1.2rem;margin-bottom:0.85rem;">Why Solvent Changes Everything (Physical Organic Cheat Sheet)</h2>
+        <div class="alerts-stack" style="margin-top:0;margin-bottom:1.5rem;">
+          <div class="bench-alert info">
+            <span class="alert-badge">1. Charge Type</span>
+            <div><b>Neutral acids (ROH, RCO₂H, C–H) jump +7 to +18 pKa units from H₂O → DMSO → MeCN</b> because aprotic solvents lack H-bond donors to stabilize localized anions (`AcO⁻`, `RO⁻`). In contrast, <b>cationic acids (`Et₃NH⁺`, `DBU·H⁺`, `thiazolium⁺`, `triazolium⁺`) change much less</b> because deprotonation neutralizes charge (`BH⁺ → B`) rather than creating a bare anion!</div>
+          </div>
+          <div class="bench-alert info">
+            <span class="alert-badge">2. THF Ion Pairs</span>
+            <div>THF has a low dielectric constant (`ε = 7.6`), so free ions barely exist. Deprotonations with `LiHMDS`, `LDA`, or `KOtBu` form tight contact or solvent-separated ion pairs (`Li⁺ enolate`). Strong `Li–O` chelation makes ketones (`acetophenone pK_ip ≈ 21.6` in THF vs `24.7` in DMSO) substantially easier to enolize in THF than DMSO numbers alone suggest.</div>
+          </div>
+          <div class="bench-alert warn">
+            <span class="alert-badge">3. Carbonates</span>
+            <div>Aqueous `pKa(HCO₃⁻) = 10.3` severely underestimates solid <b>K₂CO₃</b> and <b>Cs₂CO₃</b> in `DMF`, `MeCN`, or `DMSO`, where poorly solvated `CO₃²⁻` exhibits effective basicity around `pKa 19–27`. Adding `LiCl` (Masamune–Roush conditions) similarly boosts amine/DBU deprotonation of phosphonates and β-keto esters by `4–6` pKa units via metal chelation.</div>
+          </div>
+        </div>
+
+        <h2 style="font-size:1.15rem;margin-bottom:0.75rem;">Primary &amp; Review Literature Sources</h2>
+        <ol id="refs-list" style="padding-left:1.35rem;font-size:0.85rem;color:var(--ink-secondary);"></ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 2D Structure Modal -->
+  <div class="modal-backdrop" id="struct-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:0.75rem;">
+        <div>
+          <h3 id="modal-title" style="font-size:1.15rem;">—</h3>
+          <p id="modal-sub" class="brand-sub">—</p>
+        </div>
+        <button type="button" class="theme-btn" id="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="mol-canvas-box" style="height:170px;margin-bottom:0.9rem;">
+        <canvas id="canvas-modal" width="290" height="136"></canvas>
+      </div>
+      <div class="metrics-4" id="modal-solvs" style="margin-bottom:0.85rem;"></div>
+      <p id="modal-note" style="font-size:0.84rem;color:var(--ink-secondary);"></p>
+    </div>
+  </div>
+
+  <footer>
+    <span><b>pKa Toolkit</b> · Built by <a href="https://sripatijana.github.io">Dr. Sripati Jana</a> · Open-access chemistry tool</span>
+    <span>Literature values compiled for research convenience; verify primary conditions before publication.</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/smiles-drawer@1.2.0/dist/smiles-drawer.min.js"></script>
+  <script src="pka-data.js"></script>
+  <script src="app.js"></script>
+  <script data-goatcounter="https://sripatijana.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
