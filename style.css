@@ -783,6 +783,95 @@ footer {
   color: #ffffff;
 }
 
+.news-tag--app {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--navy) 100%);
+  color: #ffffff;
+}
+
+.news-item--featured {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+
+/* ChemStudio Banner on Links Page */
+.chemstudio-banner {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 2.25rem;
+  border-radius: 14px;
+  background: var(--card-surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  box-shadow: 0 8px 24px var(--accent-glow);
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.22s var(--ease-out-expo), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.chemstudio-banner:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 30px var(--accent-glow);
+}
+
+.chemstudio-banner-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.chemstudio-banner-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.chemstudio-banner-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.chemstudio-banner-body strong {
+  font-size: 1.02rem;
+  color: var(--navy);
+}
+
+.chemstudio-banner-body span:last-child {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.chemstudio-banner-cta {
+  flex-shrink: 0;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .chemstudio-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 .news-body p {
   margin: 0;
   line-height: 1.5;
