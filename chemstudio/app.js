@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var CACHE_NAME = 'chemstudio-pwa-v1';
+  var CACHE_NAME = 'chemstudio-pwa-v2';
 
   var TOOLS = [
     {

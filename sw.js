@@ -6,7 +6,7 @@
      - Stale-While-Revalidate for JS, CSS, WASM, Fonts, Images & Chemistry CDNs
    ========================================================================== */
 
-const CACHE_NAME = 'chemstudio-pwa-v1';
+const CACHE_NAME = 'chemstudio-pwa-v2';
 
 const CORE_ASSETS = [
   '/chemstudio/',

@@ -257,8 +257,9 @@ nav {
   font-size: 0.83rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 0.42rem 0.75rem;
+  padding: 0.42rem 0.72rem;
   border-radius: 5px;
+  white-space: nowrap;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
