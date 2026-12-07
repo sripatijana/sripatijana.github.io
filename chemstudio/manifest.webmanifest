@@ -1,0 +1,47 @@
+{
+  "name": "ChemStudio — Dr. Sripati Jana's Chemistry Lab Suite",
+  "short_name": "ChemStudio",
+  "description": "All 9 organic synthesis, pKa, photoredox, HTE optimization, quantum orbital, reaction ML, and SI verification tools in one offline-ready mobile & desktop hub.",
+  "id": "/chemstudio/",
+  "start_url": "/chemstudio/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1120",
+  "theme_color": "#0f766e",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/chemstudio/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/chemstudio/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "pKa Toolkit",
+      "short_name": "pKa",
+      "url": "/chemstudio/?tool=pka",
+      "icons": [{ "src": "/chemstudio/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Photoredox Toolkit",
+      "short_name": "Photoredox",
+      "url": "/chemstudio/?tool=photoredox",
+      "icons": [{ "src": "/chemstudio/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Named Reactions",
+      "short_name": "Reactions",
+      "url": "/chemstudio/?tool=named",
+      "icons": [{ "src": "/chemstudio/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
