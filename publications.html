@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Publications — Dr. Sripati Jana</title>
-  <meta name="description" content="Interactive publications explorer of Dr. Sripati Jana — peer-reviewed papers in JACS, Nature Communications, Angewandte Chemie, ACS Catalysis, Chemical Science, and Chem Catalysis with topic filters, graphical schemes, and 1-click BibTeX citations.">
+  <meta name="description" content="Interactive publications explorer of Dr. Sripati Jana — peer-reviewed papers in JACS, Nature Communications, Angewandte Chemie, ACS Catalysis, Chemical Science, and Chem Catalysis with topic filters and 1-click BibTeX citations.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>(function(){var p=localStorage.getItem('sj_palette')||'teal';document.documentElement.setAttribute('data-palette',p);})();</script>
   <link rel="stylesheet" href="style.css?v=7" />
@@ -404,63 +404,6 @@
       border: 1px solid rgba(148, 163, 184, 0.25);
     }
 
-    /* White Well for ACS-1996 Graphical Scheme SVGs (crisp in Light & Dark Mode) */
-    .pub-toc-wrap {
-      margin-top: 0.85rem;
-    }
-
-    .pub-toc-wrap[hidden] {
-      display: none !important;
-    }
-
-    .chem-svg-well.pub-toc {
-      position: relative;
-      display: inline-block;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 6px;
-      max-width: 100%;
-      cursor: zoom-in;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .chem-svg-well.pub-toc:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
-    }
-
-    .chem-svg-well.pub-toc img {
-      display: block;
-      width: 680px;
-      max-width: 100%;
-      max-height: 220px;
-      height: auto;
-      object-fit: contain;
-    }
-
-    .pub-toc-zoom-hint {
-      position: absolute;
-      right: 10px;
-      bottom: 8px;
-      font-family: "Helvetica Neue", Arial, sans-serif;
-      font-size: 0.68rem;
-      font-weight: 600;
-      color: #475569;
-      background: rgba(248, 250, 252, 0.92);
-      border: 1px solid #cbd5e1;
-      border-radius: 999px;
-      padding: 0.1rem 0.5rem;
-      opacity: 0;
-      transition: opacity 0.16s ease;
-      pointer-events: none;
-    }
-
-    .chem-svg-well.pub-toc:hover .pub-toc-zoom-hint {
-      opacity: 1;
-    }
 
     .pub-empty-state {
       display: none;
@@ -473,67 +416,6 @@
       color: var(--muted);
     }
 
-    /* Graphical Abstract Zoom Lightbox */
-    .toc-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: rgba(7, 15, 22, 0.82);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-    }
-
-    .toc-modal.open {
-      display: flex;
-    }
-
-    .toc-modal-box {
-      background: #ffffff;
-      color: #0f172a;
-      border-radius: 14px;
-      max-width: 880px;
-      width: 100%;
-      padding: 1.15rem 1.25rem 1rem;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-
-    .toc-modal-box img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 8px;
-    }
-
-    .toc-modal-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      margin-top: 0.8rem;
-      font-family: "Helvetica Neue", Arial, sans-serif;
-      font-size: 0.85rem;
-    }
-
-    .toc-modal-foot a {
-      color: #0f766e;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .toc-modal-close {
-      background: #0f172a;
-      color: #ffffff;
-      border: none;
-      border-radius: 7px;
-      padding: 0.38rem 0.8rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
 
     @media (max-width: 640px) {
       .pub-card { padding: 1rem; }
@@ -562,7 +444,7 @@
   <section id="publications">
     <div class="section-inner">
       <h2 class="section-title">Publications</h2>
-      <p class="pub-hero-sub">Explore peer-reviewed publications by research theme, search keywords or co-authors, inspect reaction schemes, or copy BibTeX citations in one click.</p>
+      <p class="pub-hero-sub">Explore peer-reviewed publications by research theme, search keywords or co-authors, and copy or export BibTeX citations in one click.</p>
 
       <!-- Interactive Publications Explorer Toolbar -->
       <div class="pub-explorer-bar" aria-label="Publications filter and search controls">
@@ -574,7 +456,6 @@
           </div>
           <div class="pub-toolbar-btns">
             <button type="button" id="toggle-first-btn" class="pub-tool-btn" title="Filter papers where Dr. Sripati Jana is First Author">★ First Author</button>
-            <button type="button" id="toggle-all-toc" class="pub-tool-btn is-active" title="Show or hide all graphical reaction schemes">🔬 Schemes: On</button>
             <button type="button" id="download-bib-btn" class="pub-tool-btn" title="Download BibTeX file for currently shown publications">⬇ Export .bib</button>
           </div>
         </div>
@@ -630,7 +511,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1038/s41467-025-58423-z" target="_blank" rel="noopener" title="DOI: 10.1038/s41467-025-58423-z">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="37">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="37" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="37" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-37" hidden>
@@ -648,13 +528,6 @@
   month = Apr,
   pages = {3293}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-37">
-                <div class="chem-svg-well pub-toc" data-num="37" data-caption="Enantioselective Olefin Acyl-Trifluoromethylation" data-url="https://doi.org/10.1038/s41467-025-58423-z" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #37">
-                  <img src="toc-images/37.svg" data-jpg="toc-images/37.jpg" alt="Enantioselective Olefin Acyl-Trifluoromethylation" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -677,7 +550,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1021/jacs.4c11947" target="_blank" rel="noopener" title="DOI: 10.1021/jacs.4c11947">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="36">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="36" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="36" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-36" hidden>
@@ -695,13 +567,6 @@
   month = Dec,
   pages = {35199–35207}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-36">
-                <div class="chem-svg-well pub-toc" data-num="36" data-caption="Enantioselective 3-Component Radical Dicarbofunctionalization" data-url="https://doi.org/10.1021/jacs.4c11947" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #36">
-                  <img src="toc-images/36.svg" data-jpg="toc-images/36.jpg" alt="Enantioselective 3-Component Radical Dicarbofunctionalization" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -735,7 +600,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://publications.rwth-aachen.de/record/852571" target="_blank" rel="noopener" title="Thesis Record">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="35">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="35" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="35" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-35" hidden>
@@ -746,13 +610,6 @@
   year   = {2022},
   url    = {https://publications.rwth-aachen.de/record/852571}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-35">
-                <div class="chem-svg-well pub-toc" data-num="35" data-caption="Catalytic &amp; Photochemical C–C / C–X Bond Construction" data-url="https://publications.rwth-aachen.de/record/852571" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #35">
-                  <img src="toc-images/35.svg" data-jpg="toc-images/35.jpg" alt="Catalytic &amp; Photochemical C–C / C–X Bond Construction" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -775,7 +632,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/anie.202100299" target="_blank" rel="noopener" title="DOI: 10.1002/anie.202100299">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="34">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="34" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="34" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-34" hidden>
@@ -793,13 +649,6 @@
   month = May,
   pages = {13271–13279}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-34">
-                <div class="chem-svg-well pub-toc" data-num="34" data-caption="Photochemical Carbene Transfer of Aryl/Aryl Diazoalkanes" data-url="https://doi.org/10.1002/anie.202100299" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #34">
-                  <img src="toc-images/34.svg" data-jpg="toc-images/34.jpg" alt="Photochemical Carbene Transfer of Aryl/Aryl Diazoalkanes" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -822,7 +671,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/chem.202004724" target="_blank" rel="noopener" title="DOI: 10.1002/chem.202004724">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="33">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="33" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="33" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-33" hidden>
@@ -840,13 +688,6 @@
   month = Jan,
   pages = {2628–2632}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-33">
-                <div class="chem-svg-well pub-toc" data-num="33" data-caption="Multi C–H Functionalization of Unprotected Carbazoles" data-url="https://doi.org/10.1002/chem.202004724" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #33">
-                  <img src="toc-images/33.svg" data-jpg="toc-images/33.jpg" alt="Multi C–H Functionalization of Unprotected Carbazoles" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -869,7 +710,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1016/j.checat.2021.04.007" target="_blank" rel="noopener" title="DOI: 10.1016/j.checat.2021.04.007">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="32">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="32" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="32" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-32" hidden>
@@ -887,13 +727,6 @@
   month = July,
   pages = {467–479}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-32">
-                <div class="chem-svg-well pub-toc" data-num="32" data-caption="Photoinduced Ru-Catalyzed Alkyl–Alkyl Cross-Coupling" data-url="https://doi.org/10.1016/j.checat.2021.04.007" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #32">
-                  <img src="toc-images/32.svg" data-jpg="toc-images/32.jpg" alt="Photoinduced Ru-Catalyzed Alkyl–Alkyl Cross-Coupling" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -916,7 +749,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/anie.201915161" target="_blank" rel="noopener" title="DOI: 10.1002/anie.201915161">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="31">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="31" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="31" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-31" hidden>
@@ -934,13 +766,6 @@
   month = Feb,
   pages = {5562–5566}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-31">
-                <div class="chem-svg-well pub-toc" data-num="31" data-caption="Photoinduced O–H Functionalization of Unreactive Alcohols" data-url="https://doi.org/10.1002/anie.201915161" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #31">
-                  <img src="toc-images/31.svg" data-jpg="toc-images/31.jpg" alt="Photoinduced O–H Functionalization of Unreactive Alcohols" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -963,7 +788,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1021/acs.orglett.0c01719" target="_blank" rel="noopener" title="DOI: 10.1021/acs.orglett.0c01719">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="30">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="30" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="30" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-30" hidden>
@@ -981,13 +805,6 @@
   month = June,
   pages = {4873–4877}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-30">
-                <div class="chem-svg-well pub-toc" data-num="30" data-caption="Gold-Catalyzed Carbazolation of Terminal Alkynes" data-url="https://doi.org/10.1021/acs.orglett.0c01719" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #30">
-                  <img src="toc-images/30.svg" data-jpg="toc-images/30.jpg" alt="Gold-Catalyzed Carbazolation of Terminal Alkynes" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1010,7 +827,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/chem.202002556" target="_blank" rel="noopener" title="DOI: 10.1002/chem.202002556">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="29">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="29" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="29" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-29" hidden>
@@ -1028,13 +844,6 @@
   month = Oct,
   pages = {1270–1281}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-29">
-                <div class="chem-svg-well pub-toc" data-num="29" data-caption="Ylide Rearrangement Perspectives via Carbene Transfer" data-url="https://doi.org/10.1002/chem.202002556" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #29">
-                  <img src="toc-images/29.svg" data-jpg="toc-images/29.jpg" alt="Ylide Rearrangement Perspectives via Carbene Transfer" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1057,7 +866,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1021/acscatal.0c02230" target="_blank" rel="noopener" title="DOI: 10.1021/acscatal.0c02230">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="28">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="28" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="28" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-28" hidden>
@@ -1077,13 +885,6 @@
   month = Aug,
   pages = {9925–9931}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-28">
-                <div class="chem-svg-well pub-toc" data-num="28" data-caption="Au-Catalyzed C–H Functionalization of Unprotected N-Heterocycles" data-url="https://doi.org/10.1021/acscatal.0c02230" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #28">
-                  <img src="toc-images/28.svg" data-jpg="toc-images/28.jpg" alt="Au-Catalyzed C–H Functionalization of Unprotected N-Heterocycles" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1106,7 +907,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/adsc.202000962" target="_blank" rel="noopener" title="DOI: 10.1002/adsc.202000962">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="27">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="27" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="27" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-27" hidden>
@@ -1124,13 +924,6 @@
   month = Nov,
   pages = {5721–5727}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-27">
-                <div class="chem-svg-well pub-toc" data-num="27" data-caption="Gold-Catalyzed C–H Functionalization of Phenothiazines" data-url="https://doi.org/10.1002/adsc.202000962" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #27">
-                  <img src="toc-images/27.svg" data-jpg="toc-images/27.jpg" alt="Gold-Catalyzed C–H Functionalization of Phenothiazines" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1153,7 +946,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/ajoc.201900099" target="_blank" rel="noopener" title="DOI: 10.1002/ajoc.201900099">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="26">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="26" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="26" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-26" hidden>
@@ -1171,13 +963,6 @@
   month = Apr,
   pages = {683–686}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-26">
-                <div class="chem-svg-well pub-toc" data-num="26" data-caption="Doyle–Kirmse Rearrangement of Difluoroacetates" data-url="https://doi.org/10.1002/ajoc.201900099" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #26">
-                  <img src="toc-images/26.svg" data-jpg="toc-images/26.jpg" alt="Doyle–Kirmse Rearrangement of Difluoroacetates" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1200,7 +985,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1021/acs.orglett.9b01092" target="_blank" rel="noopener" title="DOI: 10.1021/acs.orglett.9b01092">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="25">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="25" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="25" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-25" hidden>
@@ -1218,13 +1002,6 @@
   month = Apr,
   pages = {3653–3657}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-25">
-                <div class="chem-svg-well pub-toc" data-num="25" data-caption="Rh-Catalyzed Sigmatropic Rearrangement of Selenium Ylides" data-url="https://doi.org/10.1021/acs.orglett.9b01092" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #25">
-                  <img src="toc-images/25.svg" data-jpg="toc-images/25.jpg" alt="Rh-Catalyzed Sigmatropic Rearrangement of Selenium Ylides" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1247,7 +1024,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1039/C9SC04069B" target="_blank" rel="noopener" title="DOI: 10.1039/C9SC04069B">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="24">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="24" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="24" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-24" hidden>
@@ -1264,13 +1040,6 @@
   year = {2019},
   pages = {10129–10134}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-24">
-                <div class="chem-svg-well pub-toc" data-num="24" data-caption="Photochemical Oxetane → Tetrahydrofuran Ring Expansion" data-url="https://doi.org/10.1039/C9SC04069B" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #24">
-                  <img src="toc-images/24.svg" data-jpg="toc-images/24.jpg" alt="Photochemical Oxetane → Tetrahydrofuran Ring Expansion" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1293,7 +1062,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1039/C9CC06830A" target="_blank" rel="noopener" title="DOI: 10.1039/C9CC06830A">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="23">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="23" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="23" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-23" hidden>
@@ -1312,13 +1080,6 @@
   year = {2019},
   pages = {12825–12828}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-23">
-                <div class="chem-svg-well pub-toc" data-num="23" data-caption="Rh-Catalyzed Synthesis of Seleno-Ketals from Diazoesters" data-url="https://doi.org/10.1039/C9CC06830A" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #23">
-                  <img src="toc-images/23.svg" data-jpg="toc-images/23.jpg" alt="Rh-Catalyzed Synthesis of Seleno-Ketals from Diazoesters" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1341,7 +1102,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/chem.201904994" target="_blank" rel="noopener" title="DOI: 10.1002/chem.201904994">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="22">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="22" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="22" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-22" hidden>
@@ -1359,13 +1119,6 @@
   month = Feb,
   pages = {2586–2591}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-22">
-                <div class="chem-svg-well pub-toc" data-num="22" data-caption="Photochemical Carbene Transfer via Bamford–Stevens Reaction" data-url="https://doi.org/10.1002/chem.201904994" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #22">
-                  <img src="toc-images/22.svg" data-jpg="toc-images/22.jpg" alt="Photochemical Carbene Transfer via Bamford–Stevens Reaction" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1388,7 +1141,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1021/acscatal.2c01267" target="_blank" rel="noopener" title="DOI: 10.1021/acscatal.2c01267">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="21">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="21" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="21" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-21" hidden>
@@ -1406,13 +1158,6 @@
   month = June,
   pages = {8229–8236}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-21">
-                <div class="chem-svg-well pub-toc" data-num="21" data-caption="Room-Temperature C–H Functionalization via Light Protodemetalation" data-url="https://doi.org/10.1021/acscatal.2c01267" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #21">
-                  <img src="toc-images/21.svg" data-jpg="toc-images/21.jpg" alt="Room-Temperature C–H Functionalization via Light Protodemetalation" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1435,7 +1180,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/ajoc.202000709" target="_blank" rel="noopener" title="DOI: 10.1002/ajoc.202000709">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="20">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="20" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="20" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-20" hidden>
@@ -1453,13 +1197,6 @@
   month = Feb,
   pages = {571–575}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-20">
-                <div class="chem-svg-well pub-toc" data-num="20" data-caption="Brønsted Acid-Catalyzed Alkylation of N-Heterocycles" data-url="https://doi.org/10.1002/ajoc.202000709" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #20">
-                  <img src="toc-images/20.svg" data-jpg="toc-images/20.jpg" alt="Brønsted Acid-Catalyzed Alkylation of N-Heterocycles" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1482,7 +1219,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/chem.202300214" target="_blank" rel="noopener" title="DOI: 10.1002/chem.202300214">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="19">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="19" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="19" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-19" hidden>
@@ -1499,13 +1235,6 @@
   year = {2023},
   month = Apr
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-19">
-                <div class="chem-svg-well pub-toc" data-num="19" data-caption="Triplet Carbene C–H Functionalization &amp; Radical Migration" data-url="https://doi.org/10.1002/chem.202300214" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #19">
-                  <img src="toc-images/19.svg" data-jpg="toc-images/19.jpg" alt="Triplet Carbene C–H Functionalization &amp; Radical Migration" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1528,7 +1257,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/9783527830237.ch6" target="_blank" rel="noopener" title="DOI: 10.1002/9783527830237.ch6">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="18">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="18" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="18" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-18" hidden>
@@ -1544,13 +1272,6 @@
   month = May,
   pages = {265–286}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-18">
-                <div class="chem-svg-well pub-toc" data-num="18" data-caption="Homologations via Carbene-Mediated Rearrangements" data-url="https://doi.org/10.1002/9783527830237.ch6" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #18">
-                  <img src="toc-images/18.svg" data-jpg="toc-images/18.jpg" alt="Homologations via Carbene-Mediated Rearrangements" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1573,7 +1294,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1021/acscatal.3c02468" target="_blank" rel="noopener" title="DOI: 10.1021/acscatal.3c02468">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="17">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="17" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="17" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-17" hidden>
@@ -1591,13 +1311,6 @@
   month = Aug,
   pages = {11851–11856}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-17">
-                <div class="chem-svg-well pub-toc" data-num="17" data-caption="Co(II)-Metalloradical Catalytic Olefin Cyclopropanation" data-url="https://doi.org/10.1021/acscatal.3c02468" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #17">
-                  <img src="toc-images/17.svg" data-jpg="toc-images/17.jpg" alt="Co(II)-Metalloradical Catalytic Olefin Cyclopropanation" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1620,7 +1333,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/chem.202104321" target="_blank" rel="noopener" title="DOI: 10.1002/chem.202104321">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="16">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="16" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="16" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-16" hidden>
@@ -1637,13 +1349,6 @@
   year = {2022},
   month = Feb
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-16">
-                <div class="chem-svg-well pub-toc" data-num="16" data-caption="Rhodium-Catalyzed C–H Methylation &amp; Alkylation" data-url="https://doi.org/10.1002/chem.202104321" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #16">
-                  <img src="toc-images/16.svg" data-jpg="toc-images/16.jpg" alt="Rhodium-Catalyzed C–H Methylation &amp; Alkylation" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1666,7 +1371,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/chem.202104397" target="_blank" rel="noopener" title="DOI: 10.1002/chem.202104397">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="15">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="15" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="15" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-15" hidden>
@@ -1683,13 +1387,6 @@
   year = {2022},
   month = Feb
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-15">
-                <div class="chem-svg-well pub-toc" data-num="15" data-caption="Proton vs. Carbene Transfer of Diazoalkanes with Alcohols" data-url="https://doi.org/10.1002/chem.202104397" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #15">
-                  <img src="toc-images/15.svg" data-jpg="toc-images/15.jpg" alt="Proton vs. Carbene Transfer of Diazoalkanes with Alcohols" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1712,7 +1409,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/cptc.202100293" target="_blank" rel="noopener" title="DOI: 10.1002/cptc.202100293">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="14">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="14" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="14" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-14" hidden>
@@ -1729,13 +1425,6 @@
   year = {2022},
   month = Feb
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-14">
-                <div class="chem-svg-well pub-toc" data-num="14" data-caption="Photochemical Nitrene Transfer of Iminoiodinanes" data-url="https://doi.org/10.1002/cptc.202100293" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #14">
-                  <img src="toc-images/14.svg" data-jpg="toc-images/14.jpg" alt="Photochemical Nitrene Transfer of Iminoiodinanes" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1758,7 +1447,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1016/j.checat.2022.05.014" target="_blank" rel="noopener" title="DOI: 10.1016/j.checat.2022.05.014">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="13">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="13" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="13" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-13" hidden>
@@ -1776,13 +1464,6 @@
   month = Aug,
   pages = {2012–2023}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-13">
-                <div class="chem-svg-well pub-toc" data-num="13" data-caption="Photocatalytic Intermolecular Amination of Allenes" data-url="https://doi.org/10.1016/j.checat.2022.05.014" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #13">
-                  <img src="toc-images/13.svg" data-jpg="toc-images/13.jpg" alt="Photocatalytic Intermolecular Amination of Allenes" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1805,7 +1486,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/adsc.202200654" target="_blank" rel="noopener" title="DOI: 10.1002/adsc.202200654">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="12">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="12" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="12" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-12" hidden>
@@ -1823,13 +1503,6 @@
   month = Aug,
   pages = {3149–3154}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-12">
-                <div class="chem-svg-well pub-toc" data-num="12" data-caption="Furan Synthesis via Triplet Sensitization of Diazoalkanes" data-url="https://doi.org/10.1002/adsc.202200654" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #12">
-                  <img src="toc-images/12.svg" data-jpg="toc-images/12.jpg" alt="Furan Synthesis via Triplet Sensitization of Diazoalkanes" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1852,7 +1525,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1016/j.tchem.2022.100024" target="_blank" rel="noopener" title="DOI: 10.1016/j.tchem.2022.100024">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="11">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="11" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="11" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-11" hidden>
@@ -1869,13 +1541,6 @@
   month = Aug,
   pages = {100024}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-11">
-                <div class="chem-svg-well pub-toc" data-num="11" data-caption="Stereoconvergent Photocatalytic Styrene Cyclopropanation" data-url="https://doi.org/10.1016/j.tchem.2022.100024" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #11">
-                  <img src="toc-images/11.svg" data-jpg="toc-images/11.jpg" alt="Stereoconvergent Photocatalytic Styrene Cyclopropanation" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1898,7 +1563,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1071/CH22168" target="_blank" rel="noopener" title="DOI: 10.1071/CH22168">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="10">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="10" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="10" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-10" hidden>
@@ -1917,13 +1581,6 @@
   month = Dec,
   pages = {25–29}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-10">
-                <div class="chem-svg-well pub-toc" data-num="10" data-caption="Rh(II)-Catalyzed Sulfur Ylide Rearrangement of Diazoalkanes" data-url="https://doi.org/10.1071/CH22168" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #10">
-                  <img src="toc-images/10.svg" data-jpg="toc-images/10.jpg" alt="Rh(II)-Catalyzed Sulfur Ylide Rearrangement of Diazoalkanes" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1946,7 +1603,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1142/9781786349620_0007" target="_blank" rel="noopener" title="DOI: 10.1142/9781786349620_0007">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="9">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="9" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="9" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-9" hidden>
@@ -1965,13 +1621,6 @@
   month = Mar,
   pages = {203–252}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-9">
-                <div class="chem-svg-well pub-toc" data-num="9" data-caption="Iron-Catalyzed C–H Functionalization via Carbene/Nitrene Transfer" data-url="https://doi.org/10.1142/9781786349620_0007" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #9">
-                  <img src="toc-images/9.svg" data-jpg="toc-images/9.jpg" alt="Iron-Catalyzed C–H Functionalization via Carbene/Nitrene Transfer" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -1994,7 +1643,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://www.thieme-connect.com/products/ejournals/abstract/10.1055/a-1577-5864" target="_blank" rel="noopener" title="DOI: 10.1055/a-1577-5864">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="8">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="8" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="8" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-8" hidden>
@@ -2012,13 +1660,6 @@
   month = Aug,
   pages = {4567–4587}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-8">
-                <div class="chem-svg-well pub-toc" data-num="8" data-caption="Advances in [1,2]-Sigmatropic Rearrangements of Onium Ylides" data-url="https://www.thieme-connect.com/products/ejournals/abstract/10.1055/a-1577-5864" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #8">
-                  <img src="toc-images/8.svg" data-jpg="toc-images/8.jpg" alt="Advances in [1,2]-Sigmatropic Rearrangements of Onium Ylides" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -2041,7 +1682,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.3390/molecules25040880" target="_blank" rel="noopener" title="DOI: 10.3390/molecules25040880">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="7">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="7" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="7" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-7" hidden>
@@ -2059,13 +1699,6 @@
   month = Feb,
   pages = {880}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-7">
-                <div class="chem-svg-well pub-toc" data-num="7" data-caption="C–H Functionalization via Iron-Catalyzed Carbene Transfer" data-url="https://doi.org/10.3390/molecules25040880" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #7">
-                  <img src="toc-images/7.svg" data-jpg="toc-images/7.jpg" alt="C–H Functionalization via Iron-Catalyzed Carbene Transfer" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -2088,7 +1721,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/adsc.202000818" target="_blank" rel="noopener" title="DOI: 10.1002/adsc.202000818">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="6">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="6" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="6" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-6" hidden>
@@ -2106,13 +1738,6 @@
   month = Sept,
   pages = {4716–4722}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-6">
-                <div class="chem-svg-well pub-toc" data-num="6" data-caption="Photochemical O–H Functionalization of Cyclic Diazoamides" data-url="https://doi.org/10.1002/adsc.202000818" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #6">
-                  <img src="toc-images/6.svg" data-jpg="toc-images/6.jpg" alt="Photochemical O–H Functionalization of Cyclic Diazoamides" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -2135,7 +1760,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1021/acs.joc.0c01678" target="_blank" rel="noopener" title="DOI: 10.1021/acs.joc.0c01678">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="5">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="5" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="5" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-5" hidden>
@@ -2153,13 +1777,6 @@
   month = Aug,
   pages = {11882–11891}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-5">
-                <div class="chem-svg-well pub-toc" data-num="5" data-caption="Gold-Catalyzed Sigmatropic Rearrangements via Carbene Transfer" data-url="https://doi.org/10.1021/acs.joc.0c01678" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #5">
-                  <img src="toc-images/5.svg" data-jpg="toc-images/5.jpg" alt="Gold-Catalyzed Sigmatropic Rearrangements via Carbene Transfer" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -2182,7 +1799,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1021/acs.orglett.0c02564" target="_blank" rel="noopener" title="DOI: 10.1021/acs.orglett.0c02564">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="4">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="4" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="4" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-4" hidden>
@@ -2200,13 +1816,6 @@
   month = Aug,
   pages = {7225–7229}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-4">
-                <div class="chem-svg-well pub-toc" data-num="4" data-caption="Photochemical O–H Functionalization of Phenols" data-url="https://doi.org/10.1021/acs.orglett.0c02564" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #4">
-                  <img src="toc-images/4.svg" data-jpg="toc-images/4.jpg" alt="Photochemical O–H Functionalization of Phenols" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -2229,7 +1838,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1021/acscatal.0c04564" target="_blank" rel="noopener" title="DOI: 10.1021/acscatal.0c04564">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="3">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="3" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="3" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-3" hidden>
@@ -2247,13 +1855,6 @@
   month = Dec,
   pages = {337–342}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-3">
-                <div class="chem-svg-well pub-toc" data-num="3" data-caption="Photocatalytic Synthesis of Trifluoromethylated Aziridines" data-url="https://doi.org/10.1021/acscatal.0c04564" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #3">
-                  <img src="toc-images/3.svg" data-jpg="toc-images/3.jpg" alt="Photocatalytic Synthesis of Trifluoromethylated Aziridines" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -2287,7 +1888,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/adsc.201800298" target="_blank" rel="noopener" title="DOI: 10.1002/adsc.201800298">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="2">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="2" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="2" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-2" hidden>
@@ -2305,13 +1905,6 @@
   month = Apr,
   pages = {2204–2210}
 }</pre>
-              </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-2">
-                <div class="chem-svg-well pub-toc" data-num="2" data-caption="Co(III)-Catalyzed Synthesis of Polysubstituted Benzofurans" data-url="https://doi.org/10.1002/adsc.201800298" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #2">
-                  <img src="toc-images/2.svg" data-jpg="toc-images/2.jpg" alt="Co(III)-Catalyzed Synthesis of Polysubstituted Benzofurans" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
               </div>
             </div>
           </li>
@@ -2334,7 +1927,6 @@
                 <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/adsc.201800646" target="_blank" rel="noopener" title="DOI: 10.1002/adsc.201800646">View Paper &nearr;</a>
                 <button type="button" class="pub-act-btn pub-copy-bib" data-num="1">📋 Copy BibTeX</button>
                 <button type="button" class="pub-act-btn pub-toggle-bib" data-num="1" aria-expanded="false">{ } BibTeX</button>
-                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="1" aria-expanded="true">🔬 Scheme</button>
               </div>
 
               <div class="pub-bib-drawer" id="bib-drawer-1" hidden>
@@ -2353,33 +1945,12 @@
   pages = {2062–2062}
 }</pre>
               </div>
-
-              <div class="pub-toc-wrap" id="toc-wrap-1">
-                <div class="chem-svg-well pub-toc" data-num="1" data-caption="Cover Feature: One-Pot Orthogonal Co(III) C–H Functionalization" data-url="https://doi.org/10.1002/adsc.201800646" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #1">
-                  <img src="toc-images/1.svg" data-jpg="toc-images/1.jpg" alt="Cover Feature: One-Pot Orthogonal Co(III) C–H Functionalization" loading="lazy" />
-                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
-                </div>
-              </div>
             </div>
           </li>
         </ul>
       </div>
     </div>
   </section>
-
-  <!-- Lightbox Modal for Graphical Schemes -->
-  <div class="toc-modal" id="toc-modal" role="dialog" aria-modal="true" aria-label="Graphical abstract preview">
-    <div class="toc-modal-box">
-      <img id="toc-modal-img" src="" alt="" />
-      <div class="toc-modal-foot">
-        <div>
-          <strong id="toc-modal-caption"></strong>
-          &middot; <a id="toc-modal-link" href="#" target="_blank" rel="noopener">Open Publication &nearr;</a>
-        </div>
-        <button type="button" class="toc-modal-close" id="toc-modal-close">Close &times;</button>
-      </div>
-    </div>
-  </div>
 
   <footer>
     &copy; 2026 Dr. Sripati Jana &middot; EPFL &middot; Updated December 2026
@@ -2419,7 +1990,6 @@
       var searchInput = document.getElementById('pub-search');
       var clearBtn = document.getElementById('pub-search-clear');
       var firstBtn = document.getElementById('toggle-first-btn');
-      var allTocBtn = document.getElementById('toggle-all-toc');
       var exportBibBtn = document.getElementById('download-bib-btn');
       var statusEl = document.getElementById('pub-results-status');
       var emptyEl = document.getElementById('pub-empty-state');
@@ -2427,7 +1997,6 @@
 
       var activeTopic = 'ALL';
       var firstAuthorOnly = false;
-      var globalShowSchemes = true;
 
       // Populate topic counts dynamically
       var topicCounts = { ALL: items.length };
@@ -2526,23 +2095,6 @@
           }
           return;
         }
-
-        var tocBtn = ev.target.closest('.pub-toggle-toc');
-        if (tocBtn) {
-          var tNum = tocBtn.getAttribute('data-num');
-          var wrap = document.getElementById('toc-wrap-' + tNum);
-          if (wrap) {
-            var openNow = wrap.hidden;
-            wrap.hidden = !openNow;
-            tocBtn.setAttribute('aria-expanded', openNow ? 'true' : 'false');
-          }
-          return;
-        }
-
-        var well = ev.target.closest('.pub-toc');
-        if (well) {
-          openModal(well);
-        }
       });
 
       searchInput.addEventListener('input', applyFilters);
@@ -2556,18 +2108,6 @@
         firstAuthorOnly = !firstAuthorOnly;
         firstBtn.classList.toggle('is-active', firstAuthorOnly);
         applyFilters();
-      });
-
-      allTocBtn.addEventListener('click', function () {
-        globalShowSchemes = !globalShowSchemes;
-        allTocBtn.classList.toggle('is-active', globalShowSchemes);
-        allTocBtn.textContent = globalShowSchemes ? '🔬 Schemes: On' : '🔬 Schemes: Off';
-        document.querySelectorAll('.pub-toc-wrap').forEach(function (w) {
-          w.hidden = !globalShowSchemes;
-        });
-        document.querySelectorAll('.pub-toggle-toc').forEach(function (b) {
-          b.setAttribute('aria-expanded', globalShowSchemes ? 'true' : 'false');
-        });
       });
 
       exportBibBtn.addEventListener('click', function () {
@@ -2594,33 +2134,6 @@
         setTopic('ALL');
       });
 
-      // Lightbox Modal
-      var modal = document.getElementById('toc-modal');
-      var modalImg = document.getElementById('toc-modal-img');
-      var modalCap = document.getElementById('toc-modal-caption');
-      var modalLink = document.getElementById('toc-modal-link');
-      var modalClose = document.getElementById('toc-modal-close');
-
-      function openModal(well) {
-        var img = well.querySelector('img');
-        modalImg.src = img.src;
-        modalImg.alt = img.alt;
-        modalCap.textContent = '#' + well.getAttribute('data-num') + ' — ' + well.getAttribute('data-caption');
-        modalLink.href = well.getAttribute('data-url');
-        modal.classList.add('open');
-      }
-
-      function closeModal() {
-        modal.classList.remove('open');
-      }
-
-      modalClose.addEventListener('click', closeModal);
-      modal.addEventListener('click', function (ev) {
-        if (ev.target === modal) closeModal();
-      });
-      document.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Escape' && modal.classList.contains('open')) closeModal();
-      });
 
       applyFilters();
     })();
