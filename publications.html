@@ -4,98 +4,534 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Publications — Dr. Sripati Jana</title>
-  <meta name="description" content="Publications of Dr. Sripati Jana — 37 peer-reviewed papers in JACS, Nature Communications, Angewandte Chemie, ACS Catalysis and more.">
+  <meta name="description" content="Interactive publications explorer of Dr. Sripati Jana — peer-reviewed papers in JACS, Nature Communications, Angewandte Chemie, ACS Catalysis, Chemical Science, and Chem Catalysis with topic filters, graphical schemes, and 1-click BibTeX citations.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>(function(){var p=localStorage.getItem('sj_palette')||'teal';document.documentElement.setAttribute('data-palette',p);})();</script>
   <link rel="stylesheet" href="style.css?v=7" />
 
   <style>
-    #publications .section-inner { max-width: 1100px; }
+    #publications .section-inner { max-width: 1020px; }
 
-    .pub-list  { border-top: none; }
-    .pub-item  { display: block; margin-top: 2rem; }
-    .pub-item:first-child { margin-top: 0; }
+    .pub-hero-sub {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+      line-height: 1.55;
+    }
 
-    /* Number + rule line */
-    .pub-header {
+    /* Explorer Toolbar */
+    .pub-explorer-bar {
+      background: var(--card-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      margin: 1.35rem 0 2.2rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .pub-search-row {
       display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
       align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.95rem;
     }
-    .pub-header::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: #d0d5db;
+
+    .pub-search-box {
+      position: relative;
+      flex: 1 1 280px;
     }
+
+    .pub-search-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .pub-search-input {
+      width: 100%;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.62rem 2.2rem 0.62rem 2.35rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .pub-search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .pub-search-clear {
+      position: absolute;
+      right: 0.55rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 0.2rem 0.35rem;
+      display: none;
+    }
+
+    .pub-toolbar-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .pub-tool-btn {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.56rem 0.85rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .pub-tool-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pub-tool-btn.is-active {
+      background: var(--accent-glow);
+      border-color: var(--accent);
+      color: var(--navy);
+    }
+
+    /* Topic Filter Pills */
+    .pub-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.48rem;
+      align-items: center;
+    }
+
+    .pub-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.38rem 0.82rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pub-pill:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .pub-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 3px 10px var(--accent-glow);
+    }
+
+    .pub-pill-count {
+      font-size: 0.7rem;
+      font-weight: 700;
+      opacity: 0.82;
+      background: rgba(127, 127, 127, 0.14);
+      padding: 0.08rem 0.42rem;
+      border-radius: 999px;
+    }
+
+    .pub-pill.active .pub-pill-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      opacity: 1;
+    }
+
+    .pub-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .pub-ext-profiles {
+      display: inline-flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .pub-ext-profiles a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .pub-ext-profiles a:hover { text-decoration: underline; }
+
+    /* Period Headers */
+    .pub-period-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pub-period-sub { margin-bottom: 0 !important; }
+
+    .pub-period-count {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Publication Cards */
+    .pub-list { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+    .pub-item { margin: 0; }
+    .pub-item[hidden] { display: none !important; }
+
+    .pub-card {
+      background: var(--card-surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem 1.3rem;
+      transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .pub-card:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+    }
+
+    .pub-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .pub-badges-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
     .pub-num {
       font-family: "Helvetica Neue", Arial, sans-serif;
-      font-size: 1.45rem;
-      font-weight: 600;
-      color: #1a2e4a;
-      line-height: 1;
-      flex-shrink: 0;
+      font-size: 0.88rem !important;
+      font-weight: 800 !important;
+      color: var(--navy) !important;
     }
 
-    /* Entry row: year badge left, body right */
-    .pub-entry {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-    }
     .pub-year {
-      flex-shrink: 0;
       font-family: "Helvetica Neue", Arial, sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.72rem !important;
       font-weight: 700;
-      color: #ffffff;
-      background: #2c5f8a;
-      border-radius: 3px;
-      padding: 0.12rem 0.42rem;
-      letter-spacing: 0.03em;
-      line-height: 1.6;
-      margin-top: 0.2rem;
+      background: var(--accent) !important;
+      color: #ffffff !important;
+      border-radius: 5px;
+      padding: 0.14rem 0.48rem;
     }
 
-    /* Body column: text then image below */
-    .pub-body { flex: 1 1 auto; min-width: 0; }
-    .pub-body p { margin: 0 0 0.15rem; line-height: 1.55; }
-    .pub-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 0.2rem !important;
+    .pub-lead-badge {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-glow);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.1rem 0.5rem;
+      letter-spacing: 0.02em;
     }
+
+    .pub-topic-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .pub-topic-tag {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.14rem 0.55rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pub-topic-tag:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .pub-title {
+      font-size: 1.02rem !important;
+      font-weight: 700;
+      line-height: 1.45 !important;
+      margin-bottom: 0.3rem !important;
+    }
+
     .pub-title a {
-      color: #2c5f8a;
+      color: var(--navy) !important;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .pub-title a:hover {
+      color: var(--accent) !important;
+      text-decoration: underline;
+    }
+
+    .pub-authors {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 0.18rem !important;
+    }
+
+    .pub-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Action Buttons Row */
+    .pub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.48rem;
+      margin-top: 0.78rem;
+    }
+
+    .pub-act-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.32rem 0.68rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pub-act-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pub-act-primary {
+      color: var(--accent);
+      border-color: var(--border);
+      font-weight: 700;
+    }
+
+    .pub-act-btn.copied {
+      background: #059669 !important;
+      border-color: #059669 !important;
+      color: #ffffff !important;
+    }
+
+    /* Inline BibTeX Drawer */
+    .pub-bib-drawer {
+      margin-top: 0.75rem;
+    }
+
+    .pub-bib-pre {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.76rem;
+      line-height: 1.5;
+      background: rgba(15, 23, 42, 0.92);
+      color: #e2e8f0;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    /* White Well for ACS-1996 Graphical Scheme SVGs (crisp in Light & Dark Mode) */
+    .pub-toc-wrap {
+      margin-top: 0.85rem;
+    }
+
+    .pub-toc-wrap[hidden] {
+      display: none !important;
+    }
+
+    .chem-svg-well.pub-toc {
+      position: relative;
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px;
+      max-width: 100%;
+      cursor: zoom-in;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .chem-svg-well.pub-toc:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    .chem-svg-well.pub-toc img {
+      display: block;
+      width: 680px;
+      max-width: 100%;
+      max-height: 220px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .pub-toc-zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #475569;
+      background: rgba(248, 250, 252, 0.92);
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 0.1rem 0.5rem;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+      pointer-events: none;
+    }
+
+    .chem-svg-well.pub-toc:hover .pub-toc-zoom-hint {
+      opacity: 1;
+    }
+
+    .pub-empty-state {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: var(--card-surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      color: var(--muted);
+    }
+
+    /* Graphical Abstract Zoom Lightbox */
+    .toc-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(7, 15, 22, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .toc-modal.open {
+      display: flex;
+    }
+
+    .toc-modal-box {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 14px;
+      max-width: 880px;
+      width: 100%;
+      padding: 1.15rem 1.25rem 1rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .toc-modal-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .toc-modal-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 0.8rem;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.85rem;
+    }
+
+    .toc-modal-foot a {
+      color: #0f766e;
+      font-weight: 700;
       text-decoration: none;
     }
-    .pub-title a:hover {
-      text-decoration: underline;
-      text-decoration-color: #8a9bb5;
-    }
 
-    /* TOC image — sits below the text, full rectangle */
-    .pub-toc {
-      display: inline-block;
-      margin-top: 0.75rem;
-      max-width: 100%;
-      border: 1px solid #d8dde4;
-      border-radius: 5px;
-      overflow: hidden;
+    .toc-modal-close {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 0.38rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .pub-toc a { display: block; }
-    .pub-toc img {
-      width: 100%;
-      height: auto;      /* shows full image, no cropping */
-      display: block;
-      transition: transform 0.2s ease;
-    }
-    .pub-toc:hover img { transform: scale(1.02); }
 
     @media (max-width: 640px) {
-      .pub-num  { font-size: 1.2rem; }
-      .pub-toc  { max-width: 100%; }
+      .pub-card { padding: 1rem; }
+      .pub-explorer-bar { padding: 0.95rem; }
     }
   </style>
 </head>
@@ -120,496 +556,2068 @@
   <section id="publications">
     <div class="section-inner">
       <h2 class="section-title">Publications</h2>
-      <div class="section-gap"></div>
+      <p class="pub-hero-sub">Explore peer-reviewed publications by research theme, search keywords or co-authors, inspect reaction schemes, or copy BibTeX citations in one click.</p>
+
+      <!-- Interactive Publications Explorer Toolbar -->
+      <div class="pub-explorer-bar" aria-label="Publications filter and search controls">
+        <div class="pub-search-row">
+          <div class="pub-search-box">
+            <span class="pub-search-icon" aria-hidden="true">🔎</span>
+            <input type="search" id="pub-search" class="pub-search-input" placeholder="Search by title, journal (e.g. JACS, Angewandte), year, catalyst, or co-author…" autocomplete="off" />
+            <button type="button" id="pub-search-clear" class="pub-search-clear" aria-label="Clear search">&times;</button>
+          </div>
+          <div class="pub-toolbar-btns">
+            <button type="button" id="toggle-first-btn" class="pub-tool-btn" title="Filter papers where Dr. Sripati Jana is First Author">★ First Author</button>
+            <button type="button" id="toggle-all-toc" class="pub-tool-btn is-active" title="Show or hide all graphical reaction schemes">🔬 Schemes: On</button>
+            <button type="button" id="download-bib-btn" class="pub-tool-btn" title="Download BibTeX file for currently shown publications">⬇ Export .bib</button>
+          </div>
+        </div>
+
+        <div class="pub-pills-row" id="topic-pills" role="tablist" aria-label="Filter publications by topic">
+          <button type="button" class="pub-pill active" data-topic="ALL">All Publications <span class="pub-pill-count" data-count-for="ALL">37</span></button>
+          <button type="button" class="pub-pill" data-topic="Chiral Carbene SET">Chiral Carbene SET <span class="pub-pill-count" data-count-for="Chiral Carbene SET">0</span></button>
+          <button type="button" class="pub-pill" data-topic="Photoredox / EnT">Photoredox / EnT <span class="pub-pill-count" data-count-for="Photoredox / EnT">0</span></button>
+          <button type="button" class="pub-pill" data-topic="C–H Functionalization">C–H Functionalization <span class="pub-pill-count" data-count-for="C–H Functionalization">0</span></button>
+          <button type="button" class="pub-pill" data-topic="Metallaphotoredox">Metallaphotoredox <span class="pub-pill-count" data-count-for="Metallaphotoredox">0</span></button>
+          <button type="button" class="pub-pill" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides <span class="pub-pill-count" data-count-for="Carbene &amp; Ylides">0</span></button>
+        </div>
+
+        <div class="pub-status-row">
+          <span id="pub-results-status">Showing all <strong>37</strong> publications</span>
+          <span class="pub-ext-profiles">
+            <a href="https://scholar.google.com/citations?user=dK_K_C8AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar &nearr;</a>
+            <a href="https://orcid.org/0000-0001-7155-8384" target="_blank" rel="noopener">ORCID &nearr;</a>
+          </span>
+        </div>
+      </div>
+
+      <div id="pub-empty-state" class="pub-empty-state">
+        <p style="font-size:0.98rem;font-weight:600;margin-bottom:0.4rem;">No publications match the current filter.</p>
+        <button type="button" id="pub-reset-btn" class="pub-tool-btn">Reset Filters</button>
+      </div>
+
       <div class="pub-period">
-        <h3 class="pub-period-title">Postdoctoral Research — EPFL</h3>
-        <p class="pub-period-sub">(Group of Prof. Nicolai Cramer)</p>
+        <div class="pub-period-head">
+          <div>
+            <h3 class="pub-period-title">Postdoctoral Research — EPFL</h3>
+            <p class="pub-period-sub">(Group of Prof. Nicolai Cramer)</p>
+          </div>
+          <span class="pub-period-count"></span>
+        </div>
         <ul class="pub-list">
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">37</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2025</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1038/s41467-025-58423-z" target="_blank" rel="noopener">Enantioselective acyl-trifluoromethylation of olefins by bulky thiazolium carbene catalysis.</a></p>
-<p class="pub-authors"><strong>Jana, Sripati</strong>; Wodrich, Matthew D; Cramer, Nicolai.</p>
-          <p class="pub-meta"><em>Nature communications</em>, 2025.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1038/s41467-025-58423-z" target="_blank" rel="noopener"><img src="toc-images/37.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">36</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2024</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1021/jacs.4c11947" target="_blank" rel="noopener">Tunable thiazolium carbenes for enantioselective radical three-component dicarbofunctionalizations.</a></p>
-<p class="pub-authors"><strong>Jana, Sripati</strong>; Cramer, Nicolai.</p>
-          <p class="pub-meta"><em>Journal of the American Chemical Society</em>, 2024.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1021/jacs.4c11947" target="_blank" rel="noopener"><img src="toc-images/36.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
+          <li class="pub-item" data-num="37" data-year="2025" data-topics="Chiral Carbene SET" data-first="1">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#37</span>
+                  <span class="pub-year">2025</span>
+                  <span class="pub-lead-badge" title="First / Lead Author">First Author</span>
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Chiral Carbene SET">Chiral Carbene SET</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1038/s41467-025-58423-z" target="_blank" rel="noopener">Enantioselective acyl-trifluoromethylation of olefins by bulky thiazolium carbene catalysis.</a></p>
+              <p class="pub-authors"><strong>Jana, Sripati</strong>; Wodrich, Matthew D; Cramer, Nicolai.</p>
+              <p class="pub-meta"><em>Nature communications</em> <strong>2025</strong>, <em>16</em> (1), 3293.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1038/s41467-025-58423-z" target="_blank" rel="noopener" title="DOI: 10.1038/s41467-025-58423-z">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="37">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="37" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="37" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-37" hidden>
+                <pre class="pub-bib-pre">@article{Jana2025_Naturecomm_37,
+  title = {Enantioselective acyl-trifluoromethylation of olefins by bulky thiazolium carbene catalysis},
+  volume = {16},
+  ISSN = {2041-1723},
+  url = {http://dx.doi.org/10.1038/s41467-025-58423-z},
+  DOI = {10.1038/s41467-025-58423-z},
+  number = {1},
+  journal = {Nature Communications},
+  publisher = {Springer Science and Business Media LLC},
+  author = {Jana, Sripati and Wodrich, Matthew D. and Cramer, Nicolai},
+  year = {2025},
+  month = Apr,
+  pages = {3293}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-37">
+                <div class="chem-svg-well pub-toc" data-num="37" data-caption="Enantioselective Olefin Acyl-Trifluoromethylation" data-url="https://doi.org/10.1038/s41467-025-58423-z" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #37">
+                  <img src="toc-images/37.svg" data-jpg="toc-images/37.jpg" alt="Enantioselective Olefin Acyl-Trifluoromethylation" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="36" data-year="2024" data-topics="Chiral Carbene SET" data-first="1">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#36</span>
+                  <span class="pub-year">2024</span>
+                  <span class="pub-lead-badge" title="First / Lead Author">First Author</span>
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Chiral Carbene SET">Chiral Carbene SET</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1021/jacs.4c11947" target="_blank" rel="noopener">Tunable thiazolium carbenes for enantioselective radical three-component dicarbofunctionalizations.</a></p>
+              <p class="pub-authors"><strong>Jana, Sripati</strong>; Cramer, Nicolai.</p>
+              <p class="pub-meta"><em>Journal of the American Chemical Society</em> <strong>2024</strong>, <em>146</em> (51), 35199–35207.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1021/jacs.4c11947" target="_blank" rel="noopener" title="DOI: 10.1021/jacs.4c11947">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="36">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="36" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="36" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-36" hidden>
+                <pre class="pub-bib-pre">@article{Jana2024_Journaloft_36,
+  title = {Tunable Thiazolium Carbenes for Enantioselective Radical Three-Component Dicarbofunctionalizations},
+  volume = {146},
+  ISSN = {1520-5126},
+  url = {http://dx.doi.org/10.1021/jacs.4c11947},
+  DOI = {10.1021/jacs.4c11947},
+  number = {51},
+  journal = {Journal of the American Chemical Society},
+  publisher = {American Chemical Society (ACS)},
+  author = {Jana, Sripati and Cramer, Nicolai},
+  year = {2024},
+  month = Dec,
+  pages = {35199–35207}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-36">
+                <div class="chem-svg-well pub-toc" data-num="36" data-caption="Enantioselective 3-Component Radical Dicarbofunctionalization" data-url="https://doi.org/10.1021/jacs.4c11947" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #36">
+                  <img src="toc-images/36.svg" data-jpg="toc-images/36.jpg" alt="Enantioselective 3-Component Radical Dicarbofunctionalization" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
         </ul>
       </div>
       <div class="pub-period">
-        <h3 class="pub-period-title">Doctoral Research — RWTH Aachen University</h3>
-        <p class="pub-period-sub">(Group of Prof. René M. Koenigs)</p>
+        <div class="pub-period-head">
+          <div>
+            <h3 class="pub-period-title">Doctoral Research — RWTH Aachen University</h3>
+            <p class="pub-period-sub">(Group of Prof. René M. Koenigs)</p>
+          </div>
+          <span class="pub-period-count"></span>
+        </div>
         <ul class="pub-list">
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">35</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2022</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://publications.rwth-aachen.de/record/852571" target="_blank" rel="noopener">Development of new synthetic strategies for the formation of carbon-carbon and carbon-heteroatom bonds.</a></p>
-<p class="pub-authors"><strong>Jana, Sripati</strong>.</p>
-          <p class="pub-meta"><em>Dissertation, RWTH Aachen University</em>, 2022.</p>
-          <div class="pub-toc"><a href="https://publications.rwth-aachen.de/record/852571" target="_blank" rel="noopener"><img src="toc-images/35.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">34</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2021</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1002/anie.202100299" target="_blank" rel="noopener">Photochemical carbene transfer reactions of aryl/aryl diazoalkanes—experiment and theory.</a></p>
-<p class="pub-authors"><strong>Jana, Sripati</strong>; Pei, Chao; Empel, Claire; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Angewandte Chemie International Edition</em>, 2021.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1002/anie.202100299" target="_blank" rel="noopener"><img src="toc-images/34.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">33</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2021</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1002/chem.202004724" target="_blank" rel="noopener">Multi C− H Functionalization Reactions of Carbazole Heterocycles via Gold‐Catalyzed Carbene Transfer Reactions.</a></p>
-<p class="pub-authors"><strong>Jana, Sripati</strong>; Empel, Claire; Nguyen, Thanh Vinh; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Chemistry–A European Journal</em>, 2021.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1002/chem.202004724" target="_blank" rel="noopener"><img src="toc-images/33.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">32</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2021</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1016/j.checat.2021.04.007" target="_blank" rel="noopener">Photoinduced ruthenium-catalyzed alkyl-alkyl cross-coupling reactions.</a></p>
-<p class="pub-authors"><strong>Jana, Sripati</strong>; Pei, Chao; Bahukhandi, Srishti Ballabh; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Chem Catalysis</em>, 2021.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1016/j.checat.2021.04.007" target="_blank" rel="noopener"><img src="toc-images/32.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">31</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2019</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1002/anie.201915161" target="_blank" rel="noopener">Photoinduced proton transfer reactions for mild O‐H functionalization reactions of unreactive alcohols.</a></p>
-<p class="pub-authors"><strong>Jana, Sripati</strong>; Yang, Zhen; Li, Fang; Empel, Claire; Ho, Junming; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Angewandte Chemie International Edition</em>, 2019.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1002/anie.201915161" target="_blank" rel="noopener"><img src="toc-images/31.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">30</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2020</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1021/acs.orglett.0c01719" target="_blank" rel="noopener">Gold-Catalyzed Carbazolation Reactions of Alkynes.</a></p>
-<p class="pub-authors"><strong>Jana, Sripati</strong>; He, Feifei; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Organic Letters</em>, 2020.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1021/acs.orglett.0c01719" target="_blank" rel="noopener"><img src="toc-images/30.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">29</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2020</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1002/chem.202002556" target="_blank" rel="noopener">Recent Perspectives on Rearrangement Reactions of Ylides via Carbene Transfer Reactions.</a></p>
-<p class="pub-authors"><strong>Jana, Sripati</strong>; Guo, Yujing; Koenigs, R. M.</p>
-          <p class="pub-meta"><em>Chemistry—A European Journal</em>, 2020.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1002/chem.202002556" target="_blank" rel="noopener"><img src="toc-images/29.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">28</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2020</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1021/acscatal.0c02230" target="_blank" rel="noopener">C-H Functionalization Reactions of Unprotected N-Heterocycles by Gold-Catalyzed Carbene Transfer.</a></p>
-<p class="pub-authors"><strong>Jana, Sripati</strong>; Empel, Claire; Pei, Chao; Aseeva, Polina; Nguyen, Thanh V.; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>ACS Catalysis</em>, 2020.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1021/acscatal.0c02230" target="_blank" rel="noopener"><img src="toc-images/28.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">27</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2020</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1002/adsc.202000962" target="_blank" rel="noopener">Gold‐catalyzed C− H Functionalization of Phenothiazines with Aryldiazoacetates.</a></p>
-<p class="pub-authors"><strong>Jana, Sripati</strong>; Empel, Claire; Pei, Chao; Vinh Nguyen, Thanh; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Advanced Synthesis &amp; Catalysis</em>, 2020.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1002/adsc.202000962" target="_blank" rel="noopener"><img src="toc-images/27.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">26</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2019</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1002/ajoc.201900099" target="_blank" rel="noopener">Doyle Kirmse rearrangement reactions of difluoroacetates.</a></p>
-<p class="pub-authors"><strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Asian Journal of Organic Chemistry</em>, 2019.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1002/ajoc.201900099" target="_blank" rel="noopener"><img src="toc-images/26.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">25</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2019</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1021/acs.orglett.9b01092" target="_blank" rel="noopener">Rhodium-Catalyzed Carbene Transfer Reactions for Sigmatropic Rearrangement Reactions of Selenium Ylides.</a></p>
-<p class="pub-authors"><strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Organic Letter</em>, 2019.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1021/acs.orglett.9b01092" target="_blank" rel="noopener"><img src="toc-images/25.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">24</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2019</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1039/C9SC04069B" target="_blank" rel="noopener">Photochemical ring expansion reactions: synthesis of tetrahydrofuran derivatives and mechanism studies.</a></p>
-<p class="pub-authors"><strong>Jana, Sripati</strong>; Zhen, Yang; Pei, Cao; Xu, Xinfang; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Chemical Science</em>, 2019.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1039/C9SC04069B" target="_blank" rel="noopener"><img src="toc-images/24.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">23</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2019</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1039/C9CC06830A" target="_blank" rel="noopener">Rhodium catalysed synthesis of seleno-ketals via carbene transfer reactions of diazoesters.</a></p>
-<p class="pub-authors"><strong>Jana, Sripati</strong>; Aseeva, Polina; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Chemical Communication</em>, 2019.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1039/C9CC06830A" target="_blank" rel="noopener"><img src="toc-images/23.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">22</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2019</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1002/chem.201904994" target="_blank" rel="noopener">Stoichiometric photochemical carbene transfer reactions via Bamford Stevens reaction.</a></p>
-<p class="pub-authors"><strong>Jana, Sripati</strong>; Li, Fang; Empel, Claire; Verspeek, Dennis; Aseeva, Polina; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Chemistry European Journal</em>, 2019.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1002/chem.201904994" target="_blank" rel="noopener"><img src="toc-images/22.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">21</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2022</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1021/acscatal.2c01267" target="_blank" rel="noopener">Unlocking C–H Functionalization at Room Temperature via a Light-Mediated Protodemetalation Reaction.</a></p>
-<p class="pub-authors">Empel, Claire; <strong>Jana, Sripati</strong>; Koodan, Adithyaraj; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>ACS Catalysis</em>, 2022.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1021/acscatal.2c01267" target="_blank" rel="noopener"><img src="toc-images/21.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">20</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2021</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1002/ajoc.202000709" target="_blank" rel="noopener">Brønsted acid‐catalyzed Reactions of Unprotected N‐heterocycles with Aryl/Aryl Diazoalkanes.</a></p>
-<p class="pub-authors">Bahukhandi, Srishti Ballabh; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Asian Journal of Organic Chemistry</em>, 2021.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1002/ajoc.202000709" target="_blank" rel="noopener"><img src="toc-images/20.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">19</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2023</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1002/chem.202300214" target="_blank" rel="noopener">C− H Functionalization of Heterocycles with Triplet Carbenes by means of an Unexpected 1, 2‐Alkyl Radical Migration.</a></p>
-<p class="pub-authors">Empel, Claire; <strong>Jana, Sripati</strong>; Ciszewski, Łukasz W; Zawada, Katarzyna; Pei, Chao; Gryko, Dorota; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Chemistry–A European Journal</em>, 2023.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1002/chem.202300214" target="_blank" rel="noopener"><img src="toc-images/19.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">18</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2023</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1002/9783527830237.ch6" target="_blank" rel="noopener">Homologations via Carbene‐Mediated Rearrangement Reactions.</a></p>
-<p class="pub-authors">Empel, Claire; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Homologation Reactions: Reagents, Applications, and Mechanisms</em>, 2023.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1002/9783527830237.ch6" target="_blank" rel="noopener"><img src="toc-images/18.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">17</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2023</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1021/acscatal.3c02468" target="_blank" rel="noopener">Catalytic Olefin Cyclopropanation with In Situ-Generated Dialkyl Diazomethanes via Co (II)-Based Metalloradical Catalysis.</a></p>
-<p class="pub-authors">Cai, Bao-Gui; Empel, Claire; <strong>Jana, Sripati</strong>; Xuan, Jun; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>ACS Catalysis</em>, 2023.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1021/acscatal.3c02468" target="_blank" rel="noopener"><img src="toc-images/17.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">16</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2022</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1002/chem.202104321" target="_blank" rel="noopener">Rhodium‐Catalyzed C− H Methylation and Alkylation Reactions by Carbene‐Transfer Reactions.</a></p>
-<p class="pub-authors">Empel, Claire; <strong>Jana, Sripati</strong>; Langletz, Tim; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Chemistry–A European Journal</em>, 2022.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1002/chem.202104321" target="_blank" rel="noopener"><img src="toc-images/16.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">15</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2022</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1002/chem.202104397" target="_blank" rel="noopener">Proton or carbene transfer? On the dark and light reaction of diazoalkanes with alcohols.</a></p>
-<p class="pub-authors">Empel, Claire; Pei, Chao; He, Feifei; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Chemistry–A European Journal</em>, 2022.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1002/chem.202104397" target="_blank" rel="noopener"><img src="toc-images/15.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">14</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2022</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1002/cptc.202100293" target="_blank" rel="noopener">Photochemical nitrene transfer reactions of iminoiodinanes with sulfides.</a></p>
-<p class="pub-authors">Guo, Yujing; Pei, Chao; Empel, Claire; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>ChemPhotoChem</em>, 2022.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1002/cptc.202100293" target="_blank" rel="noopener"><img src="toc-images/14.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">13</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2022</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1016/j.checat.2022.05.014" target="_blank" rel="noopener">Intermolecular amination of allenes via 2-fold photocatalytic nitrene transfer reactions.</a></p>
-<p class="pub-authors">Guo, Yujing; Empel, Claire; Pei, Chao; Fang, Hao; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Chem Catalysis</em>, 2022.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1016/j.checat.2022.05.014" target="_blank" rel="noopener"><img src="toc-images/13.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">12</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2022</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1002/adsc.202200654" target="_blank" rel="noopener">Furan synthesis via triplet sensitization of acceptor/acceptor diazoalkanes.</a></p>
-<p class="pub-authors">Zhu, Siqi; Li, Fang; Empel, Claire; <strong>Jana, Sripati</strong>; Pei, Chao; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Advanced Synthesis &amp; Catalysis</em>, 2022.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1002/adsc.202200654" target="_blank" rel="noopener"><img src="toc-images/12.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">11</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2022</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1016/j.tchem.2022.100024" target="_blank" rel="noopener">Stereoconvergent, photocatalytic cyclopropanation reactions of β-substituted styrenes with ethyl diazoacetate.</a></p>
-<p class="pub-authors">Langletz, Tim; Empel, Claire; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Tetrahedron Chem</em>, 2022.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1016/j.tchem.2022.100024" target="_blank" rel="noopener"><img src="toc-images/11.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">10</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2022</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1071/CH22168" target="_blank" rel="noopener">Aryl/aryl diazoalkanes in rhodium (II)-catalyzed rearrangements of sulfur ylides.</a></p>
-<p class="pub-authors">Kloene, Lennard; <strong>Jana, Sripati</strong>; Empel, Claire; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Australian Journal of Chemistry</em>, 2022.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1071/CH22168" target="_blank" rel="noopener"><img src="toc-images/10.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">9</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2021</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1142/9781786349620_0007" target="_blank" rel="noopener">Iron-Catalyzed C–H Functionalization Reactions via Carbene and Nitrene Transfer Reactions.</a></p>
-<p class="pub-authors">Empel, Claire; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Iron Catalysis: Design and Applications</em>, 2021.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1142/9781786349620_0007" target="_blank" rel="noopener"><img src="toc-images/9.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">8</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2021</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://www.thieme-connect.com/products/ejournals/abstract/10.1055/a-1577-5864" target="_blank" rel="noopener">Advances in [1, 2]-sigmatropic rearrangements of onium ylides via carbene transfer reactions.</a></p>
-<p class="pub-authors">Empel, Claire; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Synthesis</em>, 2021.</p>
-          <div class="pub-toc"><a href="https://www.thieme-connect.com/products/ejournals/abstract/10.1055/a-1577-5864" target="_blank" rel="noopener"><img src="toc-images/8.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">7</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2020</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.3390/molecules25040880" target="_blank" rel="noopener">C-H Functionalization via Iron-Catalyzed Carbene-Transfer Reactions.</a></p>
-<p class="pub-authors">Empel, Claire; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Molecules</em>, 2020.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.3390/molecules25040880" target="_blank" rel="noopener"><img src="toc-images/7.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">6</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2020</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1002/adsc.202000818" target="_blank" rel="noopener">Photochemical O− H Functionalization Reactions of Cyclic Diazoamides.</a></p>
-<p class="pub-authors">Empel, Claire; Verspeek, Dennis; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Advanced Synthesis &amp; Catalysis</em>, 2020.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1002/adsc.202000818" target="_blank" rel="noopener"><img src="toc-images/6.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">5</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2020</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1021/acs.joc.0c01678" target="_blank" rel="noopener">Gold-catalyzed sigmatropic rearrangement reactions via carbene transfer reactions.</a></p>
-<p class="pub-authors">He, Feifei; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>The Journal of Organic Chemistry</em>, 2020.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1021/acs.joc.0c01678" target="_blank" rel="noopener"><img src="toc-images/5.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">4</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2020</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1021/acs.orglett.0c02564" target="_blank" rel="noopener">Photochemical O–H functionalization of aryldiazoacetates with phenols via proton transfer.</a></p>
-<p class="pub-authors">Empel, Claire; <strong>Jana, Sripati</strong>; Pei, Chao; Nguyen, Thanh Vinh; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>Organic letters</em>, 2020.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1021/acs.orglett.0c02564" target="_blank" rel="noopener"><img src="toc-images/4.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">3</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2020</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1021/acscatal.0c04564" target="_blank" rel="noopener">Synthesis of trifluoromethylated aziridines via photocatalytic amination reaction.</a></p>
-<p class="pub-authors">Guo, Yujing; Pei, Chao; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
-          <p class="pub-meta"><em>ACS Catalysis</em>, 2020.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1021/acscatal.0c04564" target="_blank" rel="noopener"><img src="toc-images/3.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
+          <li class="pub-item" data-num="35" data-year="2022" data-topics="Photoredox / EnT|C–H Functionalization|Metallaphotoredox" data-first="1">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#35</span>
+                  <span class="pub-year">2022</span>
+                  <span class="pub-lead-badge" title="First / Lead Author">First Author</span>
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Photoredox / EnT">Photoredox / EnT</button><button type="button" class="pub-topic-tag" data-topic="C–H Functionalization">C–H Functionalization</button><button type="button" class="pub-topic-tag" data-topic="Metallaphotoredox">Metallaphotoredox</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://publications.rwth-aachen.de/record/852571" target="_blank" rel="noopener">Development of new synthetic strategies for the formation of carbon-carbon and carbon-heteroatom bonds.</a></p>
+              <p class="pub-authors"><strong>Jana, Sripati</strong>.</p>
+              <p class="pub-meta"><em>Dissertation, RWTH Aachen University</em>, <strong>2022</strong>.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://publications.rwth-aachen.de/record/852571" target="_blank" rel="noopener" title="Thesis Record">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="35">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="35" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="35" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-35" hidden>
+                <pre class="pub-bib-pre">@phdthesis{Jana2022_RWTH_35,
+  author = {Jana, Sripati},
+  title  = {Development of new synthetic strategies for the formation of carbon-carbon and carbon-heteroatom bonds},
+  school = {RWTH Aachen University},
+  year   = {2022},
+  url    = {https://publications.rwth-aachen.de/record/852571}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-35">
+                <div class="chem-svg-well pub-toc" data-num="35" data-caption="Catalytic &amp; Photochemical C–C / C–X Bond Construction" data-url="https://publications.rwth-aachen.de/record/852571" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #35">
+                  <img src="toc-images/35.svg" data-jpg="toc-images/35.jpg" alt="Catalytic &amp; Photochemical C–C / C–X Bond Construction" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="34" data-year="2021" data-topics="Photoredox / EnT" data-first="1">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#34</span>
+                  <span class="pub-year">2021</span>
+                  <span class="pub-lead-badge" title="First / Lead Author">First Author</span>
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Photoredox / EnT">Photoredox / EnT</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1002/anie.202100299" target="_blank" rel="noopener">Photochemical carbene transfer reactions of aryl/aryl diazoalkanes—experiment and theory.</a></p>
+              <p class="pub-authors"><strong>Jana, Sripati</strong>; Pei, Chao; Empel, Claire; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Angewandte Chemie International Edition</em> <strong>2021</strong>, <em>60</em> (24), 13271–13279.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/anie.202100299" target="_blank" rel="noopener" title="DOI: 10.1002/anie.202100299">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="34">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="34" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="34" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-34" hidden>
+                <pre class="pub-bib-pre">@article{Jana2021_Angewandte_34,
+  title = {Photochemical Carbene Transfer Reactions of Aryl/Aryl Diazoalkanes—Experiment and Theory},
+  volume = {60},
+  ISSN = {1521-3773},
+  url = {http://dx.doi.org/10.1002/anie.202100299},
+  DOI = {10.1002/anie.202100299},
+  number = {24},
+  journal = {Angewandte Chemie International Edition},
+  publisher = {Wiley},
+  author = {Jana, Sripati and Pei, Chao and Empel, Claire and Koenigs, Rene M.},
+  year = {2021},
+  month = May,
+  pages = {13271–13279}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-34">
+                <div class="chem-svg-well pub-toc" data-num="34" data-caption="Photochemical Carbene Transfer of Aryl/Aryl Diazoalkanes" data-url="https://doi.org/10.1002/anie.202100299" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #34">
+                  <img src="toc-images/34.svg" data-jpg="toc-images/34.jpg" alt="Photochemical Carbene Transfer of Aryl/Aryl Diazoalkanes" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="33" data-year="2021" data-topics="C–H Functionalization|Carbene &amp; Ylides" data-first="1">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#33</span>
+                  <span class="pub-year">2021</span>
+                  <span class="pub-lead-badge" title="First / Lead Author">First Author</span>
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="C–H Functionalization">C–H Functionalization</button><button type="button" class="pub-topic-tag" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1002/chem.202004724" target="_blank" rel="noopener">Multi C− H Functionalization Reactions of Carbazole Heterocycles via Gold‐Catalyzed Carbene Transfer Reactions.</a></p>
+              <p class="pub-authors"><strong>Jana, Sripati</strong>; Empel, Claire; Nguyen, Thanh Vinh; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Chemistry–A European Journal</em> <strong>2021</strong>, <em>27</em> (8), 2628–2632.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/chem.202004724" target="_blank" rel="noopener" title="DOI: 10.1002/chem.202004724">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="33">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="33" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="33" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-33" hidden>
+                <pre class="pub-bib-pre">@article{Jana2021_ChemistryA_33,
+  title = {Multi C−H Functionalization Reactions of Carbazole Heterocycles via Gold‐Catalyzed Carbene Transfer Reactions},
+  volume = {27},
+  ISSN = {1521-3765},
+  url = {http://dx.doi.org/10.1002/chem.202004724},
+  DOI = {10.1002/chem.202004724},
+  number = {8},
+  journal = {Chemistry – A European Journal},
+  publisher = {Wiley},
+  author = {Jana, Sripati and Empel, Claire and Nguyen, Thanh Vinh and Koenigs, Rene M.},
+  year = {2021},
+  month = Jan,
+  pages = {2628–2632}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-33">
+                <div class="chem-svg-well pub-toc" data-num="33" data-caption="Multi C–H Functionalization of Unprotected Carbazoles" data-url="https://doi.org/10.1002/chem.202004724" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #33">
+                  <img src="toc-images/33.svg" data-jpg="toc-images/33.jpg" alt="Multi C–H Functionalization of Unprotected Carbazoles" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="32" data-year="2021" data-topics="Metallaphotoredox|Photoredox / EnT" data-first="1">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#32</span>
+                  <span class="pub-year">2021</span>
+                  <span class="pub-lead-badge" title="First / Lead Author">First Author</span>
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Metallaphotoredox">Metallaphotoredox</button><button type="button" class="pub-topic-tag" data-topic="Photoredox / EnT">Photoredox / EnT</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1016/j.checat.2021.04.007" target="_blank" rel="noopener">Photoinduced ruthenium-catalyzed alkyl-alkyl cross-coupling reactions.</a></p>
+              <p class="pub-authors"><strong>Jana, Sripati</strong>; Pei, Chao; Bahukhandi, Srishti Ballabh; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Chem Catalysis</em> <strong>2021</strong>, <em>1</em> (2), 467–479.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1016/j.checat.2021.04.007" target="_blank" rel="noopener" title="DOI: 10.1016/j.checat.2021.04.007">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="32">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="32" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="32" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-32" hidden>
+                <pre class="pub-bib-pre">@article{Jana2021_ChemCataly_32,
+  title = {Photoinduced ruthenium-catalyzed alkyl-alkyl cross-coupling reactions},
+  volume = {1},
+  ISSN = {2667-1093},
+  url = {http://dx.doi.org/10.1016/j.checat.2021.04.007},
+  DOI = {10.1016/j.checat.2021.04.007},
+  number = {2},
+  journal = {Chem Catalysis},
+  publisher = {Elsevier BV},
+  author = {Jana, Sripati and Pei, Chao and Bahukhandi, Srishti Ballabh and Koenigs, Rene M.},
+  year = {2021},
+  month = July,
+  pages = {467–479}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-32">
+                <div class="chem-svg-well pub-toc" data-num="32" data-caption="Photoinduced Ru-Catalyzed Alkyl–Alkyl Cross-Coupling" data-url="https://doi.org/10.1016/j.checat.2021.04.007" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #32">
+                  <img src="toc-images/32.svg" data-jpg="toc-images/32.jpg" alt="Photoinduced Ru-Catalyzed Alkyl–Alkyl Cross-Coupling" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="31" data-year="2019" data-topics="Photoredox / EnT" data-first="1">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#31</span>
+                  <span class="pub-year">2019</span>
+                  <span class="pub-lead-badge" title="First / Lead Author">First Author</span>
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Photoredox / EnT">Photoredox / EnT</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1002/anie.201915161" target="_blank" rel="noopener">Photoinduced proton transfer reactions for mild O‐H functionalization reactions of unreactive alcohols.</a></p>
+              <p class="pub-authors"><strong>Jana, Sripati</strong>; Yang, Zhen; Li, Fang; Empel, Claire; Ho, Junming; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Angewandte Chemie International Edition</em> <strong>2020</strong>, <em>59</em> (14), 5562–5566.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/anie.201915161" target="_blank" rel="noopener" title="DOI: 10.1002/anie.201915161">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="31">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="31" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="31" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-31" hidden>
+                <pre class="pub-bib-pre">@article{Jana2019_Angewandte_31,
+  title = {Photoinduced Proton‐Transfer Reactions for Mild O‐H Functionalization of Unreactive Alcohols},
+  volume = {59},
+  ISSN = {1521-3773},
+  url = {http://dx.doi.org/10.1002/anie.201915161},
+  DOI = {10.1002/anie.201915161},
+  number = {14},
+  journal = {Angewandte Chemie International Edition},
+  publisher = {Wiley},
+  author = {Jana, Sripati and Yang, Zhen and Li, Fang and Empel, Claire and Ho, Junming and Koenigs, Rene M.},
+  year = {2020},
+  month = Feb,
+  pages = {5562–5566}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-31">
+                <div class="chem-svg-well pub-toc" data-num="31" data-caption="Photoinduced O–H Functionalization of Unreactive Alcohols" data-url="https://doi.org/10.1002/anie.201915161" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #31">
+                  <img src="toc-images/31.svg" data-jpg="toc-images/31.jpg" alt="Photoinduced O–H Functionalization of Unreactive Alcohols" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="30" data-year="2020" data-topics="C–H Functionalization|Carbene &amp; Ylides" data-first="1">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#30</span>
+                  <span class="pub-year">2020</span>
+                  <span class="pub-lead-badge" title="First / Lead Author">First Author</span>
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="C–H Functionalization">C–H Functionalization</button><button type="button" class="pub-topic-tag" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1021/acs.orglett.0c01719" target="_blank" rel="noopener">Gold-Catalyzed Carbazolation Reactions of Alkynes.</a></p>
+              <p class="pub-authors"><strong>Jana, Sripati</strong>; He, Feifei; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Organic Letters</em> <strong>2020</strong>, <em>22</em> (12), 4873–4877.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1021/acs.orglett.0c01719" target="_blank" rel="noopener" title="DOI: 10.1021/acs.orglett.0c01719">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="30">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="30" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="30" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-30" hidden>
+                <pre class="pub-bib-pre">@article{Jana2020_OrganicLet_30,
+  title = {Gold-Catalyzed Carbazolation Reactions of Alkynes},
+  volume = {22},
+  ISSN = {1523-7052},
+  url = {http://dx.doi.org/10.1021/acs.orglett.0c01719},
+  DOI = {10.1021/acs.orglett.0c01719},
+  number = {12},
+  journal = {Organic Letters},
+  publisher = {American Chemical Society (ACS)},
+  author = {Jana, Sripati and He, Feifei and Koenigs, Rene M.},
+  year = {2020},
+  month = June,
+  pages = {4873–4877}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-30">
+                <div class="chem-svg-well pub-toc" data-num="30" data-caption="Gold-Catalyzed Carbazolation of Terminal Alkynes" data-url="https://doi.org/10.1021/acs.orglett.0c01719" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #30">
+                  <img src="toc-images/30.svg" data-jpg="toc-images/30.jpg" alt="Gold-Catalyzed Carbazolation of Terminal Alkynes" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="29" data-year="2020" data-topics="Carbene &amp; Ylides" data-first="1">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#29</span>
+                  <span class="pub-year">2020</span>
+                  <span class="pub-lead-badge" title="First / Lead Author">First Author</span>
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1002/chem.202002556" target="_blank" rel="noopener">Recent Perspectives on Rearrangement Reactions of Ylides via Carbene Transfer Reactions.</a></p>
+              <p class="pub-authors"><strong>Jana, Sripati</strong>; Guo, Yujing; Koenigs, R. M.</p>
+              <p class="pub-meta"><em>Chemistry—A European Journal</em> <strong>2020</strong>, <em>27</em> (4), 1270–1281.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/chem.202002556" target="_blank" rel="noopener" title="DOI: 10.1002/chem.202002556">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="29">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="29" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="29" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-29" hidden>
+                <pre class="pub-bib-pre">@article{Jana2020_ChemistryA_29,
+  title = {Recent Perspectives on Rearrangement Reactions of Ylides via Carbene Transfer Reactions},
+  volume = {27},
+  ISSN = {1521-3765},
+  url = {http://dx.doi.org/10.1002/chem.202002556},
+  DOI = {10.1002/chem.202002556},
+  number = {4},
+  journal = {Chemistry – A European Journal},
+  publisher = {Wiley},
+  author = {Jana, Sripati and Guo, Yujing and Koenigs, Rene M.},
+  year = {2020},
+  month = Oct,
+  pages = {1270–1281}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-29">
+                <div class="chem-svg-well pub-toc" data-num="29" data-caption="Ylide Rearrangement Perspectives via Carbene Transfer" data-url="https://doi.org/10.1002/chem.202002556" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #29">
+                  <img src="toc-images/29.svg" data-jpg="toc-images/29.jpg" alt="Ylide Rearrangement Perspectives via Carbene Transfer" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="28" data-year="2020" data-topics="C–H Functionalization|Carbene &amp; Ylides" data-first="1">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#28</span>
+                  <span class="pub-year">2020</span>
+                  <span class="pub-lead-badge" title="First / Lead Author">First Author</span>
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="C–H Functionalization">C–H Functionalization</button><button type="button" class="pub-topic-tag" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1021/acscatal.0c02230" target="_blank" rel="noopener">C-H Functionalization Reactions of Unprotected N-Heterocycles by Gold-Catalyzed Carbene Transfer.</a></p>
+              <p class="pub-authors"><strong>Jana, Sripati</strong>; Empel, Claire; Pei, Chao; Aseeva, Polina; Nguyen, Thanh V.; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>ACS Catalysis</em> <strong>2020</strong>, <em>10</em> (17), 9925–9931.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1021/acscatal.0c02230" target="_blank" rel="noopener" title="DOI: 10.1021/acscatal.0c02230">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="28">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="28" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="28" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-28" hidden>
+                <pre class="pub-bib-pre">@article{Jana2020_ACSCatalys_28,
+  title = {C–H Functionalization Reactions of Unprotected
+                    &lt;i&gt;N&lt;/i&gt;
+                    -Heterocycles by Gold-Catalyzed Carbene Transfer},
+  volume = {10},
+  ISSN = {2155-5435},
+  url = {http://dx.doi.org/10.1021/acscatal.0c02230},
+  DOI = {10.1021/acscatal.0c02230},
+  number = {17},
+  journal = {ACS Catalysis},
+  publisher = {American Chemical Society (ACS)},
+  author = {Jana, Sripati and Empel, Claire and Pei, Chao and Aseeva, Polina and Nguyen, Thanh V. and Koenigs, Rene M.},
+  year = {2020},
+  month = Aug,
+  pages = {9925–9931}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-28">
+                <div class="chem-svg-well pub-toc" data-num="28" data-caption="Au-Catalyzed C–H Functionalization of Unprotected N-Heterocycles" data-url="https://doi.org/10.1021/acscatal.0c02230" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #28">
+                  <img src="toc-images/28.svg" data-jpg="toc-images/28.jpg" alt="Au-Catalyzed C–H Functionalization of Unprotected N-Heterocycles" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="27" data-year="2020" data-topics="C–H Functionalization|Carbene &amp; Ylides" data-first="1">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#27</span>
+                  <span class="pub-year">2020</span>
+                  <span class="pub-lead-badge" title="First / Lead Author">First Author</span>
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="C–H Functionalization">C–H Functionalization</button><button type="button" class="pub-topic-tag" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1002/adsc.202000962" target="_blank" rel="noopener">Gold‐catalyzed C− H Functionalization of Phenothiazines with Aryldiazoacetates.</a></p>
+              <p class="pub-authors"><strong>Jana, Sripati</strong>; Empel, Claire; Pei, Chao; Vinh Nguyen, Thanh; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Advanced Synthesis &amp; Catalysis</em> <strong>2020</strong>, <em>362</em> (24), 5721–5727.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/adsc.202000962" target="_blank" rel="noopener" title="DOI: 10.1002/adsc.202000962">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="27">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="27" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="27" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-27" hidden>
+                <pre class="pub-bib-pre">@article{Jana2020_AdvancedSy_27,
+  title = {Gold‐catalyzed C−H Functionalization of Phenothiazines with Aryldiazoacetates},
+  volume = {362},
+  ISSN = {1615-4169},
+  url = {http://dx.doi.org/10.1002/adsc.202000962},
+  DOI = {10.1002/adsc.202000962},
+  number = {24},
+  journal = {Advanced Synthesis &amp;amp; Catalysis},
+  publisher = {Wiley},
+  author = {Jana, Sripati and Empel, Claire and Pei, Chao and Vinh Nguyen, Thanh and Koenigs, Rene M.},
+  year = {2020},
+  month = Nov,
+  pages = {5721–5727}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-27">
+                <div class="chem-svg-well pub-toc" data-num="27" data-caption="Gold-Catalyzed C–H Functionalization of Phenothiazines" data-url="https://doi.org/10.1002/adsc.202000962" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #27">
+                  <img src="toc-images/27.svg" data-jpg="toc-images/27.jpg" alt="Gold-Catalyzed C–H Functionalization of Phenothiazines" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="26" data-year="2019" data-topics="Carbene &amp; Ylides" data-first="1">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#26</span>
+                  <span class="pub-year">2019</span>
+                  <span class="pub-lead-badge" title="First / Lead Author">First Author</span>
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1002/ajoc.201900099" target="_blank" rel="noopener">Doyle Kirmse rearrangement reactions of difluoroacetates.</a></p>
+              <p class="pub-authors"><strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Asian Journal of Organic Chemistry</em> <strong>2019</strong>, <em>8</em> (5), 683–686.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/ajoc.201900099" target="_blank" rel="noopener" title="DOI: 10.1002/ajoc.201900099">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="26">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="26" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="26" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-26" hidden>
+                <pre class="pub-bib-pre">@article{Jana2019_AsianJourn_26,
+  title = {Doyle‐Kirmse Rearrangement Reactions of Difluoroacetates},
+  volume = {8},
+  ISSN = {2193-5815},
+  url = {http://dx.doi.org/10.1002/ajoc.201900099},
+  DOI = {10.1002/ajoc.201900099},
+  number = {5},
+  journal = {Asian Journal of Organic Chemistry},
+  publisher = {Wiley},
+  author = {Jana, Sripati and Koenigs, Rene M.},
+  year = {2019},
+  month = Apr,
+  pages = {683–686}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-26">
+                <div class="chem-svg-well pub-toc" data-num="26" data-caption="Doyle–Kirmse Rearrangement of Difluoroacetates" data-url="https://doi.org/10.1002/ajoc.201900099" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #26">
+                  <img src="toc-images/26.svg" data-jpg="toc-images/26.jpg" alt="Doyle–Kirmse Rearrangement of Difluoroacetates" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="25" data-year="2019" data-topics="Carbene &amp; Ylides" data-first="1">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#25</span>
+                  <span class="pub-year">2019</span>
+                  <span class="pub-lead-badge" title="First / Lead Author">First Author</span>
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1021/acs.orglett.9b01092" target="_blank" rel="noopener">Rhodium-Catalyzed Carbene Transfer Reactions for Sigmatropic Rearrangement Reactions of Selenium Ylides.</a></p>
+              <p class="pub-authors"><strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Organic Letter</em> <strong>2019</strong>, <em>21</em> (10), 3653–3657.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1021/acs.orglett.9b01092" target="_blank" rel="noopener" title="DOI: 10.1021/acs.orglett.9b01092">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="25">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="25" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="25" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-25" hidden>
+                <pre class="pub-bib-pre">@article{Jana2019_OrganicLet_25,
+  title = {Rhodium-Catalyzed Carbene Transfer Reactions for Sigmatropic Rearrangement Reactions of Selenium Ylides},
+  volume = {21},
+  ISSN = {1523-7052},
+  url = {http://dx.doi.org/10.1021/acs.orglett.9b01092},
+  DOI = {10.1021/acs.orglett.9b01092},
+  number = {10},
+  journal = {Organic Letters},
+  publisher = {American Chemical Society (ACS)},
+  author = {Jana, Sripati and Koenigs, Rene M.},
+  year = {2019},
+  month = Apr,
+  pages = {3653–3657}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-25">
+                <div class="chem-svg-well pub-toc" data-num="25" data-caption="Rh-Catalyzed Sigmatropic Rearrangement of Selenium Ylides" data-url="https://doi.org/10.1021/acs.orglett.9b01092" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #25">
+                  <img src="toc-images/25.svg" data-jpg="toc-images/25.jpg" alt="Rh-Catalyzed Sigmatropic Rearrangement of Selenium Ylides" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="24" data-year="2019" data-topics="Photoredox / EnT|Carbene &amp; Ylides" data-first="1">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#24</span>
+                  <span class="pub-year">2019</span>
+                  <span class="pub-lead-badge" title="First / Lead Author">First Author</span>
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Photoredox / EnT">Photoredox / EnT</button><button type="button" class="pub-topic-tag" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1039/C9SC04069B" target="_blank" rel="noopener">Photochemical ring expansion reactions: synthesis of tetrahydrofuran derivatives and mechanism studies.</a></p>
+              <p class="pub-authors"><strong>Jana, Sripati</strong>; Zhen, Yang; Pei, Cao; Xu, Xinfang; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Chemical Science</em> <strong>2019</strong>, <em>10</em> (43), 10129–10134.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1039/C9SC04069B" target="_blank" rel="noopener" title="DOI: 10.1039/C9SC04069B">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="24">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="24" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="24" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-24" hidden>
+                <pre class="pub-bib-pre">@article{Jana2019_ChemicalSc_24,
+  title = {Photochemical ring expansion reactions: synthesis of tetrahydrofuran derivatives and mechanism studies},
+  volume = {10},
+  ISSN = {2041-6539},
+  url = {http://dx.doi.org/10.1039/C9SC04069B},
+  DOI = {10.1039/c9sc04069b},
+  number = {43},
+  journal = {Chemical Science},
+  publisher = {Royal Society of Chemistry (RSC)},
+  author = {Jana, Sripati and Yang, Zhen and Pei, Chao and Xu, Xinfang and Koenigs, Rene M.},
+  year = {2019},
+  pages = {10129–10134}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-24">
+                <div class="chem-svg-well pub-toc" data-num="24" data-caption="Photochemical Oxetane → Tetrahydrofuran Ring Expansion" data-url="https://doi.org/10.1039/C9SC04069B" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #24">
+                  <img src="toc-images/24.svg" data-jpg="toc-images/24.jpg" alt="Photochemical Oxetane → Tetrahydrofuran Ring Expansion" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="23" data-year="2019" data-topics="Carbene &amp; Ylides" data-first="1">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#23</span>
+                  <span class="pub-year">2019</span>
+                  <span class="pub-lead-badge" title="First / Lead Author">First Author</span>
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1039/C9CC06830A" target="_blank" rel="noopener">Rhodium catalysed synthesis of seleno-ketals via carbene transfer reactions of diazoesters.</a></p>
+              <p class="pub-authors"><strong>Jana, Sripati</strong>; Aseeva, Polina; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Chemical Communication</em> <strong>2019</strong>, <em>55</em> (85), 12825–12828.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1039/C9CC06830A" target="_blank" rel="noopener" title="DOI: 10.1039/C9CC06830A">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="23">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="23" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="23" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-23" hidden>
+                <pre class="pub-bib-pre">@article{Jana2019_ChemicalCo_23,
+  title = {Rhodium catalysed synthesis of seleno-ketals
+                    &lt;i&gt;via&lt;/i&gt;
+                    carbene transfer reactions of diazoesters},
+  volume = {55},
+  ISSN = {1364-548X},
+  url = {http://dx.doi.org/10.1039/C9CC06830A},
+  DOI = {10.1039/c9cc06830a},
+  number = {85},
+  journal = {Chemical Communications},
+  publisher = {Royal Society of Chemistry (RSC)},
+  author = {Jana, Sripati and Aseeva, Polina and Koenigs, Rene M.},
+  year = {2019},
+  pages = {12825–12828}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-23">
+                <div class="chem-svg-well pub-toc" data-num="23" data-caption="Rh-Catalyzed Synthesis of Seleno-Ketals from Diazoesters" data-url="https://doi.org/10.1039/C9CC06830A" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #23">
+                  <img src="toc-images/23.svg" data-jpg="toc-images/23.jpg" alt="Rh-Catalyzed Synthesis of Seleno-Ketals from Diazoesters" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="22" data-year="2019" data-topics="Photoredox / EnT|Carbene &amp; Ylides" data-first="1">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#22</span>
+                  <span class="pub-year">2019</span>
+                  <span class="pub-lead-badge" title="First / Lead Author">First Author</span>
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Photoredox / EnT">Photoredox / EnT</button><button type="button" class="pub-topic-tag" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1002/chem.201904994" target="_blank" rel="noopener">Stoichiometric photochemical carbene transfer reactions via Bamford Stevens reaction.</a></p>
+              <p class="pub-authors"><strong>Jana, Sripati</strong>; Li, Fang; Empel, Claire; Verspeek, Dennis; Aseeva, Polina; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Chemistry European Journal</em> <strong>2020</strong>, <em>26</em> (12), 2586–2591.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/chem.201904994" target="_blank" rel="noopener" title="DOI: 10.1002/chem.201904994">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="22">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="22" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="22" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-22" hidden>
+                <pre class="pub-bib-pre">@article{Jana2019_ChemistryE_22,
+  title = {Stoichiometric Photochemical Carbene Transfer by Bamford–Stevens Reaction},
+  volume = {26},
+  ISSN = {1521-3765},
+  url = {http://dx.doi.org/10.1002/chem.201904994},
+  DOI = {10.1002/chem.201904994},
+  number = {12},
+  journal = {Chemistry – A European Journal},
+  publisher = {Wiley},
+  author = {Jana, Sripati and Li, Fang and Empel, Claire and Verspeek, Dennis and Aseeva, Polina and Koenigs, Rene M.},
+  year = {2020},
+  month = Feb,
+  pages = {2586–2591}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-22">
+                <div class="chem-svg-well pub-toc" data-num="22" data-caption="Photochemical Carbene Transfer via Bamford–Stevens Reaction" data-url="https://doi.org/10.1002/chem.201904994" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #22">
+                  <img src="toc-images/22.svg" data-jpg="toc-images/22.jpg" alt="Photochemical Carbene Transfer via Bamford–Stevens Reaction" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="21" data-year="2022" data-topics="C–H Functionalization|Metallaphotoredox|Photoredox / EnT" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#21</span>
+                  <span class="pub-year">2022</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="C–H Functionalization">C–H Functionalization</button><button type="button" class="pub-topic-tag" data-topic="Metallaphotoredox">Metallaphotoredox</button><button type="button" class="pub-topic-tag" data-topic="Photoredox / EnT">Photoredox / EnT</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1021/acscatal.2c01267" target="_blank" rel="noopener">Unlocking C–H Functionalization at Room Temperature via a Light-Mediated Protodemetalation Reaction.</a></p>
+              <p class="pub-authors">Empel, Claire; <strong>Jana, Sripati</strong>; Koodan, Adithyaraj; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>ACS Catalysis</em> <strong>2022</strong>, <em>12</em> (14), 8229–8236.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1021/acscatal.2c01267" target="_blank" rel="noopener" title="DOI: 10.1021/acscatal.2c01267">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="21">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="21" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="21" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-21" hidden>
+                <pre class="pub-bib-pre">@article{Jana2022_ACSCatalys_21,
+  title = {Unlocking C–H Functionalization at Room Temperature via a Light-Mediated Protodemetalation Reaction},
+  volume = {12},
+  ISSN = {2155-5435},
+  url = {http://dx.doi.org/10.1021/acscatal.2c01267},
+  DOI = {10.1021/acscatal.2c01267},
+  number = {14},
+  journal = {ACS Catalysis},
+  publisher = {American Chemical Society (ACS)},
+  author = {Empel, Claire and Jana, Sripati and Koodan, Adithyaraj and Koenigs, Rene M.},
+  year = {2022},
+  month = June,
+  pages = {8229–8236}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-21">
+                <div class="chem-svg-well pub-toc" data-num="21" data-caption="Room-Temperature C–H Functionalization via Light Protodemetalation" data-url="https://doi.org/10.1021/acscatal.2c01267" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #21">
+                  <img src="toc-images/21.svg" data-jpg="toc-images/21.jpg" alt="Room-Temperature C–H Functionalization via Light Protodemetalation" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="20" data-year="2021" data-topics="C–H Functionalization" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#20</span>
+                  <span class="pub-year">2021</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="C–H Functionalization">C–H Functionalization</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1002/ajoc.202000709" target="_blank" rel="noopener">Brønsted acid‐catalyzed Reactions of Unprotected N‐heterocycles with Aryl/Aryl Diazoalkanes.</a></p>
+              <p class="pub-authors">Bahukhandi, Srishti Ballabh; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Asian Journal of Organic Chemistry</em> <strong>2021</strong>, <em>10</em> (3), 571–575.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/ajoc.202000709" target="_blank" rel="noopener" title="DOI: 10.1002/ajoc.202000709">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="20">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="20" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="20" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-20" hidden>
+                <pre class="pub-bib-pre">@article{Jana2021_AsianJourn_20,
+  title = {Brønsted acid‐catalyzed Reactions of Unprotected &lt;i&gt;N&lt;/i&gt;‐heterocycles with Aryl/Aryl Diazoalkanes},
+  volume = {10},
+  ISSN = {2193-5815},
+  url = {http://dx.doi.org/10.1002/ajoc.202000709},
+  DOI = {10.1002/ajoc.202000709},
+  number = {3},
+  journal = {Asian Journal of Organic Chemistry},
+  publisher = {Wiley},
+  author = {Bahukhandi, Srishti Ballabh and Jana, Sripati and Koenigs, Rene M.},
+  year = {2021},
+  month = Feb,
+  pages = {571–575}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-20">
+                <div class="chem-svg-well pub-toc" data-num="20" data-caption="Brønsted Acid-Catalyzed Alkylation of N-Heterocycles" data-url="https://doi.org/10.1002/ajoc.202000709" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #20">
+                  <img src="toc-images/20.svg" data-jpg="toc-images/20.jpg" alt="Brønsted Acid-Catalyzed Alkylation of N-Heterocycles" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="19" data-year="2023" data-topics="C–H Functionalization|Photoredox / EnT" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#19</span>
+                  <span class="pub-year">2023</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="C–H Functionalization">C–H Functionalization</button><button type="button" class="pub-topic-tag" data-topic="Photoredox / EnT">Photoredox / EnT</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1002/chem.202300214" target="_blank" rel="noopener">C− H Functionalization of Heterocycles with Triplet Carbenes by means of an Unexpected 1, 2‐Alkyl Radical Migration.</a></p>
+              <p class="pub-authors">Empel, Claire; <strong>Jana, Sripati</strong>; Ciszewski, Łukasz W; Zawada, Katarzyna; Pei, Chao; Gryko, Dorota; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Chemistry–A European Journal</em> <strong>2023</strong>, <em>29</em> (29).</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/chem.202300214" target="_blank" rel="noopener" title="DOI: 10.1002/chem.202300214">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="19">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="19" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="19" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-19" hidden>
+                <pre class="pub-bib-pre">@article{Jana2023_ChemistryA_19,
+  title = {C−H Functionalization of Heterocycles with Triplet Carbenes by means of an Unexpected 1,2‐Alkyl Radical Migration},
+  volume = {29},
+  ISSN = {1521-3765},
+  url = {http://dx.doi.org/10.1002/chem.202300214},
+  DOI = {10.1002/chem.202300214},
+  number = {29},
+  journal = {Chemistry – A European Journal},
+  publisher = {Wiley},
+  author = {Empel, Claire and Jana, Sripati and Ciszewski, Łukasz W. and Zawada, Katarzyna and Pei, Chao and Gryko, Dorota and Koenigs, Rene M.},
+  year = {2023},
+  month = Apr
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-19">
+                <div class="chem-svg-well pub-toc" data-num="19" data-caption="Triplet Carbene C–H Functionalization &amp; Radical Migration" data-url="https://doi.org/10.1002/chem.202300214" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #19">
+                  <img src="toc-images/19.svg" data-jpg="toc-images/19.jpg" alt="Triplet Carbene C–H Functionalization &amp; Radical Migration" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="18" data-year="2023" data-topics="Carbene &amp; Ylides" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#18</span>
+                  <span class="pub-year">2023</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1002/9783527830237.ch6" target="_blank" rel="noopener">Homologations via Carbene‐Mediated Rearrangement Reactions.</a></p>
+              <p class="pub-authors">Empel, Claire; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Homologation Reactions: Reagents, Applications, and Mechanisms</em> <strong>2023</strong>, 265–286.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/9783527830237.ch6" target="_blank" rel="noopener" title="DOI: 10.1002/9783527830237.ch6">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="18">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="18" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="18" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-18" hidden>
+                <pre class="pub-bib-pre">@misc{Jana2023_Homologati_18,
+  title = {Homologations via Carbene‐Mediated Rearrangement Reactions},
+  ISBN = {9783527830237},
+  url = {http://dx.doi.org/10.1002/9783527830237.ch6},
+  DOI = {10.1002/9783527830237.ch6},
+  journal = {Homologation Reactions},
+  publisher = {Wiley},
+  author = {Empel, Claire and Jana, Sripati and Koenigs, Rene M.},
+  year = {2023},
+  month = May,
+  pages = {265–286}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-18">
+                <div class="chem-svg-well pub-toc" data-num="18" data-caption="Homologations via Carbene-Mediated Rearrangements" data-url="https://doi.org/10.1002/9783527830237.ch6" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #18">
+                  <img src="toc-images/18.svg" data-jpg="toc-images/18.jpg" alt="Homologations via Carbene-Mediated Rearrangements" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="17" data-year="2023" data-topics="Metallaphotoredox|Carbene &amp; Ylides" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#17</span>
+                  <span class="pub-year">2023</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Metallaphotoredox">Metallaphotoredox</button><button type="button" class="pub-topic-tag" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1021/acscatal.3c02468" target="_blank" rel="noopener">Catalytic Olefin Cyclopropanation with In Situ-Generated Dialkyl Diazomethanes via Co (II)-Based Metalloradical Catalysis.</a></p>
+              <p class="pub-authors">Cai, Bao-Gui; Empel, Claire; <strong>Jana, Sripati</strong>; Xuan, Jun; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>ACS Catalysis</em> <strong>2023</strong>, <em>13</em> (17), 11851–11856.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1021/acscatal.3c02468" target="_blank" rel="noopener" title="DOI: 10.1021/acscatal.3c02468">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="17">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="17" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="17" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-17" hidden>
+                <pre class="pub-bib-pre">@article{Jana2023_ACSCatalys_17,
+  title = {Catalytic Olefin Cyclopropanation with In Situ-Generated Dialkyl Diazomethanes via Co(II)-Based Metalloradical Catalysis},
+  volume = {13},
+  ISSN = {2155-5435},
+  url = {http://dx.doi.org/10.1021/acscatal.3c02468},
+  DOI = {10.1021/acscatal.3c02468},
+  number = {17},
+  journal = {ACS Catalysis},
+  publisher = {American Chemical Society (ACS)},
+  author = {Cai, Bao-Gui and Empel, Claire and Jana, Sripati and Xuan, Jun and Koenigs, Rene M.},
+  year = {2023},
+  month = Aug,
+  pages = {11851–11856}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-17">
+                <div class="chem-svg-well pub-toc" data-num="17" data-caption="Co(II)-Metalloradical Catalytic Olefin Cyclopropanation" data-url="https://doi.org/10.1021/acscatal.3c02468" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #17">
+                  <img src="toc-images/17.svg" data-jpg="toc-images/17.jpg" alt="Co(II)-Metalloradical Catalytic Olefin Cyclopropanation" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="16" data-year="2022" data-topics="C–H Functionalization|Carbene &amp; Ylides" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#16</span>
+                  <span class="pub-year">2022</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="C–H Functionalization">C–H Functionalization</button><button type="button" class="pub-topic-tag" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1002/chem.202104321" target="_blank" rel="noopener">Rhodium‐Catalyzed C− H Methylation and Alkylation Reactions by Carbene‐Transfer Reactions.</a></p>
+              <p class="pub-authors">Empel, Claire; <strong>Jana, Sripati</strong>; Langletz, Tim; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Chemistry–A European Journal</em> <strong>2022</strong>, <em>28</em> (12).</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/chem.202104321" target="_blank" rel="noopener" title="DOI: 10.1002/chem.202104321">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="16">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="16" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="16" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-16" hidden>
+                <pre class="pub-bib-pre">@article{Jana2022_ChemistryA_16,
+  title = {Rhodium‐Catalyzed C−H Methylation and Alkylation Reactions by Carbene‐Transfer Reactions},
+  volume = {28},
+  ISSN = {1521-3765},
+  url = {http://dx.doi.org/10.1002/chem.202104321},
+  DOI = {10.1002/chem.202104321},
+  number = {12},
+  journal = {Chemistry – A European Journal},
+  publisher = {Wiley},
+  author = {Empel, Claire and Jana, Sripati and Langletz, Tim and Koenigs, Rene M.},
+  year = {2022},
+  month = Feb
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-16">
+                <div class="chem-svg-well pub-toc" data-num="16" data-caption="Rhodium-Catalyzed C–H Methylation &amp; Alkylation" data-url="https://doi.org/10.1002/chem.202104321" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #16">
+                  <img src="toc-images/16.svg" data-jpg="toc-images/16.jpg" alt="Rhodium-Catalyzed C–H Methylation &amp; Alkylation" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="15" data-year="2022" data-topics="Photoredox / EnT|Carbene &amp; Ylides" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#15</span>
+                  <span class="pub-year">2022</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Photoredox / EnT">Photoredox / EnT</button><button type="button" class="pub-topic-tag" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1002/chem.202104397" target="_blank" rel="noopener">Proton or carbene transfer? On the dark and light reaction of diazoalkanes with alcohols.</a></p>
+              <p class="pub-authors">Empel, Claire; Pei, Chao; He, Feifei; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Chemistry–A European Journal</em> <strong>2022</strong>, <em>28</em> (15).</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/chem.202104397" target="_blank" rel="noopener" title="DOI: 10.1002/chem.202104397">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="15">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="15" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="15" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-15" hidden>
+                <pre class="pub-bib-pre">@article{Jana2022_ChemistryA_15,
+  title = {Proton or Carbene Transfer? On the Dark and Light Reaction of Diazoalkanes with Alcohols},
+  volume = {28},
+  ISSN = {1521-3765},
+  url = {http://dx.doi.org/10.1002/chem.202104397},
+  DOI = {10.1002/chem.202104397},
+  number = {15},
+  journal = {Chemistry – A European Journal},
+  publisher = {Wiley},
+  author = {Empel, Claire and Pei, Chao and He, Feifei and Jana, Sripati and Koenigs, Rene M.},
+  year = {2022},
+  month = Feb
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-15">
+                <div class="chem-svg-well pub-toc" data-num="15" data-caption="Proton vs. Carbene Transfer of Diazoalkanes with Alcohols" data-url="https://doi.org/10.1002/chem.202104397" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #15">
+                  <img src="toc-images/15.svg" data-jpg="toc-images/15.jpg" alt="Proton vs. Carbene Transfer of Diazoalkanes with Alcohols" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="14" data-year="2022" data-topics="Photoredox / EnT" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#14</span>
+                  <span class="pub-year">2022</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Photoredox / EnT">Photoredox / EnT</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1002/cptc.202100293" target="_blank" rel="noopener">Photochemical nitrene transfer reactions of iminoiodinanes with sulfides.</a></p>
+              <p class="pub-authors">Guo, Yujing; Pei, Chao; Empel, Claire; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>ChemPhotoChem</em> <strong>2022</strong>, <em>6</em> (5).</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/cptc.202100293" target="_blank" rel="noopener" title="DOI: 10.1002/cptc.202100293">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="14">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="14" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="14" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-14" hidden>
+                <pre class="pub-bib-pre">@article{Jana2022_ChemPhotoC_14,
+  title = {Photochemical Nitrene Transfer Reactions of Iminoiodinanes with Sulfides},
+  volume = {6},
+  ISSN = {2367-0932},
+  url = {http://dx.doi.org/10.1002/cptc.202100293},
+  DOI = {10.1002/cptc.202100293},
+  number = {5},
+  journal = {ChemPhotoChem},
+  publisher = {Wiley},
+  author = {Guo, Yujing and Pei, Chao and Empel, Claire and Jana, Sripati and Koenigs, Rene M.},
+  year = {2022},
+  month = Feb
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-14">
+                <div class="chem-svg-well pub-toc" data-num="14" data-caption="Photochemical Nitrene Transfer of Iminoiodinanes" data-url="https://doi.org/10.1002/cptc.202100293" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #14">
+                  <img src="toc-images/14.svg" data-jpg="toc-images/14.jpg" alt="Photochemical Nitrene Transfer of Iminoiodinanes" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="13" data-year="2022" data-topics="Photoredox / EnT|Metallaphotoredox" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#13</span>
+                  <span class="pub-year">2022</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Photoredox / EnT">Photoredox / EnT</button><button type="button" class="pub-topic-tag" data-topic="Metallaphotoredox">Metallaphotoredox</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1016/j.checat.2022.05.014" target="_blank" rel="noopener">Intermolecular amination of allenes via 2-fold photocatalytic nitrene transfer reactions.</a></p>
+              <p class="pub-authors">Guo, Yujing; Empel, Claire; Pei, Chao; Fang, Hao; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Chem Catalysis</em> <strong>2022</strong>, <em>2</em> (8), 2012–2023.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1016/j.checat.2022.05.014" target="_blank" rel="noopener" title="DOI: 10.1016/j.checat.2022.05.014">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="13">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="13" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="13" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-13" hidden>
+                <pre class="pub-bib-pre">@article{Jana2022_ChemCataly_13,
+  title = {Intermolecular amination of allenes via 2-fold photocatalytic nitrene transfer reactions},
+  volume = {2},
+  ISSN = {2667-1093},
+  url = {http://dx.doi.org/10.1016/j.checat.2022.05.014},
+  DOI = {10.1016/j.checat.2022.05.014},
+  number = {8},
+  journal = {Chem Catalysis},
+  publisher = {Elsevier BV},
+  author = {Guo, Yujing and Empel, Claire and Pei, Chao and Fang, Hao and Jana, Sripati and Koenigs, Rene M.},
+  year = {2022},
+  month = Aug,
+  pages = {2012–2023}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-13">
+                <div class="chem-svg-well pub-toc" data-num="13" data-caption="Photocatalytic Intermolecular Amination of Allenes" data-url="https://doi.org/10.1016/j.checat.2022.05.014" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #13">
+                  <img src="toc-images/13.svg" data-jpg="toc-images/13.jpg" alt="Photocatalytic Intermolecular Amination of Allenes" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="12" data-year="2022" data-topics="Photoredox / EnT" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#12</span>
+                  <span class="pub-year">2022</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Photoredox / EnT">Photoredox / EnT</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1002/adsc.202200654" target="_blank" rel="noopener">Furan synthesis via triplet sensitization of acceptor/acceptor diazoalkanes.</a></p>
+              <p class="pub-authors">Zhu, Siqi; Li, Fang; Empel, Claire; <strong>Jana, Sripati</strong>; Pei, Chao; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Advanced Synthesis &amp; Catalysis</em> <strong>2022</strong>, <em>364</em> (18), 3149–3154.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/adsc.202200654" target="_blank" rel="noopener" title="DOI: 10.1002/adsc.202200654">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="12">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="12" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="12" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-12" hidden>
+                <pre class="pub-bib-pre">@article{Jana2022_AdvancedSy_12,
+  title = {Furan Synthesis via Triplet Sensitization of Acceptor/Acceptor Diazoalkanes},
+  volume = {364},
+  ISSN = {1615-4169},
+  url = {http://dx.doi.org/10.1002/adsc.202200654},
+  DOI = {10.1002/adsc.202200654},
+  number = {18},
+  journal = {Advanced Synthesis &amp;amp; Catalysis},
+  publisher = {Wiley},
+  author = {Zhu, Siqi and Li, Fang and Empel, Claire and Jana, Sripati and Pei, Chao and Koenigs, Rene M.},
+  year = {2022},
+  month = Aug,
+  pages = {3149–3154}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-12">
+                <div class="chem-svg-well pub-toc" data-num="12" data-caption="Furan Synthesis via Triplet Sensitization of Diazoalkanes" data-url="https://doi.org/10.1002/adsc.202200654" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #12">
+                  <img src="toc-images/12.svg" data-jpg="toc-images/12.jpg" alt="Furan Synthesis via Triplet Sensitization of Diazoalkanes" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="11" data-year="2022" data-topics="Photoredox / EnT|Metallaphotoredox" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#11</span>
+                  <span class="pub-year">2022</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Photoredox / EnT">Photoredox / EnT</button><button type="button" class="pub-topic-tag" data-topic="Metallaphotoredox">Metallaphotoredox</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1016/j.tchem.2022.100024" target="_blank" rel="noopener">Stereoconvergent, photocatalytic cyclopropanation reactions of β-substituted styrenes with ethyl diazoacetate.</a></p>
+              <p class="pub-authors">Langletz, Tim; Empel, Claire; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Tetrahedron Chem</em> <strong>2022</strong>, <em>3</em>, 100024.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1016/j.tchem.2022.100024" target="_blank" rel="noopener" title="DOI: 10.1016/j.tchem.2022.100024">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="11">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="11" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="11" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-11" hidden>
+                <pre class="pub-bib-pre">@article{Jana2022_Tetrahedro_11,
+  title = {Stereoconvergent, photocatalytic cyclopropanation reactions of β-substituted styrenes with ethyl diazoacetate},
+  volume = {3},
+  ISSN = {2666-951X},
+  url = {http://dx.doi.org/10.1016/j.tchem.2022.100024},
+  DOI = {10.1016/j.tchem.2022.100024},
+  journal = {Tetrahedron Chem},
+  publisher = {Elsevier BV},
+  author = {Langletz, Tim and Empel, Claire and Jana, Sripati and Koenigs, Rene M.},
+  year = {2022},
+  month = Aug,
+  pages = {100024}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-11">
+                <div class="chem-svg-well pub-toc" data-num="11" data-caption="Stereoconvergent Photocatalytic Styrene Cyclopropanation" data-url="https://doi.org/10.1016/j.tchem.2022.100024" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #11">
+                  <img src="toc-images/11.svg" data-jpg="toc-images/11.jpg" alt="Stereoconvergent Photocatalytic Styrene Cyclopropanation" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="10" data-year="2022" data-topics="Carbene &amp; Ylides" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#10</span>
+                  <span class="pub-year">2022</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1071/CH22168" target="_blank" rel="noopener">Aryl/aryl diazoalkanes in rhodium (II)-catalyzed rearrangements of sulfur ylides.</a></p>
+              <p class="pub-authors">Kloene, Lennard; <strong>Jana, Sripati</strong>; Empel, Claire; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Australian Journal of Chemistry</em> <strong>2022</strong>, <em>76</em> (1), 25–29.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1071/CH22168" target="_blank" rel="noopener" title="DOI: 10.1071/CH22168">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="10">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="10" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="10" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-10" hidden>
+                <pre class="pub-bib-pre">@article{Jana2022_Australian_10,
+  title = {Aryl/aryl diazoalkanes in rhodium(II)-catalyzed rearrangements of sulfur ylides},
+  volume = {76},
+  ISSN = {1445-0038},
+  url = {http://dx.doi.org/10.1071/CH22168},
+  DOI = {10.1071/ch22168},
+  number = {1},
+  journal = {Australian Journal of Chemistry},
+  publisher = {CSIRO Publishing},
+  author = {Kloene, Lennard and Jana, Sripati and Empel, Claire and Koenigs, Rene M.},
+  editor = {Wentrup, Curt},
+  year = {2022},
+  month = Dec,
+  pages = {25–29}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-10">
+                <div class="chem-svg-well pub-toc" data-num="10" data-caption="Rh(II)-Catalyzed Sulfur Ylide Rearrangement of Diazoalkanes" data-url="https://doi.org/10.1071/CH22168" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #10">
+                  <img src="toc-images/10.svg" data-jpg="toc-images/10.jpg" alt="Rh(II)-Catalyzed Sulfur Ylide Rearrangement of Diazoalkanes" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="9" data-year="2021" data-topics="C–H Functionalization|Carbene &amp; Ylides" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#9</span>
+                  <span class="pub-year">2021</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="C–H Functionalization">C–H Functionalization</button><button type="button" class="pub-topic-tag" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1142/9781786349620_0007" target="_blank" rel="noopener">Iron-Catalyzed C–H Functionalization Reactions via Carbene and Nitrene Transfer Reactions.</a></p>
+              <p class="pub-authors">Empel, Claire; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Iron Catalysis: Design and Applications</em> <strong>2021</strong>, 203–252.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1142/9781786349620_0007" target="_blank" rel="noopener" title="DOI: 10.1142/9781786349620_0007">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="9">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="9" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="9" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-9" hidden>
+                <pre class="pub-bib-pre">@inbook{Jana2021_IronCataly_9,
+  title = {Iron-Catalyzed C–H Functionalization Reactions
+                    &lt;i&gt;via&lt;/i&gt;
+                    Carbene and Nitrene Transfer Reactions},
+  ISBN = {9781786349620},
+  ISSN = {2399-4495},
+  url = {http://dx.doi.org/10.1142/9781786349620_0007},
+  DOI = {10.1142/9781786349620_0007},
+  booktitle = {Iron Catalysis},
+  publisher = {WORLD SCIENTIFIC (EUROPE)},
+  author = {Empel, Claire and Jana, Sripati and Koenigs, Rene M.},
+  year = {2021},
+  month = Mar,
+  pages = {203–252}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-9">
+                <div class="chem-svg-well pub-toc" data-num="9" data-caption="Iron-Catalyzed C–H Functionalization via Carbene/Nitrene Transfer" data-url="https://doi.org/10.1142/9781786349620_0007" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #9">
+                  <img src="toc-images/9.svg" data-jpg="toc-images/9.jpg" alt="Iron-Catalyzed C–H Functionalization via Carbene/Nitrene Transfer" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="8" data-year="2021" data-topics="Carbene &amp; Ylides" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#8</span>
+                  <span class="pub-year">2021</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://www.thieme-connect.com/products/ejournals/abstract/10.1055/a-1577-5864" target="_blank" rel="noopener">Advances in [1, 2]-sigmatropic rearrangements of onium ylides via carbene transfer reactions.</a></p>
+              <p class="pub-authors">Empel, Claire; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Synthesis</em> <strong>2021</strong>, <em>53</em> (24), 4567–4587.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://www.thieme-connect.com/products/ejournals/abstract/10.1055/a-1577-5864" target="_blank" rel="noopener" title="DOI: 10.1055/a-1577-5864">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="8">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="8" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="8" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-8" hidden>
+                <pre class="pub-bib-pre">@article{Jana2021_Synthesis_8,
+  title = {Advances in [1,2]-Sigmatropic Rearrangements of Onium Ylides via Carbene Transfer Reactions},
+  volume = {53},
+  ISSN = {1437-210X},
+  url = {http://dx.doi.org/10.1055/a-1577-5864},
+  DOI = {10.1055/a-1577-5864},
+  number = {24},
+  journal = {Synthesis},
+  publisher = {Georg Thieme Verlag KG},
+  author = {Koenigs, Rene M. and Empel, Claire and Jana, Sripati},
+  year = {2021},
+  month = Aug,
+  pages = {4567–4587}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-8">
+                <div class="chem-svg-well pub-toc" data-num="8" data-caption="Advances in [1,2]-Sigmatropic Rearrangements of Onium Ylides" data-url="https://www.thieme-connect.com/products/ejournals/abstract/10.1055/a-1577-5864" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #8">
+                  <img src="toc-images/8.svg" data-jpg="toc-images/8.jpg" alt="Advances in [1,2]-Sigmatropic Rearrangements of Onium Ylides" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="7" data-year="2020" data-topics="C–H Functionalization|Carbene &amp; Ylides" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#7</span>
+                  <span class="pub-year">2020</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="C–H Functionalization">C–H Functionalization</button><button type="button" class="pub-topic-tag" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.3390/molecules25040880" target="_blank" rel="noopener">C-H Functionalization via Iron-Catalyzed Carbene-Transfer Reactions.</a></p>
+              <p class="pub-authors">Empel, Claire; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Molecules</em> <strong>2020</strong>, <em>25</em> (4), 880.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.3390/molecules25040880" target="_blank" rel="noopener" title="DOI: 10.3390/molecules25040880">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="7">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="7" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="7" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-7" hidden>
+                <pre class="pub-bib-pre">@article{Jana2020_Molecules_7,
+  title = {C-H Functionalization via Iron-Catalyzed Carbene-Transfer Reactions},
+  volume = {25},
+  ISSN = {1420-3049},
+  url = {http://dx.doi.org/10.3390/molecules25040880},
+  DOI = {10.3390/molecules25040880},
+  number = {4},
+  journal = {Molecules},
+  publisher = {MDPI AG},
+  author = {Empel, Claire and Jana, Sripati and Koenigs, Rene M.},
+  year = {2020},
+  month = Feb,
+  pages = {880}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-7">
+                <div class="chem-svg-well pub-toc" data-num="7" data-caption="C–H Functionalization via Iron-Catalyzed Carbene Transfer" data-url="https://doi.org/10.3390/molecules25040880" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #7">
+                  <img src="toc-images/7.svg" data-jpg="toc-images/7.jpg" alt="C–H Functionalization via Iron-Catalyzed Carbene Transfer" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="6" data-year="2020" data-topics="Photoredox / EnT" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#6</span>
+                  <span class="pub-year">2020</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Photoredox / EnT">Photoredox / EnT</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1002/adsc.202000818" target="_blank" rel="noopener">Photochemical O− H Functionalization Reactions of Cyclic Diazoamides.</a></p>
+              <p class="pub-authors">Empel, Claire; Verspeek, Dennis; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Advanced Synthesis &amp; Catalysis</em> <strong>2020</strong>, <em>362</em> (21), 4716–4722.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/adsc.202000818" target="_blank" rel="noopener" title="DOI: 10.1002/adsc.202000818">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="6">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="6" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="6" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-6" hidden>
+                <pre class="pub-bib-pre">@article{Jana2020_AdvancedSy_6,
+  title = {Photochemical O−H Functionalization Reactions of Cyclic Diazoamides},
+  volume = {362},
+  ISSN = {1615-4169},
+  url = {http://dx.doi.org/10.1002/adsc.202000818},
+  DOI = {10.1002/adsc.202000818},
+  number = {21},
+  journal = {Advanced Synthesis &amp;amp; Catalysis},
+  publisher = {Wiley},
+  author = {Empel, Claire and Verspeek, Dennis and Jana, Sripati and Koenigs, Rene M.},
+  year = {2020},
+  month = Sept,
+  pages = {4716–4722}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-6">
+                <div class="chem-svg-well pub-toc" data-num="6" data-caption="Photochemical O–H Functionalization of Cyclic Diazoamides" data-url="https://doi.org/10.1002/adsc.202000818" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #6">
+                  <img src="toc-images/6.svg" data-jpg="toc-images/6.jpg" alt="Photochemical O–H Functionalization of Cyclic Diazoamides" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="5" data-year="2020" data-topics="Carbene &amp; Ylides" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#5</span>
+                  <span class="pub-year">2020</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Carbene &amp; Ylides">Carbene &amp; Ylides</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1021/acs.joc.0c01678" target="_blank" rel="noopener">Gold-catalyzed sigmatropic rearrangement reactions via carbene transfer reactions.</a></p>
+              <p class="pub-authors">He, Feifei; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>The Journal of Organic Chemistry</em> <strong>2020</strong>, <em>85</em> (18), 11882–11891.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1021/acs.joc.0c01678" target="_blank" rel="noopener" title="DOI: 10.1021/acs.joc.0c01678">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="5">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="5" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="5" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-5" hidden>
+                <pre class="pub-bib-pre">@article{Jana2020_TheJournal_5,
+  title = {Gold-Catalyzed Sigmatropic Rearrangement Reactions via Carbene Transfer Reactions},
+  volume = {85},
+  ISSN = {1520-6904},
+  url = {http://dx.doi.org/10.1021/acs.joc.0c01678},
+  DOI = {10.1021/acs.joc.0c01678},
+  number = {18},
+  journal = {The Journal of Organic Chemistry},
+  publisher = {American Chemical Society (ACS)},
+  author = {He, Feifei and Jana, Sripati and Koenigs, Rene M.},
+  year = {2020},
+  month = Aug,
+  pages = {11882–11891}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-5">
+                <div class="chem-svg-well pub-toc" data-num="5" data-caption="Gold-Catalyzed Sigmatropic Rearrangements via Carbene Transfer" data-url="https://doi.org/10.1021/acs.joc.0c01678" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #5">
+                  <img src="toc-images/5.svg" data-jpg="toc-images/5.jpg" alt="Gold-Catalyzed Sigmatropic Rearrangements via Carbene Transfer" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="4" data-year="2020" data-topics="Photoredox / EnT" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#4</span>
+                  <span class="pub-year">2020</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Photoredox / EnT">Photoredox / EnT</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1021/acs.orglett.0c02564" target="_blank" rel="noopener">Photochemical O–H functionalization of aryldiazoacetates with phenols via proton transfer.</a></p>
+              <p class="pub-authors">Empel, Claire; <strong>Jana, Sripati</strong>; Pei, Chao; Nguyen, Thanh Vinh; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>Organic letters</em> <strong>2020</strong>, <em>22</em> (18), 7225–7229.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1021/acs.orglett.0c02564" target="_blank" rel="noopener" title="DOI: 10.1021/acs.orglett.0c02564">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="4">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="4" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="4" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-4" hidden>
+                <pre class="pub-bib-pre">@article{Jana2020_Organiclet_4,
+  title = {Photochemical O–H Functionalization of Aryldiazoacetates with Phenols via Proton Transfer},
+  volume = {22},
+  ISSN = {1523-7052},
+  url = {http://dx.doi.org/10.1021/acs.orglett.0c02564},
+  DOI = {10.1021/acs.orglett.0c02564},
+  number = {18},
+  journal = {Organic Letters},
+  publisher = {American Chemical Society (ACS)},
+  author = {Empel, Claire and Jana, Sripati and Pei, Chao and Nguyen, Thanh Vinh and Koenigs, Rene M.},
+  year = {2020},
+  month = Aug,
+  pages = {7225–7229}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-4">
+                <div class="chem-svg-well pub-toc" data-num="4" data-caption="Photochemical O–H Functionalization of Phenols" data-url="https://doi.org/10.1021/acs.orglett.0c02564" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #4">
+                  <img src="toc-images/4.svg" data-jpg="toc-images/4.jpg" alt="Photochemical O–H Functionalization of Phenols" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="3" data-year="2020" data-topics="Photoredox / EnT|Metallaphotoredox" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#3</span>
+                  <span class="pub-year">2020</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="Photoredox / EnT">Photoredox / EnT</button><button type="button" class="pub-topic-tag" data-topic="Metallaphotoredox">Metallaphotoredox</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1021/acscatal.0c04564" target="_blank" rel="noopener">Synthesis of trifluoromethylated aziridines via photocatalytic amination reaction.</a></p>
+              <p class="pub-authors">Guo, Yujing; Pei, Chao; <strong>Jana, Sripati</strong>; Koenigs, Rene M.</p>
+              <p class="pub-meta"><em>ACS Catalysis</em> <strong>2020</strong>, <em>11</em> (1), 337–342.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1021/acscatal.0c04564" target="_blank" rel="noopener" title="DOI: 10.1021/acscatal.0c04564">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="3">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="3" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="3" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-3" hidden>
+                <pre class="pub-bib-pre">@article{Jana2020_ACSCatalys_3,
+  title = {Synthesis of Trifluoromethylated Aziridines Via Photocatalytic Amination Reaction},
+  volume = {11},
+  ISSN = {2155-5435},
+  url = {http://dx.doi.org/10.1021/acscatal.0c04564},
+  DOI = {10.1021/acscatal.0c04564},
+  number = {1},
+  journal = {ACS Catalysis},
+  publisher = {American Chemical Society (ACS)},
+  author = {Guo, Yujing and Pei, Chao and Jana, Sripati and Koenigs, Rene M.},
+  year = {2020},
+  month = Dec,
+  pages = {337–342}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-3">
+                <div class="chem-svg-well pub-toc" data-num="3" data-caption="Photocatalytic Synthesis of Trifluoromethylated Aziridines" data-url="https://doi.org/10.1021/acscatal.0c04564" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #3">
+                  <img src="toc-images/3.svg" data-jpg="toc-images/3.jpg" alt="Photocatalytic Synthesis of Trifluoromethylated Aziridines" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
         </ul>
       </div>
       <div class="pub-period">
-        <h3 class="pub-period-title">Master’s Research — IIT Kharagpur</h3>
-        <p class="pub-period-sub">(Group of Prof. Modhu Sudan Maji)</p>
+        <div class="pub-period-head">
+          <div>
+            <h3 class="pub-period-title">Master’s Research — IIT Kharagpur</h3>
+            <p class="pub-period-sub">(Group of Prof. Modhu Sudan Maji)</p>
+          </div>
+          <span class="pub-period-count"></span>
+        </div>
         <ul class="pub-list">
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">2</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2018</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1002/adsc.201800298" target="_blank" rel="noopener">Cobalt (III)‐Catalyzed Construction of Benzofurans, Benzofuranones and One‐Pot Orthogonal C− H Functionalizations to Access Polysubstituted Benzofurans.</a></p>
-<p class="pub-authors">Bera, Sourav Sekhar; Debbarma, Suvankar; <strong>Jana, Sripati</strong>; Maji, Modhu Sudan.</p>
-          <p class="pub-meta"><em>Advanced Synthesis &amp; Catalysis</em>, 2018.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1002/adsc.201800298" target="_blank" rel="noopener"><img src="toc-images/2.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-header"><span class="pub-num">1</span></div>
-        <div class="pub-entry">
-          <span class="pub-year">2018</span>
-        <div class="pub-body">
-                    <p class="pub-title"><a href="https://doi.org/10.1002/adsc.201800646" target="_blank" rel="noopener">Cover Picture: Cobalt (III)‐Catalyzed Construction of Benzofurans, Benzofuranones and One‐Pot Orthogonal C− H Functionalizations to Access Polysubstituted Benzofurans</a></p>
-<p class="pub-authors">Bera, Sourav Sekhar; Debbarma, Suvankar; <strong>Jana, Sripati</strong>; Maji, Modhu Sudan.</p>
-          <p class="pub-meta"><em>Advanced Synthesis &amp; Catalysis</em>, 2018.</p>
-          <div class="pub-toc"><a href="https://doi.org/10.1002/adsc.201800646" target="_blank" rel="noopener"><img src="toc-images/1.jpg" alt="" onerror="this.closest('.pub-toc').style.display='none';" loading="lazy"></a></div>
-        </div>
-        </div>
-      </li>
+          <li class="pub-item" data-num="2" data-year="2018" data-topics="C–H Functionalization" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#2</span>
+                  <span class="pub-year">2018</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="C–H Functionalization">C–H Functionalization</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1002/adsc.201800298" target="_blank" rel="noopener">Cobalt (III)‐Catalyzed Construction of Benzofurans, Benzofuranones and One‐Pot Orthogonal C− H Functionalizations to Access Polysubstituted Benzofurans.</a></p>
+              <p class="pub-authors">Bera, Sourav Sekhar; Debbarma, Suvankar; <strong>Jana, Sripati</strong>; Maji, Modhu Sudan.</p>
+              <p class="pub-meta"><em>Advanced Synthesis &amp; Catalysis</em> <strong>2018</strong>, <em>360</em> (11), 2204–2210.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/adsc.201800298" target="_blank" rel="noopener" title="DOI: 10.1002/adsc.201800298">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="2">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="2" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="2" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-2" hidden>
+                <pre class="pub-bib-pre">@article{Jana2018_AdvancedSy_2,
+  title = {Cobalt(III)‐Catalyzed Construction of Benzofurans, Benzofuranones and One‐Pot Orthogonal C−H Functionalizations to Access Polysubstituted Benzofurans},
+  volume = {360},
+  ISSN = {1615-4169},
+  url = {http://dx.doi.org/10.1002/adsc.201800298},
+  DOI = {10.1002/adsc.201800298},
+  number = {11},
+  journal = {Advanced Synthesis &amp;amp; Catalysis},
+  publisher = {Wiley},
+  author = {Bera, Sourav Sekhar and Debbarma, Suvankar and Jana, Sripati and Maji, Modhu Sudan},
+  year = {2018},
+  month = Apr,
+  pages = {2204–2210}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-2">
+                <div class="chem-svg-well pub-toc" data-num="2" data-caption="Co(III)-Catalyzed Synthesis of Polysubstituted Benzofurans" data-url="https://doi.org/10.1002/adsc.201800298" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #2">
+                  <img src="toc-images/2.svg" data-jpg="toc-images/2.jpg" alt="Co(III)-Catalyzed Synthesis of Polysubstituted Benzofurans" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" data-num="1" data-year="2018" data-topics="C–H Functionalization" data-first="0">
+            <div class="pub-card">
+              <div class="pub-card-top">
+                <div class="pub-badges-left">
+                  <span class="pub-num">#1</span>
+                  <span class="pub-year">2018</span>
+                  
+                </div>
+                <div class="pub-topic-tags"><button type="button" class="pub-topic-tag" data-topic="C–H Functionalization">C–H Functionalization</button></div>
+              </div>
+
+              <p class="pub-title"><a href="https://doi.org/10.1002/adsc.201800646" target="_blank" rel="noopener">Cover Picture: Cobalt (III)‐Catalyzed Construction of Benzofurans, Benzofuranones and One‐Pot Orthogonal C− H Functionalizations to Access Polysubstituted Benzofurans</a></p>
+              <p class="pub-authors">Bera, Sourav Sekhar; Debbarma, Suvankar; <strong>Jana, Sripati</strong>; Maji, Modhu Sudan.</p>
+              <p class="pub-meta"><em>Advanced Synthesis &amp; Catalysis</em> <strong>2018</strong>, <em>360</em> (11), 2062–2062.</p>
+
+              <div class="pub-actions">
+                <a class="pub-act-btn pub-act-primary" href="https://doi.org/10.1002/adsc.201800646" target="_blank" rel="noopener" title="DOI: 10.1002/adsc.201800646">View Paper &nearr;</a>
+                <button type="button" class="pub-act-btn pub-copy-bib" data-num="1">📋 Copy BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-bib" data-num="1" aria-expanded="false">{ } BibTeX</button>
+                <button type="button" class="pub-act-btn pub-toggle-toc" data-num="1" aria-expanded="true">🔬 Scheme</button>
+              </div>
+
+              <div class="pub-bib-drawer" id="bib-drawer-1" hidden>
+                <pre class="pub-bib-pre">@article{Jana2018_AdvancedSy_1,
+  title = {Cover Picture: Cobalt(III)‐Catalyzed Construction of Benzofurans, Benzofuranones and One‐Pot Orthogonal C−H Functionalizations to Access Polysubstituted Benzofurans (Adv. Synth. Catal. 11/2018)},
+  volume = {360},
+  ISSN = {1615-4169},
+  url = {http://dx.doi.org/10.1002/adsc.201800646},
+  DOI = {10.1002/adsc.201800646},
+  number = {11},
+  journal = {Advanced Synthesis &amp;amp; Catalysis},
+  publisher = {Wiley},
+  author = {Bera, Sourav Sekhar and Debbarma, Suvankar and Jana, Sripati and Maji, Modhu Sudan},
+  year = {2018},
+  month = June,
+  pages = {2062–2062}
+}</pre>
+              </div>
+
+              <div class="pub-toc-wrap" id="toc-wrap-1">
+                <div class="chem-svg-well pub-toc" data-num="1" data-caption="Cover Feature: One-Pot Orthogonal Co(III) C–H Functionalization" data-url="https://doi.org/10.1002/adsc.201800646" tabindex="0" role="button" aria-label="Zoom graphical scheme for publication #1">
+                  <img src="toc-images/1.svg" data-jpg="toc-images/1.jpg" alt="Cover Feature: One-Pot Orthogonal Co(III) C–H Functionalization" loading="lazy" />
+                  <span class="pub-toc-zoom-hint">🔍 Click to enlarge</span>
+                </div>
+              </div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
   </section>
 
+  <!-- Lightbox Modal for Graphical Schemes -->
+  <div class="toc-modal" id="toc-modal" role="dialog" aria-modal="true" aria-label="Graphical abstract preview">
+    <div class="toc-modal-box">
+      <img id="toc-modal-img" src="" alt="" />
+      <div class="toc-modal-foot">
+        <div>
+          <strong id="toc-modal-caption"></strong>
+          &middot; <a id="toc-modal-link" href="#" target="_blank" rel="noopener">Open Publication &nearr;</a>
+        </div>
+        <button type="button" class="toc-modal-close" id="toc-modal-close">Close &times;</button>
+      </div>
+    </div>
+  </div>
+
   <footer>
-    &copy; 2026 Dr. Sripati Jana &middot; EPFL &middot; Updated June 2026
+    &copy; 2026 Dr. Sripati Jana &middot; EPFL &middot; Updated December 2026
     &middot; <a class="footer-link" href="gallery.html">Photography</a>
-    <br><img src="https://hits.sh/sripatijana.github.io.svg?style=flat&label=Visitors&color=2c5f8a&labelColor=1a2e4a" alt="Visitor counter" style="margin-top:0.5rem;vertical-align:middle;" />
+    <br><img src="https://hits.sh/sripatijana.github.io.svg?style=flat&amp;label=Visitors&amp;color=2c5f8a&amp;labelColor=1a2e4a" alt="Visitor counter" style="margin-top:0.5rem;vertical-align:middle;" />
   </footer>
 
   <button class="dark-toggle" id="dark-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
   <button class="back-to-top" id="back-to-top" aria-label="Back to top">&#8679;</button>
+
+  <script id="pub-bibtex-data" type="application/json">{"37": "@article{Jana2025_Naturecomm_37,\n  title = {Enantioselective acyl-trifluoromethylation of olefins by bulky thiazolium carbene catalysis},\n  volume = {16},\n  ISSN = {2041-1723},\n  url = {http://dx.doi.org/10.1038/s41467-025-58423-z},\n  DOI = {10.1038/s41467-025-58423-z},\n  number = {1},\n  journal = {Nature Communications},\n  publisher = {Springer Science and Business Media LLC},\n  author = {Jana, Sripati and Wodrich, Matthew D. and Cramer, Nicolai},\n  year = {2025},\n  month = Apr,\n  pages = {3293}\n}", "36": "@article{Jana2024_Journaloft_36,\n  title = {Tunable Thiazolium Carbenes for Enantioselective Radical Three-Component Dicarbofunctionalizations},\n  volume = {146},\n  ISSN = {1520-5126},\n  url = {http://dx.doi.org/10.1021/jacs.4c11947},\n  DOI = {10.1021/jacs.4c11947},\n  number = {51},\n  journal = {Journal of the American Chemical Society},\n  publisher = {American Chemical Society (ACS)},\n  author = {Jana, Sripati and Cramer, Nicolai},\n  year = {2024},\n  month = Dec,\n  pages = {35199–35207}\n}", "35": "@phdthesis{Jana2022_RWTH_35,\n  author = {Jana, Sripati},\n  title  = {Development of new synthetic strategies for the formation of carbon-carbon and carbon-heteroatom bonds},\n  school = {RWTH Aachen University},\n  year   = {2022},\n  url    = {https://publications.rwth-aachen.de/record/852571}\n}", "34": "@article{Jana2021_Angewandte_34,\n  title = {Photochemical Carbene Transfer Reactions of Aryl/Aryl Diazoalkanes—Experiment and Theory},\n  volume = {60},\n  ISSN = {1521-3773},\n  url = {http://dx.doi.org/10.1002/anie.202100299},\n  DOI = {10.1002/anie.202100299},\n  number = {24},\n  journal = {Angewandte Chemie International Edition},\n  publisher = {Wiley},\n  author = {Jana, Sripati and Pei, Chao and Empel, Claire and Koenigs, Rene M.},\n  year = {2021},\n  month = May,\n  pages = {13271–13279}\n}", "33": "@article{Jana2021_ChemistryA_33,\n  title = {Multi C−H Functionalization Reactions of Carbazole Heterocycles via Gold‐Catalyzed Carbene Transfer Reactions},\n  volume = {27},\n  ISSN = {1521-3765},\n  url = {http://dx.doi.org/10.1002/chem.202004724},\n  DOI = {10.1002/chem.202004724},\n  number = {8},\n  journal = {Chemistry – A European Journal},\n  publisher = {Wiley},\n  author = {Jana, Sripati and Empel, Claire and Nguyen, Thanh Vinh and Koenigs, Rene M.},\n  year = {2021},\n  month = Jan,\n  pages = {2628–2632}\n}", "32": "@article{Jana2021_ChemCataly_32,\n  title = {Photoinduced ruthenium-catalyzed alkyl-alkyl cross-coupling reactions},\n  volume = {1},\n  ISSN = {2667-1093},\n  url = {http://dx.doi.org/10.1016/j.checat.2021.04.007},\n  DOI = {10.1016/j.checat.2021.04.007},\n  number = {2},\n  journal = {Chem Catalysis},\n  publisher = {Elsevier BV},\n  author = {Jana, Sripati and Pei, Chao and Bahukhandi, Srishti Ballabh and Koenigs, Rene M.},\n  year = {2021},\n  month = July,\n  pages = {467–479}\n}", "31": "@article{Jana2019_Angewandte_31,\n  title = {Photoinduced Proton‐Transfer Reactions for Mild O‐H Functionalization of Unreactive Alcohols},\n  volume = {59},\n  ISSN = {1521-3773},\n  url = {http://dx.doi.org/10.1002/anie.201915161},\n  DOI = {10.1002/anie.201915161},\n  number = {14},\n  journal = {Angewandte Chemie International Edition},\n  publisher = {Wiley},\n  author = {Jana, Sripati and Yang, Zhen and Li, Fang and Empel, Claire and Ho, Junming and Koenigs, Rene M.},\n  year = {2020},\n  month = Feb,\n  pages = {5562–5566}\n}", "30": "@article{Jana2020_OrganicLet_30,\n  title = {Gold-Catalyzed Carbazolation Reactions of Alkynes},\n  volume = {22},\n  ISSN = {1523-7052},\n  url = {http://dx.doi.org/10.1021/acs.orglett.0c01719},\n  DOI = {10.1021/acs.orglett.0c01719},\n  number = {12},\n  journal = {Organic Letters},\n  publisher = {American Chemical Society (ACS)},\n  author = {Jana, Sripati and He, Feifei and Koenigs, Rene M.},\n  year = {2020},\n  month = June,\n  pages = {4873–4877}\n}", "29": "@article{Jana2020_ChemistryA_29,\n  title = {Recent Perspectives on Rearrangement Reactions of Ylides via Carbene Transfer Reactions},\n  volume = {27},\n  ISSN = {1521-3765},\n  url = {http://dx.doi.org/10.1002/chem.202002556},\n  DOI = {10.1002/chem.202002556},\n  number = {4},\n  journal = {Chemistry – A European Journal},\n  publisher = {Wiley},\n  author = {Jana, Sripati and Guo, Yujing and Koenigs, Rene M.},\n  year = {2020},\n  month = Oct,\n  pages = {1270–1281}\n}", "28": "@article{Jana2020_ACSCatalys_28,\n  title = {C–H Functionalization Reactions of Unprotected\n                    <i>N</i>\n                    -Heterocycles by Gold-Catalyzed Carbene Transfer},\n  volume = {10},\n  ISSN = {2155-5435},\n  url = {http://dx.doi.org/10.1021/acscatal.0c02230},\n  DOI = {10.1021/acscatal.0c02230},\n  number = {17},\n  journal = {ACS Catalysis},\n  publisher = {American Chemical Society (ACS)},\n  author = {Jana, Sripati and Empel, Claire and Pei, Chao and Aseeva, Polina and Nguyen, Thanh V. and Koenigs, Rene M.},\n  year = {2020},\n  month = Aug,\n  pages = {9925–9931}\n}", "27": "@article{Jana2020_AdvancedSy_27,\n  title = {Gold‐catalyzed C−H Functionalization of Phenothiazines with Aryldiazoacetates},\n  volume = {362},\n  ISSN = {1615-4169},\n  url = {http://dx.doi.org/10.1002/adsc.202000962},\n  DOI = {10.1002/adsc.202000962},\n  number = {24},\n  journal = {Advanced Synthesis &amp; Catalysis},\n  publisher = {Wiley},\n  author = {Jana, Sripati and Empel, Claire and Pei, Chao and Vinh Nguyen, Thanh and Koenigs, Rene M.},\n  year = {2020},\n  month = Nov,\n  pages = {5721–5727}\n}", "26": "@article{Jana2019_AsianJourn_26,\n  title = {Doyle‐Kirmse Rearrangement Reactions of Difluoroacetates},\n  volume = {8},\n  ISSN = {2193-5815},\n  url = {http://dx.doi.org/10.1002/ajoc.201900099},\n  DOI = {10.1002/ajoc.201900099},\n  number = {5},\n  journal = {Asian Journal of Organic Chemistry},\n  publisher = {Wiley},\n  author = {Jana, Sripati and Koenigs, Rene M.},\n  year = {2019},\n  month = Apr,\n  pages = {683–686}\n}", "25": "@article{Jana2019_OrganicLet_25,\n  title = {Rhodium-Catalyzed Carbene Transfer Reactions for Sigmatropic Rearrangement Reactions of Selenium Ylides},\n  volume = {21},\n  ISSN = {1523-7052},\n  url = {http://dx.doi.org/10.1021/acs.orglett.9b01092},\n  DOI = {10.1021/acs.orglett.9b01092},\n  number = {10},\n  journal = {Organic Letters},\n  publisher = {American Chemical Society (ACS)},\n  author = {Jana, Sripati and Koenigs, Rene M.},\n  year = {2019},\n  month = Apr,\n  pages = {3653–3657}\n}", "24": "@article{Jana2019_ChemicalSc_24,\n  title = {Photochemical ring expansion reactions: synthesis of tetrahydrofuran derivatives and mechanism studies},\n  volume = {10},\n  ISSN = {2041-6539},\n  url = {http://dx.doi.org/10.1039/C9SC04069B},\n  DOI = {10.1039/c9sc04069b},\n  number = {43},\n  journal = {Chemical Science},\n  publisher = {Royal Society of Chemistry (RSC)},\n  author = {Jana, Sripati and Yang, Zhen and Pei, Chao and Xu, Xinfang and Koenigs, Rene M.},\n  year = {2019},\n  pages = {10129–10134}\n}", "23": "@article{Jana2019_ChemicalCo_23,\n  title = {Rhodium catalysed synthesis of seleno-ketals\n                    <i>via</i>\n                    carbene transfer reactions of diazoesters},\n  volume = {55},\n  ISSN = {1364-548X},\n  url = {http://dx.doi.org/10.1039/C9CC06830A},\n  DOI = {10.1039/c9cc06830a},\n  number = {85},\n  journal = {Chemical Communications},\n  publisher = {Royal Society of Chemistry (RSC)},\n  author = {Jana, Sripati and Aseeva, Polina and Koenigs, Rene M.},\n  year = {2019},\n  pages = {12825–12828}\n}", "22": "@article{Jana2019_ChemistryE_22,\n  title = {Stoichiometric Photochemical Carbene Transfer by Bamford–Stevens Reaction},\n  volume = {26},\n  ISSN = {1521-3765},\n  url = {http://dx.doi.org/10.1002/chem.201904994},\n  DOI = {10.1002/chem.201904994},\n  number = {12},\n  journal = {Chemistry – A European Journal},\n  publisher = {Wiley},\n  author = {Jana, Sripati and Li, Fang and Empel, Claire and Verspeek, Dennis and Aseeva, Polina and Koenigs, Rene M.},\n  year = {2020},\n  month = Feb,\n  pages = {2586–2591}\n}", "21": "@article{Jana2022_ACSCatalys_21,\n  title = {Unlocking C–H Functionalization at Room Temperature via a Light-Mediated Protodemetalation Reaction},\n  volume = {12},\n  ISSN = {2155-5435},\n  url = {http://dx.doi.org/10.1021/acscatal.2c01267},\n  DOI = {10.1021/acscatal.2c01267},\n  number = {14},\n  journal = {ACS Catalysis},\n  publisher = {American Chemical Society (ACS)},\n  author = {Empel, Claire and Jana, Sripati and Koodan, Adithyaraj and Koenigs, Rene M.},\n  year = {2022},\n  month = June,\n  pages = {8229–8236}\n}", "20": "@article{Jana2021_AsianJourn_20,\n  title = {Brønsted acid‐catalyzed Reactions of Unprotected <i>N</i>‐heterocycles with Aryl/Aryl Diazoalkanes},\n  volume = {10},\n  ISSN = {2193-5815},\n  url = {http://dx.doi.org/10.1002/ajoc.202000709},\n  DOI = {10.1002/ajoc.202000709},\n  number = {3},\n  journal = {Asian Journal of Organic Chemistry},\n  publisher = {Wiley},\n  author = {Bahukhandi, Srishti Ballabh and Jana, Sripati and Koenigs, Rene M.},\n  year = {2021},\n  month = Feb,\n  pages = {571–575}\n}", "19": "@article{Jana2023_ChemistryA_19,\n  title = {C−H Functionalization of Heterocycles with Triplet Carbenes by means of an Unexpected 1,2‐Alkyl Radical Migration},\n  volume = {29},\n  ISSN = {1521-3765},\n  url = {http://dx.doi.org/10.1002/chem.202300214},\n  DOI = {10.1002/chem.202300214},\n  number = {29},\n  journal = {Chemistry – A European Journal},\n  publisher = {Wiley},\n  author = {Empel, Claire and Jana, Sripati and Ciszewski, Łukasz W. and Zawada, Katarzyna and Pei, Chao and Gryko, Dorota and Koenigs, Rene M.},\n  year = {2023},\n  month = Apr\n}", "18": "@misc{Jana2023_Homologati_18,\n  title = {Homologations via Carbene‐Mediated Rearrangement Reactions},\n  ISBN = {9783527830237},\n  url = {http://dx.doi.org/10.1002/9783527830237.ch6},\n  DOI = {10.1002/9783527830237.ch6},\n  journal = {Homologation Reactions},\n  publisher = {Wiley},\n  author = {Empel, Claire and Jana, Sripati and Koenigs, Rene M.},\n  year = {2023},\n  month = May,\n  pages = {265–286}\n}", "17": "@article{Jana2023_ACSCatalys_17,\n  title = {Catalytic Olefin Cyclopropanation with In Situ-Generated Dialkyl Diazomethanes via Co(II)-Based Metalloradical Catalysis},\n  volume = {13},\n  ISSN = {2155-5435},\n  url = {http://dx.doi.org/10.1021/acscatal.3c02468},\n  DOI = {10.1021/acscatal.3c02468},\n  number = {17},\n  journal = {ACS Catalysis},\n  publisher = {American Chemical Society (ACS)},\n  author = {Cai, Bao-Gui and Empel, Claire and Jana, Sripati and Xuan, Jun and Koenigs, Rene M.},\n  year = {2023},\n  month = Aug,\n  pages = {11851–11856}\n}", "16": "@article{Jana2022_ChemistryA_16,\n  title = {Rhodium‐Catalyzed C−H Methylation and Alkylation Reactions by Carbene‐Transfer Reactions},\n  volume = {28},\n  ISSN = {1521-3765},\n  url = {http://dx.doi.org/10.1002/chem.202104321},\n  DOI = {10.1002/chem.202104321},\n  number = {12},\n  journal = {Chemistry – A European Journal},\n  publisher = {Wiley},\n  author = {Empel, Claire and Jana, Sripati and Langletz, Tim and Koenigs, Rene M.},\n  year = {2022},\n  month = Feb\n}", "15": "@article{Jana2022_ChemistryA_15,\n  title = {Proton or Carbene Transfer? On the Dark and Light Reaction of Diazoalkanes with Alcohols},\n  volume = {28},\n  ISSN = {1521-3765},\n  url = {http://dx.doi.org/10.1002/chem.202104397},\n  DOI = {10.1002/chem.202104397},\n  number = {15},\n  journal = {Chemistry – A European Journal},\n  publisher = {Wiley},\n  author = {Empel, Claire and Pei, Chao and He, Feifei and Jana, Sripati and Koenigs, Rene M.},\n  year = {2022},\n  month = Feb\n}", "14": "@article{Jana2022_ChemPhotoC_14,\n  title = {Photochemical Nitrene Transfer Reactions of Iminoiodinanes with Sulfides},\n  volume = {6},\n  ISSN = {2367-0932},\n  url = {http://dx.doi.org/10.1002/cptc.202100293},\n  DOI = {10.1002/cptc.202100293},\n  number = {5},\n  journal = {ChemPhotoChem},\n  publisher = {Wiley},\n  author = {Guo, Yujing and Pei, Chao and Empel, Claire and Jana, Sripati and Koenigs, Rene M.},\n  year = {2022},\n  month = Feb\n}", "13": "@article{Jana2022_ChemCataly_13,\n  title = {Intermolecular amination of allenes via 2-fold photocatalytic nitrene transfer reactions},\n  volume = {2},\n  ISSN = {2667-1093},\n  url = {http://dx.doi.org/10.1016/j.checat.2022.05.014},\n  DOI = {10.1016/j.checat.2022.05.014},\n  number = {8},\n  journal = {Chem Catalysis},\n  publisher = {Elsevier BV},\n  author = {Guo, Yujing and Empel, Claire and Pei, Chao and Fang, Hao and Jana, Sripati and Koenigs, Rene M.},\n  year = {2022},\n  month = Aug,\n  pages = {2012–2023}\n}", "12": "@article{Jana2022_AdvancedSy_12,\n  title = {Furan Synthesis via Triplet Sensitization of Acceptor/Acceptor Diazoalkanes},\n  volume = {364},\n  ISSN = {1615-4169},\n  url = {http://dx.doi.org/10.1002/adsc.202200654},\n  DOI = {10.1002/adsc.202200654},\n  number = {18},\n  journal = {Advanced Synthesis &amp; Catalysis},\n  publisher = {Wiley},\n  author = {Zhu, Siqi and Li, Fang and Empel, Claire and Jana, Sripati and Pei, Chao and Koenigs, Rene M.},\n  year = {2022},\n  month = Aug,\n  pages = {3149–3154}\n}", "11": "@article{Jana2022_Tetrahedro_11,\n  title = {Stereoconvergent, photocatalytic cyclopropanation reactions of β-substituted styrenes with ethyl diazoacetate},\n  volume = {3},\n  ISSN = {2666-951X},\n  url = {http://dx.doi.org/10.1016/j.tchem.2022.100024},\n  DOI = {10.1016/j.tchem.2022.100024},\n  journal = {Tetrahedron Chem},\n  publisher = {Elsevier BV},\n  author = {Langletz, Tim and Empel, Claire and Jana, Sripati and Koenigs, Rene M.},\n  year = {2022},\n  month = Aug,\n  pages = {100024}\n}", "10": "@article{Jana2022_Australian_10,\n  title = {Aryl/aryl diazoalkanes in rhodium(II)-catalyzed rearrangements of sulfur ylides},\n  volume = {76},\n  ISSN = {1445-0038},\n  url = {http://dx.doi.org/10.1071/CH22168},\n  DOI = {10.1071/ch22168},\n  number = {1},\n  journal = {Australian Journal of Chemistry},\n  publisher = {CSIRO Publishing},\n  author = {Kloene, Lennard and Jana, Sripati and Empel, Claire and Koenigs, Rene M.},\n  editor = {Wentrup, Curt},\n  year = {2022},\n  month = Dec,\n  pages = {25–29}\n}", "9": "@inbook{Jana2021_IronCataly_9,\n  title = {Iron-Catalyzed C–H Functionalization Reactions\n                    <i>via</i>\n                    Carbene and Nitrene Transfer Reactions},\n  ISBN = {9781786349620},\n  ISSN = {2399-4495},\n  url = {http://dx.doi.org/10.1142/9781786349620_0007},\n  DOI = {10.1142/9781786349620_0007},\n  booktitle = {Iron Catalysis},\n  publisher = {WORLD SCIENTIFIC (EUROPE)},\n  author = {Empel, Claire and Jana, Sripati and Koenigs, Rene M.},\n  year = {2021},\n  month = Mar,\n  pages = {203–252}\n}", "8": "@article{Jana2021_Synthesis_8,\n  title = {Advances in [1,2]-Sigmatropic Rearrangements of Onium Ylides via Carbene Transfer Reactions},\n  volume = {53},\n  ISSN = {1437-210X},\n  url = {http://dx.doi.org/10.1055/a-1577-5864},\n  DOI = {10.1055/a-1577-5864},\n  number = {24},\n  journal = {Synthesis},\n  publisher = {Georg Thieme Verlag KG},\n  author = {Koenigs, Rene M. and Empel, Claire and Jana, Sripati},\n  year = {2021},\n  month = Aug,\n  pages = {4567–4587}\n}", "7": "@article{Jana2020_Molecules_7,\n  title = {C-H Functionalization via Iron-Catalyzed Carbene-Transfer Reactions},\n  volume = {25},\n  ISSN = {1420-3049},\n  url = {http://dx.doi.org/10.3390/molecules25040880},\n  DOI = {10.3390/molecules25040880},\n  number = {4},\n  journal = {Molecules},\n  publisher = {MDPI AG},\n  author = {Empel, Claire and Jana, Sripati and Koenigs, Rene M.},\n  year = {2020},\n  month = Feb,\n  pages = {880}\n}", "6": "@article{Jana2020_AdvancedSy_6,\n  title = {Photochemical O−H Functionalization Reactions of Cyclic Diazoamides},\n  volume = {362},\n  ISSN = {1615-4169},\n  url = {http://dx.doi.org/10.1002/adsc.202000818},\n  DOI = {10.1002/adsc.202000818},\n  number = {21},\n  journal = {Advanced Synthesis &amp; Catalysis},\n  publisher = {Wiley},\n  author = {Empel, Claire and Verspeek, Dennis and Jana, Sripati and Koenigs, Rene M.},\n  year = {2020},\n  month = Sept,\n  pages = {4716–4722}\n}", "5": "@article{Jana2020_TheJournal_5,\n  title = {Gold-Catalyzed Sigmatropic Rearrangement Reactions via Carbene Transfer Reactions},\n  volume = {85},\n  ISSN = {1520-6904},\n  url = {http://dx.doi.org/10.1021/acs.joc.0c01678},\n  DOI = {10.1021/acs.joc.0c01678},\n  number = {18},\n  journal = {The Journal of Organic Chemistry},\n  publisher = {American Chemical Society (ACS)},\n  author = {He, Feifei and Jana, Sripati and Koenigs, Rene M.},\n  year = {2020},\n  month = Aug,\n  pages = {11882–11891}\n}", "4": "@article{Jana2020_Organiclet_4,\n  title = {Photochemical O–H Functionalization of Aryldiazoacetates with Phenols via Proton Transfer},\n  volume = {22},\n  ISSN = {1523-7052},\n  url = {http://dx.doi.org/10.1021/acs.orglett.0c02564},\n  DOI = {10.1021/acs.orglett.0c02564},\n  number = {18},\n  journal = {Organic Letters},\n  publisher = {American Chemical Society (ACS)},\n  author = {Empel, Claire and Jana, Sripati and Pei, Chao and Nguyen, Thanh Vinh and Koenigs, Rene M.},\n  year = {2020},\n  month = Aug,\n  pages = {7225–7229}\n}", "3": "@article{Jana2020_ACSCatalys_3,\n  title = {Synthesis of Trifluoromethylated Aziridines Via Photocatalytic Amination Reaction},\n  volume = {11},\n  ISSN = {2155-5435},\n  url = {http://dx.doi.org/10.1021/acscatal.0c04564},\n  DOI = {10.1021/acscatal.0c04564},\n  number = {1},\n  journal = {ACS Catalysis},\n  publisher = {American Chemical Society (ACS)},\n  author = {Guo, Yujing and Pei, Chao and Jana, Sripati and Koenigs, Rene M.},\n  year = {2020},\n  month = Dec,\n  pages = {337–342}\n}", "2": "@article{Jana2018_AdvancedSy_2,\n  title = {Cobalt(III)‐Catalyzed Construction of Benzofurans, Benzofuranones and One‐Pot Orthogonal C−H Functionalizations to Access Polysubstituted Benzofurans},\n  volume = {360},\n  ISSN = {1615-4169},\n  url = {http://dx.doi.org/10.1002/adsc.201800298},\n  DOI = {10.1002/adsc.201800298},\n  number = {11},\n  journal = {Advanced Synthesis &amp; Catalysis},\n  publisher = {Wiley},\n  author = {Bera, Sourav Sekhar and Debbarma, Suvankar and Jana, Sripati and Maji, Modhu Sudan},\n  year = {2018},\n  month = Apr,\n  pages = {2204–2210}\n}", "1": "@article{Jana2018_AdvancedSy_1,\n  title = {Cover Picture: Cobalt(III)‐Catalyzed Construction of Benzofurans, Benzofuranones and One‐Pot Orthogonal C−H Functionalizations to Access Polysubstituted Benzofurans (Adv. Synth. Catal. 11/2018)},\n  volume = {360},\n  ISSN = {1615-4169},\n  url = {http://dx.doi.org/10.1002/adsc.201800646},\n  DOI = {10.1002/adsc.201800646},\n  number = {11},\n  journal = {Advanced Synthesis &amp; Catalysis},\n  publisher = {Wiley},\n  author = {Bera, Sourav Sekhar and Debbarma, Suvankar and Jana, Sripati and Maji, Modhu Sudan},\n  year = {2018},\n  month = June,\n  pages = {2062–2062}\n}"}</script>
   <script>
-    // Dark mode
-    var toggle = document.getElementById('dark-toggle');
-    if (localStorage.getItem('dark') === '1') document.body.classList.add('dark-mode');
-    toggle.addEventListener('click', function() {
-      document.body.classList.toggle('dark-mode');
-      localStorage.setItem('dark', document.body.classList.contains('dark-mode') ? '1' : '0');
+    (function () {
+      'use strict';
+
+      // Dark mode & back-to-top
+      var toggle = document.getElementById('dark-toggle');
+      if (localStorage.getItem('dark') === '1') document.body.classList.add('dark-mode');
+      toggle.addEventListener('click', function () {
+        document.body.classList.toggle('dark-mode');
+        localStorage.setItem('dark', document.body.classList.contains('dark-mode') ? '1' : '0');
+        toggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+      });
       toggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
-    });
-    toggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
-    // Back to top
-    var btn = document.getElementById('back-to-top');
-    window.addEventListener('scroll', function() {
-      btn.classList.toggle('visible', window.scrollY > 300);
-    });
-    btn.addEventListener('click', function() { window.scrollTo({top:0, behavior:'smooth'}); });
+
+      var topBtn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        topBtn.classList.toggle('visible', window.scrollY > 300);
+      }, { passive: true });
+      topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+      // Publications Explorer Logic
+      var BIB_MAP = JSON.parse(document.getElementById('pub-bibtex-data').textContent);
+      var items = Array.prototype.slice.call(document.querySelectorAll('.pub-item'));
+      var periods = Array.prototype.slice.call(document.querySelectorAll('.pub-period'));
+      var pills = Array.prototype.slice.call(document.querySelectorAll('.pub-pill'));
+      var searchInput = document.getElementById('pub-search');
+      var clearBtn = document.getElementById('pub-search-clear');
+      var firstBtn = document.getElementById('toggle-first-btn');
+      var allTocBtn = document.getElementById('toggle-all-toc');
+      var exportBibBtn = document.getElementById('download-bib-btn');
+      var statusEl = document.getElementById('pub-results-status');
+      var emptyEl = document.getElementById('pub-empty-state');
+      var resetBtn = document.getElementById('pub-reset-btn');
+
+      var activeTopic = 'ALL';
+      var firstAuthorOnly = false;
+      var globalShowSchemes = true;
+
+      // Populate topic counts dynamically
+      var topicCounts = { ALL: items.length };
+      items.forEach(function (el) {
+        var ts = (el.getAttribute('data-topics') || '').split('|');
+        ts.forEach(function (t) {
+          if (!t) return;
+          topicCounts[t] = (topicCounts[t] || 0) + 1;
+        });
+      });
+      document.querySelectorAll('[data-count-for]').forEach(function (badge) {
+        var key = badge.getAttribute('data-count-for');
+        badge.textContent = topicCounts[key] || 0;
+      });
+
+      function applyFilters() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        clearBtn.style.display = q ? 'block' : 'none';
+
+        var shown = 0;
+        items.forEach(function (el) {
+          var topics = (el.getAttribute('data-topics') || '').split('|');
+          var matchTopic = activeTopic === 'ALL' || topics.indexOf(activeTopic) !== -1;
+          var matchFirst = !firstAuthorOnly || el.getAttribute('data-first') === '1';
+          var matchQuery = !q || el.textContent.toLowerCase().indexOf(q) !== -1;
+          var vis = matchTopic && matchFirst && matchQuery;
+          el.hidden = !vis;
+          if (vis) shown++;
+        });
+
+        periods.forEach(function (sec) {
+          var visInPeriod = sec.querySelectorAll('.pub-item:not([hidden])').length;
+          sec.style.display = visInPeriod > 0 ? '' : 'none';
+          var cnt = sec.querySelector('.pub-period-count');
+          if (cnt) cnt.textContent = visInPeriod + (visInPeriod === 1 ? ' paper' : ' papers');
+        });
+
+        emptyEl.style.display = shown === 0 ? 'block' : 'none';
+
+        var parts = [];
+        if (activeTopic !== 'ALL') parts.push('in <strong>' + activeTopic + '</strong>');
+        if (firstAuthorOnly) parts.push('<strong>First Author</strong>');
+        if (q) parts.push('matching &ldquo;' + q.replace(/</g, '&lt;') + '&rdquo;');
+        statusEl.innerHTML =
+          'Showing <strong>' + shown + '</strong> of ' + items.length + ' publications' +
+          (parts.length ? ' (' + parts.join(', ') + ')' : '');
+      }
+
+      function setTopic(topic) {
+        activeTopic = topic;
+        pills.forEach(function (p) {
+          p.classList.toggle('active', p.getAttribute('data-topic') === topic);
+        });
+        applyFilters();
+      }
+
+      pills.forEach(function (p) {
+        p.addEventListener('click', function () {
+          setTopic(p.getAttribute('data-topic'));
+        });
+      });
+
+      // Clicking a topic chip inside any card filters by that topic
+      document.addEventListener('click', function (ev) {
+        var tag = ev.target.closest('.pub-topic-tag');
+        if (tag) {
+          var t = tag.getAttribute('data-topic');
+          setTopic(activeTopic === t ? 'ALL' : t);
+          return;
+        }
+
+        var copyBtn = ev.target.closest('.pub-copy-bib');
+        if (copyBtn) {
+          var num = copyBtn.getAttribute('data-num');
+          var bib = BIB_MAP[num] || '';
+          navigator.clipboard.writeText(bib).then(function () {
+            var orig = copyBtn.textContent;
+            copyBtn.classList.add('copied');
+            copyBtn.textContent = '✓ Copied BibTeX!';
+            setTimeout(function () {
+              copyBtn.classList.remove('copied');
+              copyBtn.textContent = orig;
+            }, 1800);
+          });
+          return;
+        }
+
+        var viewBibBtn = ev.target.closest('.pub-toggle-bib');
+        if (viewBibBtn) {
+          var bNum = viewBibBtn.getAttribute('data-num');
+          var drawer = document.getElementById('bib-drawer-' + bNum);
+          if (drawer) {
+            var nowOpen = drawer.hidden;
+            drawer.hidden = !nowOpen;
+            viewBibBtn.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+          }
+          return;
+        }
+
+        var tocBtn = ev.target.closest('.pub-toggle-toc');
+        if (tocBtn) {
+          var tNum = tocBtn.getAttribute('data-num');
+          var wrap = document.getElementById('toc-wrap-' + tNum);
+          if (wrap) {
+            var openNow = wrap.hidden;
+            wrap.hidden = !openNow;
+            tocBtn.setAttribute('aria-expanded', openNow ? 'true' : 'false');
+          }
+          return;
+        }
+
+        var well = ev.target.closest('.pub-toc');
+        if (well) {
+          openModal(well);
+        }
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        searchInput.focus();
+        applyFilters();
+      });
+
+      firstBtn.addEventListener('click', function () {
+        firstAuthorOnly = !firstAuthorOnly;
+        firstBtn.classList.toggle('is-active', firstAuthorOnly);
+        applyFilters();
+      });
+
+      allTocBtn.addEventListener('click', function () {
+        globalShowSchemes = !globalShowSchemes;
+        allTocBtn.classList.toggle('is-active', globalShowSchemes);
+        allTocBtn.textContent = globalShowSchemes ? '🔬 Schemes: On' : '🔬 Schemes: Off';
+        document.querySelectorAll('.pub-toc-wrap').forEach(function (w) {
+          w.hidden = !globalShowSchemes;
+        });
+        document.querySelectorAll('.pub-toggle-toc').forEach(function (b) {
+          b.setAttribute('aria-expanded', globalShowSchemes ? 'true' : 'false');
+        });
+      });
+
+      exportBibBtn.addEventListener('click', function () {
+        var visibleNums = items
+          .filter(function (el) { return !el.hidden; })
+          .map(function (el) { return el.getAttribute('data-num'); });
+        var content = visibleNums.map(function (n) { return BIB_MAP[n]; }).filter(Boolean).join('\n\n');
+        var blob = new Blob([content + '\n'], { type: 'application/x-bibtex;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'Sripati_Jana_Publications.bib';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () {
+          URL.revokeObjectURL(a.href);
+          a.remove();
+        }, 200);
+      });
+
+      resetBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        firstAuthorOnly = false;
+        firstBtn.classList.remove('is-active');
+        setTopic('ALL');
+      });
+
+      // Lightbox Modal
+      var modal = document.getElementById('toc-modal');
+      var modalImg = document.getElementById('toc-modal-img');
+      var modalCap = document.getElementById('toc-modal-caption');
+      var modalLink = document.getElementById('toc-modal-link');
+      var modalClose = document.getElementById('toc-modal-close');
+
+      function openModal(well) {
+        var img = well.querySelector('img');
+        modalImg.src = img.src;
+        modalImg.alt = img.alt;
+        modalCap.textContent = '#' + well.getAttribute('data-num') + ' — ' + well.getAttribute('data-caption');
+        modalLink.href = well.getAttribute('data-url');
+        modal.classList.add('open');
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+      }
+
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (ev) {
+        if (ev.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+
+      applyFilters();
+    })();
   </script>
   <script data-goatcounter="https://sripatijana.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script src="site-effects.js?v=5"></script>
