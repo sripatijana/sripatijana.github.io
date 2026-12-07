@@ -195,7 +195,7 @@
 
       <label class="rem-row">
         <input type="checkbox" id="vault-rem" checked />
-        <span>Remember unlock on this device (30 days)</span>
+        <span>Trust this device</span>
       </label>
 
       <button class="unlock-btn" type="submit" id="unlock-btn">Unlock Tool &rarr;</button>
@@ -282,10 +282,7 @@
       if (!rawStr) return false;
       try {
         var parsed = JSON.parse(rawStr);
-        if (parsed.exp && Date.now() > parsed.exp) {
-          localStorage.removeItem(STORAGE_KEY);
-          return false;
-        }
+        if (parsed.exp && localStorage.getItem(STORAGE_KEY)) { parsed.exp = null; localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed)); }
         if (parsed.s !== payload.s) return false;
         var html = await decryptWithRawKey(b64ToBytes(parsed.k));
         mountDecryptedApp(html);
@@ -319,7 +316,7 @@
           var sessionObj = JSON.stringify({
             s: payload.s,
             k: bytesToB64(rawKey),
-            exp: Date.now() + 30 * 24 * 3600 * 1000
+            exp: null
           });
           if (document.getElementById('vault-rem').checked) {
             localStorage.setItem(STORAGE_KEY, sessionObj);
