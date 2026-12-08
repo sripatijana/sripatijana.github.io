@@ -1,7 +1,7 @@
 {
   "name": "ChemStudio \u2014 Dr. Sripati Jana's Chemistry Lab Suite",
   "short_name": "ChemStudio",
-  "description": "All 11 organic synthesis, scientific plotting (SciPlot), StericMap %V_bur, pKa, photoredox, HTE optimization, quantum orbital, reaction ML, and SI verification tools in one offline-ready hub.",
+  "description": "All 12 organic synthesis, raw NMR FID processing (NMR Studio), scientific plotting (SciPlot), StericMap %V_bur, pKa, photoredox, HTE optimization, quantum orbital, reaction ML, and SI verification tools.",
   "id": "/chemstudio/",
   "start_url": "/chemstudio/?source=pwa",
   "scope": "/",
@@ -29,6 +29,17 @@
     }
   ],
   "shortcuts": [
+    {
+      "name": "NMR Studio",
+      "short_name": "NMR FID",
+      "url": "/chemstudio/?tool=nmrstudio",
+      "icons": [
+        {
+          "src": "/chemstudio/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
     {
       "name": "SciPlot Studio",
       "short_name": "SciPlot",
