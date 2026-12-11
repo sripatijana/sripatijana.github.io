@@ -3,7 +3,7 @@
    Scope: https://sripatijana.github.io/
    ========================================================================== */
 
-const CACHE_NAME = 'chemstudio-pwa-vault-v37';
+const CACHE_NAME = 'chemstudio-pwa-vault-v38';
 
 const CORE_ASSETS = [
   '/',
@@ -88,6 +88,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+  if (url.pathname.includes('/vault/')) return;
   if (BYPASS_HOSTS.some((h) => url.hostname.includes(h))) return;
 
   const isSameOrigin = url.origin === self.location.origin;
