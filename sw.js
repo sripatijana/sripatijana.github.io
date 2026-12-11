@@ -3,7 +3,7 @@
    Scope: https://sripatijana.github.io/
    ========================================================================== */
 
-const CACHE_NAME = 'chemstudio-pwa-vault-v45';
+const CACHE_NAME = 'chemstudio-pwa-vault-v46';
 
 const CORE_ASSETS = [
   '/',
