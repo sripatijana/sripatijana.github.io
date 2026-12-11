@@ -4,18 +4,338 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Links — Dr. Sripati Jana</title>
-  <meta name="description" content="Useful links curated by Dr. Sripati Jana — academic profiles, research groups, chemistry databases and reference resources.">
+  <meta name="description" content="Useful links curated by Dr. Sripati Jana — chemistry reference databases, physical organic data tables, academic profiles, and research affiliations.">
   <meta name="author" content="Dr. Sripati Jana" />
   <link rel="canonical" href="https://sripatijana.github.io/useful-links.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Dr. Sripati Jana" />
   <meta property="og:title" content="Links — Dr. Sripati Jana" />
-  <meta property="og:description" content="Useful links curated by Dr. Sripati Jana — academic profiles, research groups, chemistry databases and reference resources." />
+  <meta property="og:description" content="Useful links curated by Dr. Sripati Jana — chemistry reference databases, physical organic data tables, academic profiles, and research affiliations." />
   <meta property="og:url" content="https://sripatijana.github.io/useful-links.html" />
   <meta property="og:image" content="https://sripatijana.github.io/sripati.jpg" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>(function(){var p=localStorage.getItem('sj_palette')||'teal';document.documentElement.setAttribute('data-palette',p);})();</script>
   <link rel="stylesheet" href="style.css?v=7" />
+  <style>
+    /* ── Topic Category & Subcategory Directory Layout ── */
+    .links-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      background: var(--card-surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .links-search-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .links-search-inp {
+      flex: 1 1 220px;
+      height: 36px;
+      padding: 0 0.85rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.18s;
+    }
+    .links-search-inp:focus {
+      border-color: var(--accent);
+    }
+    .links-search-inp::placeholder {
+      color: var(--muted);
+    }
+    .links-fold-btn {
+      height: 36px;
+      padding: 0 0.85rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .links-fold-btn:hover {
+      color: var(--navy);
+      border-color: var(--accent);
+      background: var(--card-hover);
+    }
+    .links-cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+    .links-cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.34rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .links-cat-pill:hover {
+      color: var(--navy);
+      border-color: var(--accent);
+    }
+    .links-cat-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    body.dark-mode .links-cat-pill.active {
+      color: #061518;
+    }
+    .links-cat-pill .pill-cnt {
+      font-size: 0.68rem;
+      opacity: 0.82;
+      font-weight: 700;
+    }
+
+    /* Slim Unlocked Suite Bar */
+    .suite-slim-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1.25rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, var(--card-surface)), var(--card-surface));
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+    }
+    .suite-slim-left {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      min-width: 0;
+    }
+    .suite-slim-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      flex: none;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    }
+    .suite-slim-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .suite-slim-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .suite-slim-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .suite-hub-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.16s, transform 0.16s;
+    }
+    body.dark-mode .suite-hub-cta {
+      color: #061518;
+    }
+    .suite-hub-cta:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+    .suite-lock-pill {
+      padding: 0.4rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-surface);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.16s, color 0.16s;
+    }
+    .suite-lock-pill:hover {
+      border-color: var(--accent);
+      color: var(--navy);
+    }
+
+    /* Collapsible Major Topic Category Panel */
+    .topic-cat-panel {
+      margin-bottom: 1.25rem;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: var(--card-surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      overflow: hidden;
+      transition: border-color 0.18s;
+    }
+    .topic-cat-panel[open] {
+      padding-bottom: 1.1rem;
+    }
+    .topic-cat-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .topic-cat-summary::-webkit-details-marker {
+      display: none;
+    }
+    .topic-cat-summary:hover {
+      background: var(--card-hover);
+    }
+    .topic-cat-panel[open] .topic-cat-summary {
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.35rem;
+    }
+    .topic-cat-head-left {
+      min-width: 0;
+    }
+    .topic-cat-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .topic-cat-title {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0;
+    }
+    .topic-cat-blurb {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0.2rem 0 0;
+      line-height: 1.4;
+    }
+    .topic-cat-chev {
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: transform 0.18s ease;
+      flex: none;
+    }
+    .topic-cat-panel[open] .topic-cat-chev {
+      transform: rotate(180deg);
+    }
+
+    /* Subcategory Section Inside Each Topic Category */
+    .topic-subcat {
+      padding: 0.75rem 1.2rem 0.25rem;
+    }
+    .topic-subcat-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.65rem;
+    }
+    .topic-subcat-label {
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .topic-subcat-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .topic-subcat-cnt {
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Compact Balanced Programme & Link Tiles */
+    .topic-cat-panel .link-grid {
+      gap: 0.65rem;
+    }
+    .topic-cat-panel .link-tile {
+      padding: 0.72rem 2.1rem 0.72rem 0.82rem;
+      gap: 0.8rem;
+      border-radius: 11px;
+      background: var(--bg);
+    }
+    .topic-cat-panel .link-tile:hover {
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+    .topic-cat-panel .link-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+    }
+    .topic-cat-panel .link-name {
+      font-size: 0.91rem;
+    }
+    .topic-cat-panel .link-desc {
+      font-size: 0.78rem;
+      -webkit-line-clamp: 2;
+      line-height: 1.4;
+    }
+
+    .links-empty-note {
+      display: none;
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 720px) {
+      .topic-cat-panel .link-grid {
+        grid-template-columns: 1fr;
+      }
+      .topic-cat-summary, .topic-subcat {
+        padding-left: 0.95rem;
+        padding-right: 0.95rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -38,23 +358,32 @@
   <section id="useful-links">
     <div class="section-inner">
       <h2 class="section-title">Links</h2>
-      <p class="link-hint">Research profiles, academic affiliations, and chemistry reference resources.</p>
+      <p class="link-hint">Scientific software programmes, chemistry databases, and academic affiliations organized by topic.</p>
       <div class="section-gap"></div>
 
+      <!-- Topic Filter & Instant Search Bar -->
+      <div class="links-toolbar">
+        <div class="links-search-row">
+          <input type="search" id="links-filter-inp" class="links-search-inp" placeholder="Filter by topic, programme, database, or affiliation…" aria-label="Filter links and programmes" />
+          <button type="button" id="links-fold-toggle" class="links-fold-btn">Collapse All</button>
+        </div>
+        <div class="links-cat-pills" id="links-cat-pills" role="tablist"></div>
+      </div>
+
       <!-- AES-256-GCM Protected Lab Suite Container (zero plaintext tool metadata in HTML) -->
-      <div id="private-suite-root" style="margin-bottom: 2.25rem;">
-        <div id="suite-locked-card" style="display:none; border-radius: 16px; padding: 1.35rem 1.5rem; background: linear-gradient(135deg, rgba(15, 28, 36, 0.94), rgba(13, 55, 62, 0.92)); border: 1px solid rgba(94, 234, 212, 0.25); color: #f1f5f9; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
-            <div style="flex: 1 1 260px;">
-              <span style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#5eead4; background:rgba(13,148,136,0.2); border:1px solid rgba(94,234,212,0.28); padding:0.2rem 0.6rem; border-radius:999px; margin-bottom:0.5rem;">🔒 AES-256 Protected Workspace</span>
-              <h3 style="margin:0 0 0.25rem 0; font-size:1.12rem; font-weight:750; color:#ffffff;">Private Chemistry Suite</h3>
-              <p style="margin:0; font-size:0.84rem; color:#cbd5e1; line-height:1.45;">Restricted personal workspace &copy; Dr. Sripati Jana. Enter passcode to unlock, or <a href="mailto:sripati.jana@epfl.ch?subject=Access%20Request%20%E2%80%94%20Private%20Chemistry%20Suite" style="color:#5eead4; text-decoration:underline;">contact me to request access</a>.</p>
+      <div id="private-suite-root">
+        <div id="suite-locked-card" style="display:none; margin-bottom: 1.35rem; border-radius: 15px; padding: 1.15rem 1.35rem; background: linear-gradient(135deg, rgba(15, 28, 36, 0.94), rgba(13, 55, 62, 0.92)); border: 1px solid rgba(94, 234, 212, 0.25); color: #f1f5f9; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.9rem;">
+            <div style="flex: 1 1 250px;">
+              <span style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.66rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#5eead4; background:rgba(13,148,136,0.2); border:1px solid rgba(94,234,212,0.28); padding:0.18rem 0.55rem; border-radius:999px; margin-bottom:0.4rem;">🔒 AES-256 Protected Workspace</span>
+              <h3 style="margin:0 0 0.2rem 0; font-size:1.05rem; font-weight:750; color:#ffffff;">Private Chemistry Software Suite</h3>
+              <p style="margin:0; font-size:0.81rem; color:#cbd5e1; line-height:1.42;">Restricted personal workspace &copy; Dr. Sripati Jana. Enter passcode to unlock topic-organized programmes, or <a href="mailto:sripati.jana@epfl.ch?subject=Access%20Request%20%E2%80%94%20Private%20Chemistry%20Suite" style="color:#5eead4; text-decoration:underline;">request access</a>.</p>
             </div>
-            <form id="suite-unlock-form" style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem; flex: 1 1 300px; justify-content:flex-end;">
-              <input type="password" id="suite-pw-input" placeholder="Vault passcode" autocomplete="current-password" required style="flex:1 1 160px; min-width:150px; padding:0.6rem 0.85rem; border-radius:10px; border:1px solid rgba(148,163,184,0.35); background:rgba(7,19,24,0.85); color:#ffffff; font:inherit; font-size:0.88rem;" />
-              <button type="submit" id="suite-unlock-btn" style="padding:0.62rem 1.05rem; border-radius:10px; border:none; background:linear-gradient(135deg,#5eead4 0%,#2dd4bf 100%); color:#042f2e; font:inherit; font-size:0.86rem; font-weight:700; cursor:pointer; white-space:nowrap;">Unlock Suite &rarr;</button>
-              <div style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:0.75rem; margin-top:0.2rem; font-size:0.76rem; color:#94a3b8;">
-                <label style="display:inline-flex; align-items:center; gap:0.4rem; cursor:pointer; user-select:none;">
+            <form id="suite-unlock-form" style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem; flex: 1 1 290px; justify-content:flex-end;">
+              <input type="password" id="suite-pw-input" placeholder="Vault passcode" autocomplete="current-password" required style="flex:1 1 150px; min-width:140px; padding:0.55rem 0.8rem; border-radius:9px; border:1px solid rgba(148,163,184,0.35); background:rgba(7,19,24,0.85); color:#ffffff; font:inherit; font-size:0.86rem;" />
+              <button type="submit" id="suite-unlock-btn" style="padding:0.57rem 0.95rem; border-radius:9px; border:none; background:linear-gradient(135deg,#5eead4 0%,#2dd4bf 100%); color:#042f2e; font:inherit; font-size:0.84rem; font-weight:700; cursor:pointer; white-space:nowrap;">Unlock Suite &rarr;</button>
+              <div style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:0.75rem; margin-top:0.15rem; font-size:0.74rem; color:#94a3b8;">
+                <label style="display:inline-flex; align-items:center; gap:0.38rem; cursor:pointer; user-select:none;">
                   <input type="checkbox" id="suite-rem-chk" checked />
                   <span>Trust this device</span>
                 </label>
@@ -65,109 +394,167 @@
         </div>
         <div id="suite-unlocked-area" style="display:none;"></div>
       </div>
-      <div class="link-group">
-      <div class="link-group-head"><h3 class="useful-group-title">Academic Profiles</h3><span class="link-count">4</span></div>
-      <p class="link-group-blurb">Where my publications and citations are indexed.</p>
-      <div class="link-grid">
-        <a class="link-tile" href="https://orcid.org/0000-0001-7155-8384" target="_blank" rel="noopener" aria-label="Persistent researcher identifier linking all publications (0000-0001-7155-8384).">
-          <span class="link-logo"><span class="link-fallback">OR</span><img src="https://www.google.com/s2/favicons?sz=128&domain=orcid.org" alt="" loading="lazy" onerror="this.remove()"></span>
-          <span class="link-text"><span class="link-name">ORCID</span><span class="link-desc">Persistent researcher identifier linking all publications (0000-0001-7155-8384).</span></span>
-        </a>
-        <a class="link-tile" href="https://scholar.google.com/citations?user=dK_K_C8AAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Publication list, citations, and h-index.">
-          <span class="link-logo"><span class="link-fallback">GS</span><img src="https://www.google.com/s2/favicons?sz=128&domain=scholar.google.com" alt="" loading="lazy" onerror="this.remove()"></span>
-          <span class="link-text"><span class="link-name">Google Scholar</span><span class="link-desc">Publication list, citations, and h-index.</span></span>
-        </a>
-        <a class="link-tile" href="https://www.researchgate.net/profile/Sripati-Jana?ev=hdr_xprf" target="_blank" rel="noopener" aria-label="Preprints, full texts, and research network.">
-          <span class="link-logo"><span class="link-fallback">RE</span><img src="https://www.google.com/s2/favicons?sz=128&domain=researchgate.net" alt="" loading="lazy" onerror="this.remove()"></span>
-          <span class="link-text"><span class="link-name">ResearchGate</span><span class="link-desc">Preprints, full texts, and research network.</span></span>
-        </a>
-        <a class="link-tile" href="https://www.scopus.com/pages/search/authors?searchId=813061bd-d85f-42fc-9d80-b9f1e4464a5b" target="_blank" rel="noopener" aria-label="Citation metrics and co-author network.">
-          <span class="link-logo"><span class="link-fallback">SC</span><img src="https://www.google.com/s2/favicons?sz=128&domain=scopus.com" alt="" loading="lazy" onerror="this.remove()"></span>
-          <span class="link-text"><span class="link-name">Scopus</span><span class="link-desc">Citation metrics and co-author network.</span></span>
-        </a>
-      </div>
-      </div>
-      <div class="link-group">
-      <div class="link-group-head"><h3 class="useful-group-title">Research Groups</h3><span class="link-count">3</span></div>
-      <p class="link-group-blurb">The groups I have trained and worked in.</p>
-      <div class="link-grid">
-        <a class="link-tile" href="https://www.epfl.ch/labs/lacs/" target="_blank" rel="noopener" aria-label="Laboratory of Asymmetric Catalysis and Synthesis, EPFL, where I currently work.">
-          <span class="link-logo"><span class="link-fallback">CG</span><img src="https://www.google.com/s2/favicons?sz=128&domain=epfl.ch" alt="" loading="lazy" onerror="this.remove()"></span>
-          <span class="link-text"><span class="link-name">Cramer Group</span><span class="link-desc">Laboratory of Asymmetric Catalysis and Synthesis, EPFL, where I currently work.</span></span>
-        </a>
-        <a class="link-tile" href="https://www.koenigs-lab.com" target="_blank" rel="noopener" aria-label="RWTH Aachen University: my doctoral research group, focused on carbene transfer and photochemistry.">
-          <span class="link-logo"><span class="link-fallback">KG</span><img src="https://www.google.com/s2/favicons?sz=128&domain=koenigs-lab.com" alt="" loading="lazy" onerror="this.remove()"></span>
-          <span class="link-text"><span class="link-name">Koenigs Group</span><span class="link-desc">RWTH Aachen University: my doctoral research group, focused on carbene transfer and photochemistry.</span></span>
-        </a>
-        <a class="link-tile" href="https://www.msmlabiitkgp.com/" target="_blank" rel="noopener" aria-label="IIT Kharagpur: my master&#x27;s research group, where I worked on C–H functionalization.">
-          <span class="link-logo"><span class="link-fallback">MG</span><img src="https://www.google.com/s2/favicons?sz=128&domain=msmlabiitkgp.com" alt="" loading="lazy" onerror="this.remove()"></span>
-          <span class="link-text"><span class="link-name">Maji Group</span><span class="link-desc">IIT Kharagpur: my master&#x27;s research group, where I worked on C–H functionalization.</span></span>
-        </a>
-      </div>
-      </div>
-      <div class="link-group">
-      <div class="link-group-head"><h3 class="useful-group-title">Institutions</h3><span class="link-count">4</span></div>
-      <p class="link-group-blurb">Universities and institutes I have been part of.</p>
-      <div class="link-grid">
-        <a class="link-tile" href="https://www.epfl.ch" target="_blank" rel="noopener" aria-label="EPFL - Swiss Federal Institute of Technology Lausanne, Switzerland.">
-          <span class="link-logo"><span class="link-fallback">EP</span><img src="https://www.google.com/s2/favicons?sz=128&domain=epfl.ch" alt="" loading="lazy" onerror="this.remove()"></span>
-          <span class="link-text"><span class="link-name">EPFL</span><span class="link-desc">EPFL - Swiss Federal Institute of Technology Lausanne, Switzerland.</span></span>
-        </a>
-        <a class="link-tile" href="https://www.rwth-aachen.de" target="_blank" rel="noopener" aria-label="Where I completed my doctoral research.">
-          <span class="link-logo"><span class="link-fallback">RA</span><img src="https://www.google.com/s2/favicons?sz=128&domain=rwth-aachen.de" alt="" loading="lazy" onerror="this.remove()"></span>
-          <span class="link-text"><span class="link-name">RWTH Aachen University</span><span class="link-desc">Where I completed my doctoral research.</span></span>
-        </a>
-        <a class="link-tile" href="https://www.iitkgp.ac.in" target="_blank" rel="noopener" aria-label="Indian Institute of Technology Kharagpur, India.">
-          <span class="link-logo"><span class="link-fallback">IK</span><img src="https://www.google.com/s2/favicons?sz=128&domain=iitkgp.ac.in" alt="" loading="lazy" onerror="this.remove()"></span>
-          <span class="link-text"><span class="link-name">IIT Kharagpur</span><span class="link-desc">Indian Institute of Technology Kharagpur, India.</span></span>
-        </a>
-        <a class="link-tile" href="https://ww2.icho.edu.pl/gryko_group/dgryko.html" target="_blank" rel="noopener" aria-label="Institute of Organic Chemistry, Warsaw — my EPR research visit.">
-          <span class="link-logo"><span class="link-fallback">PA</span><img src="https://www.google.com/s2/favicons?sz=128&domain=icho.edu.pl" alt="" loading="lazy" onerror="this.remove()"></span>
-          <span class="link-text"><span class="link-name">Polish Academy of Sciences</span><span class="link-desc">Institute of Organic Chemistry, Warsaw — my EPR research visit.</span></span>
-        </a>
-      </div>
-      </div>
-      <div class="link-group">
-      <div class="link-group-head"><h3 class="useful-group-title">Chemistry Resources</h3><span class="link-count">6</span></div>
-      <p class="link-group-blurb">Databases and reference tables I use regularly.</p>
-      <div class="link-grid">
-        <a class="link-tile" href="https://scifinder.cas.org" target="_blank" rel="noopener" aria-label="Chemical Abstracts Service database for literature and substance searches.">
-          <span class="link-logo"><span class="link-fallback">SC</span><img src="https://www.google.com/s2/favicons?sz=128&domain=cas.org" alt="" loading="lazy" onerror="this.remove()"></span>
-          <span class="link-text"><span class="link-name">SciFinder</span><span class="link-desc">Chemical Abstracts Service database for literature and substance searches.</span></span>
-        </a>
-        <a class="link-tile" href="https://www.reaxys.com" target="_blank" rel="noopener" aria-label="Reaction database for synthetic planning and compound searches.">
-          <span class="link-logo"><span class="link-fallback">RE</span><img src="https://www.google.com/s2/favicons?sz=128&domain=reaxys.com" alt="" loading="lazy" onerror="this.remove()"></span>
-          <span class="link-text"><span class="link-name">Reaxys</span><span class="link-desc">Reaction database for synthetic planning and compound searches.</span></span>
-        </a>
-        <a class="link-tile" href="https://www.ccdc.cam.ac.uk" target="_blank" rel="noopener" aria-label="Cambridge Crystallographic Data Centre — crystal structures.">
-          <span class="link-logo"><span class="link-fallback">CC</span><img src="https://www.google.com/s2/favicons?sz=128&domain=ccdc.cam.ac.uk" alt="" loading="lazy" onerror="this.remove()"></span>
-          <span class="link-text"><span class="link-name">CCDC</span><span class="link-desc">Cambridge Crystallographic Data Centre — crystal structures.</span></span>
-        </a>
-        <a class="link-tile" href="https://organicchemistrydata.org/hansreich/resources/pka/pka_data/evans_pKa_table.pdf" target="_blank" rel="noopener" aria-label="Comprehensive pKa table compiled by David Evans (PDF).">
-          <span class="link-logo"><span class="link-fallback">EP</span><img src="https://www.google.com/s2/favicons?sz=128&domain=organicchemistrydata.org" alt="" loading="lazy" onerror="this.remove()"></span>
-          <span class="link-text"><span class="link-name">Evans pKₐ Table</span><span class="link-desc">Comprehensive pKa table compiled by David Evans (PDF).</span></span>
-        </a>
-        <a class="link-tile" href="https://www.cup.lmu.de/oc/mayr/ReactScalesPoster.pdf" target="_blank" rel="noopener" aria-label="Nucleophilicity and electrophilicity parameters for polar organic reactions (PDF).">
-          <span class="link-logo"><span class="link-fallback">MR</span><img src="https://www.google.com/s2/favicons?sz=128&domain=lmu.de" alt="" loading="lazy" onerror="this.remove()"></span>
-          <span class="link-text"><span class="link-name">Mayr Reactivity Scale</span><span class="link-desc">Nucleophilicity and electrophilicity parameters for polar organic reactions (PDF).</span></span>
-        </a>
-        <a class="link-tile" href="https://organicchemistrydata.org/" target="_blank" rel="noopener" aria-label="Curated data and reference tables for organic chemistry, including NMR, pKa, and more.">
-          <span class="link-logo"><span class="link-fallback">OC</span><img src="https://www.google.com/s2/favicons?sz=128&domain=organicchemistrydata.org" alt="" loading="lazy" onerror="this.remove()"></span>
-          <span class="link-text"><span class="link-name">Organic Chemistry Data</span><span class="link-desc">Curated data and reference tables for organic chemistry, including NMR, pKa, and more.</span></span>
-        </a>
-      </div>
-      </div>
+
+      <!-- Public Category A: Chemistry Reference & Databases (Split into 2 Clean Subcategories) -->
+      <details class="topic-cat-panel" data-cat-key="ref-databases" open>
+        <summary class="topic-cat-summary">
+          <div class="topic-cat-head-left">
+            <div class="topic-cat-title-row">
+              <h3 class="topic-cat-title">Chemistry Databases &amp; Physical Organic Reference</h3>
+              <span class="link-count">6</span>
+            </div>
+            <p class="topic-cat-blurb">External reaction indexes, crystal structures, pKₐ compilations, and reactivity scales.</p>
+          </div>
+          <span class="topic-cat-chev" aria-hidden="true">&#9662;</span>
+        </summary>
+
+        <div class="topic-subcat" data-subcat-block>
+          <div class="topic-subcat-head">
+            <span class="topic-subcat-label">Literature, Reaction &amp; Crystal Databases</span>
+            <span class="topic-subcat-line"></span>
+            <span class="topic-subcat-cnt">3</span>
+          </div>
+          <div class="link-grid">
+            <a class="link-tile" data-search-item href="https://scifinder.cas.org" target="_blank" rel="noopener" title="Chemical Abstracts Service database for literature, reaction, and substance searches.">
+              <span class="link-logo"><span class="link-fallback">SC</span><img src="https://www.google.com/s2/favicons?sz=128&domain=cas.org" alt="" loading="lazy" onerror="this.remove()"></span>
+              <span class="link-text"><span class="link-name">SciFinder</span><span class="link-desc">Chemical Abstracts Service database for literature and substance searches.</span></span>
+            </a>
+            <a class="link-tile" data-search-item href="https://www.reaxys.com" target="_blank" rel="noopener" title="Reaction database for synthetic planning, conditions, and compound property searches.">
+              <span class="link-logo"><span class="link-fallback">RE</span><img src="https://www.google.com/s2/favicons?sz=128&domain=reaxys.com" alt="" loading="lazy" onerror="this.remove()"></span>
+              <span class="link-text"><span class="link-name">Reaxys</span><span class="link-desc">Reaction database for synthetic planning and compound searches.</span></span>
+            </a>
+            <a class="link-tile" data-search-item href="https://www.ccdc.cam.ac.uk" target="_blank" rel="noopener" title="Cambridge Crystallographic Data Centre — small-molecule X-ray crystal structures.">
+              <span class="link-logo"><span class="link-fallback">CC</span><img src="https://www.google.com/s2/favicons?sz=128&domain=ccdc.cam.ac.uk" alt="" loading="lazy" onerror="this.remove()"></span>
+              <span class="link-text"><span class="link-name">CCDC</span><span class="link-desc">Cambridge Crystallographic Data Centre — X-ray crystal structures.</span></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="topic-subcat" data-subcat-block>
+          <div class="topic-subcat-head">
+            <span class="topic-subcat-label">Reactivity Scales &amp; Physical Organic Tables</span>
+            <span class="topic-subcat-line"></span>
+            <span class="topic-subcat-cnt">3</span>
+          </div>
+          <div class="link-grid">
+            <a class="link-tile" data-search-item href="https://organicchemistrydata.org/hansreich/resources/pka/pka_data/evans_pKa_table.pdf" target="_blank" rel="noopener" title="Comprehensive pKa table compiled by David A. Evans (PDF).">
+              <span class="link-logo"><span class="link-fallback">EP</span><img src="https://www.google.com/s2/favicons?sz=128&domain=organicchemistrydata.org" alt="" loading="lazy" onerror="this.remove()"></span>
+              <span class="link-text"><span class="link-name">Evans pKₐ Table</span><span class="link-desc">Comprehensive pKa compilation in H₂O and DMSO by David Evans (PDF).</span></span>
+            </a>
+            <a class="link-tile" data-search-item href="https://www.cup.lmu.de/oc/mayr/ReactScalesPoster.pdf" target="_blank" rel="noopener" title="Nucleophilicity (N, sN) and electrophilicity (E) parameters for polar organic reactions (PDF).">
+              <span class="link-logo"><span class="link-fallback">MR</span><img src="https://www.google.com/s2/favicons?sz=128&domain=lmu.de" alt="" loading="lazy" onerror="this.remove()"></span>
+              <span class="link-text"><span class="link-name">Mayr Reactivity Scale</span><span class="link-desc">Nucleophilicity and electrophilicity parameters for polar reactions (PDF).</span></span>
+            </a>
+            <a class="link-tile" data-search-item href="https://organicchemistrydata.org/" target="_blank" rel="noopener" title="Hans Reich's curated organic chemistry reference data: NMR shifts, pKa, organolithium reagents, and more.">
+              <span class="link-logo"><span class="link-fallback">OC</span><img src="https://www.google.com/s2/favicons?sz=128&domain=organicchemistrydata.org" alt="" loading="lazy" onerror="this.remove()"></span>
+              <span class="link-text"><span class="link-name">Organic Chemistry Data</span><span class="link-desc">Hans Reich curated NMR chemical shifts, pKa tables, and physical organic data.</span></span>
+            </a>
+          </div>
+        </div>
+      </details>
+
+      <!-- Public Category B: Academic Profiles, Research Groups & Institutions (3 Subcategories) -->
+      <details class="topic-cat-panel" id="panel-academic-affil" data-cat-key="academic-affil" open>
+        <summary class="topic-cat-summary">
+          <div class="topic-cat-head-left">
+            <div class="topic-cat-title-row">
+              <h3 class="topic-cat-title">Academic Profiles, Research Groups &amp; Institutions</h3>
+              <span class="link-count">11</span>
+            </div>
+            <p class="topic-cat-blurb">Publication indexes, laboratories trained in, and affiliated universities and institutes.</p>
+          </div>
+          <span class="topic-cat-chev" aria-hidden="true">&#9662;</span>
+        </summary>
+
+        <div class="topic-subcat" data-subcat-block>
+          <div class="topic-subcat-head">
+            <span class="topic-subcat-label">Academic &amp; Citation Profiles</span>
+            <span class="topic-subcat-line"></span>
+            <span class="topic-subcat-cnt">4</span>
+          </div>
+          <div class="link-grid">
+            <a class="link-tile" data-search-item href="https://orcid.org/0000-0001-7155-8384" target="_blank" rel="noopener" title="Persistent researcher identifier linking all publications (0000-0001-7155-8384).">
+              <span class="link-logo"><span class="link-fallback">OR</span><img src="https://www.google.com/s2/favicons?sz=128&domain=orcid.org" alt="" loading="lazy" onerror="this.remove()"></span>
+              <span class="link-text"><span class="link-name">ORCID</span><span class="link-desc">Persistent researcher identifier (0000-0001-7155-8384).</span></span>
+            </a>
+            <a class="link-tile" data-search-item href="https://scholar.google.com/citations?user=dK_K_C8AAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Publication list, citations, and h-index on Google Scholar.">
+              <span class="link-logo"><span class="link-fallback">GS</span><img src="https://www.google.com/s2/favicons?sz=128&domain=scholar.google.com" alt="" loading="lazy" onerror="this.remove()"></span>
+              <span class="link-text"><span class="link-name">Google Scholar</span><span class="link-desc">Publication list, citation metrics, and h-index.</span></span>
+            </a>
+            <a class="link-tile" data-search-item href="https://www.researchgate.net/profile/Sripati-Jana?ev=hdr_xprf" target="_blank" rel="noopener" title="Preprints, full texts, and research network on ResearchGate.">
+              <span class="link-logo"><span class="link-fallback">RG</span><img src="https://www.google.com/s2/favicons?sz=128&domain=researchgate.net" alt="" loading="lazy" onerror="this.remove()"></span>
+              <span class="link-text"><span class="link-name">ResearchGate</span><span class="link-desc">Preprints, full-text articles, and scientific network.</span></span>
+            </a>
+            <a class="link-tile" data-search-item href="https://www.scopus.com/pages/search/authors?searchId=813061bd-d85f-42fc-9d80-b9f1e4464a5b" target="_blank" rel="noopener" title="Citation metrics and co-author network on Scopus.">
+              <span class="link-logo"><span class="link-fallback">SC</span><img src="https://www.google.com/s2/favicons?sz=128&domain=scopus.com" alt="" loading="lazy" onerror="this.remove()"></span>
+              <span class="link-text"><span class="link-name">Scopus</span><span class="link-desc">Indexed author record, citations, and co-author network.</span></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="topic-subcat" data-subcat-block>
+          <div class="topic-subcat-head">
+            <span class="topic-subcat-label">Research Groups</span>
+            <span class="topic-subcat-line"></span>
+            <span class="topic-subcat-cnt">3</span>
+          </div>
+          <div class="link-grid">
+            <a class="link-tile" data-search-item href="https://www.epfl.ch/labs/lacs/" target="_blank" rel="noopener" title="Laboratory of Asymmetric Catalysis and Synthesis (Prof. Nicolai Cramer), EPFL.">
+              <span class="link-logo"><span class="link-fallback">CG</span><img src="https://www.google.com/s2/favicons?sz=128&domain=epfl.ch" alt="" loading="lazy" onerror="this.remove()"></span>
+              <span class="link-text"><span class="link-name">Cramer Group</span><span class="link-desc">Laboratory of Asymmetric Catalysis and Synthesis, EPFL (current).</span></span>
+            </a>
+            <a class="link-tile" data-search-item href="https://www.koenigs-lab.com" target="_blank" rel="noopener" title="RWTH Aachen University: doctoral research group focused on carbene transfer and photochemistry.">
+              <span class="link-logo"><span class="link-fallback">KG</span><img src="https://www.google.com/s2/favicons?sz=128&domain=koenigs-lab.com" alt="" loading="lazy" onerror="this.remove()"></span>
+              <span class="link-text"><span class="link-name">Koenigs Group</span><span class="link-desc">RWTH Aachen University — doctoral research in carbene transfer &amp; photochemistry.</span></span>
+            </a>
+            <a class="link-tile" data-search-item href="https://www.msmlabiitkgp.com/" target="_blank" rel="noopener" title="IIT Kharagpur: master's research group focused on C–H functionalization.">
+              <span class="link-logo"><span class="link-fallback">MG</span><img src="https://www.google.com/s2/favicons?sz=128&domain=msmlabiitkgp.com" alt="" loading="lazy" onerror="this.remove()"></span>
+              <span class="link-text"><span class="link-name">Maji Group</span><span class="link-desc">IIT Kharagpur — master&#x27;s research on C–H functionalization.</span></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="topic-subcat" data-subcat-block>
+          <div class="topic-subcat-head">
+            <span class="topic-subcat-label">Universities &amp; Research Institutes</span>
+            <span class="topic-subcat-line"></span>
+            <span class="topic-subcat-cnt">4</span>
+          </div>
+          <div class="link-grid">
+            <a class="link-tile" data-search-item href="https://www.epfl.ch" target="_blank" rel="noopener" title="EPFL — Swiss Federal Institute of Technology Lausanne, Switzerland.">
+              <span class="link-logo"><span class="link-fallback">EP</span><img src="https://www.google.com/s2/favicons?sz=128&domain=epfl.ch" alt="" loading="lazy" onerror="this.remove()"></span>
+              <span class="link-text"><span class="link-name">EPFL</span><span class="link-desc">Swiss Federal Institute of Technology Lausanne, Switzerland.</span></span>
+            </a>
+            <a class="link-tile" data-search-item href="https://www.rwth-aachen.de" target="_blank" rel="noopener" title="RWTH Aachen University, Germany — doctoral alma mater.">
+              <span class="link-logo"><span class="link-fallback">RA</span><img src="https://www.google.com/s2/favicons?sz=128&domain=rwth-aachen.de" alt="" loading="lazy" onerror="this.remove()"></span>
+              <span class="link-text"><span class="link-name">RWTH Aachen University</span><span class="link-desc">Doctoral research university in Aachen, Germany.</span></span>
+            </a>
+            <a class="link-tile" data-search-item href="https://www.iitkgp.ac.in" target="_blank" rel="noopener" title="Indian Institute of Technology Kharagpur, India.">
+              <span class="link-logo"><span class="link-fallback">IK</span><img src="https://www.google.com/s2/favicons?sz=128&domain=iitkgp.ac.in" alt="" loading="lazy" onerror="this.remove()"></span>
+              <span class="link-text"><span class="link-name">IIT Kharagpur</span><span class="link-desc">Indian Institute of Technology Kharagpur, India.</span></span>
+            </a>
+            <a class="link-tile" data-search-item href="https://ww2.icho.edu.pl/gryko_group/dgryko.html" target="_blank" rel="noopener" title="Institute of Organic Chemistry, Polish Academy of Sciences, Warsaw — EPR research visit.">
+              <span class="link-logo"><span class="link-fallback">PA</span><img src="https://www.google.com/s2/favicons?sz=128&domain=icho.edu.pl" alt="" loading="lazy" onerror="this.remove()"></span>
+              <span class="link-text"><span class="link-name">Polish Academy of Sciences</span><span class="link-desc">Institute of Organic Chemistry, Warsaw — EPR research visit.</span></span>
+            </a>
+          </div>
+        </div>
+      </details>
+
+      <div class="links-empty-note" id="links-empty-note">No programmes or links match your current filter.</div>
+
     </div>
   </section>
 
   <footer>
-    &copy; 2026 Dr. Sripati Jana &middot; EPFL &middot; Updated June 2026
+    &copy; 2026 Dr. Sripati Jana &middot; EPFL &middot; Updated December 2026
     &middot; <a class="footer-link" href="gallery.html">Photography</a>
     <br><img src="https://hits.sh/sripatijana.github.io.svg?style=flat&label=Visitors&color=2c5f8a&labelColor=1a2e4a" alt="Visitor counter" style="margin-top:0.5rem;vertical-align:middle;" />
   </footer>
 
   <button class="dark-toggle" id="dark-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
   <button class="back-to-top" id="back-to-top" aria-label="Back to top">&#8679;</button>
+
   <script>
     // Dark mode
     var toggle = document.getElementById('dark-toggle');
@@ -178,6 +565,7 @@
       toggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
     });
     toggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+
     // Back to top
     var btn = document.getElementById('back-to-top');
     window.addEventListener('scroll', function() {
@@ -185,13 +573,108 @@
     });
     btn.addEventListener('click', function() { window.scrollTo({top:0, behavior:'smooth'}); });
 
-    // AES-256-GCM SSO Private Suite Loader (decrypts tool directory from vault payload in memory)
+    // Topic Category Filter + Subcategory Search + AES-256-GCM SSO Private Suite Loader
     (function () {
       'use strict';
       var STORAGE_KEY = 'sj_vault_key_v1';
       var lockedCard = document.getElementById('suite-locked-card');
       var unlockedArea = document.getElementById('suite-unlocked-area');
+      var pillsRoot = document.getElementById('links-cat-pills');
+      var filterInp = document.getElementById('links-filter-inp');
+      var foldBtn = document.getElementById('links-fold-toggle');
+      var emptyNote = document.getElementById('links-empty-note');
+      var academicPanel = document.getElementById('panel-academic-affil');
+
       var cachedVaultPayload = null;
+      var activeCatKey = 'all';
+      var unlockedCatsMeta = []; // [{ key, shortLabel, count }]
+      var allCollapsed = false;
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function renderCategoryPills() {
+        var totalItems = 17 + unlockedCatsMeta.reduce(function (a, c) { return a + c.count; }, 0);
+        var list = [{ key: 'all', label: 'All Topics', count: totalItems }];
+        unlockedCatsMeta.forEach(function (c) {
+          list.push({ key: c.key, label: c.shortLabel, count: c.count });
+        });
+        list.push({ key: 'ref-databases', label: 'Chemistry Reference', count: 6 });
+        list.push({ key: 'academic-affil', label: 'Academic & Affiliations', count: 11 });
+
+        pillsRoot.innerHTML = list.map(function (item) {
+          var cls = 'links-cat-pill' + (activeCatKey === item.key ? ' active' : '');
+          return '<button type="button" class="' + cls + '" data-pick-cat="' + escapeHtml(item.key) + '">' +
+            escapeHtml(item.label) + ' <span class="pill-cnt">' + item.count + '</span>' +
+          '</button>';
+        }).join('');
+
+        pillsRoot.querySelectorAll('[data-pick-cat]').forEach(function (b) {
+          b.onclick = function () {
+            activeCatKey = b.getAttribute('data-pick-cat');
+            renderCategoryPills();
+            applyFilters();
+          };
+        });
+      }
+
+      function applyFilters() {
+        var q = (filterInp.value || '').trim().toLowerCase();
+        var panels = document.querySelectorAll('.topic-cat-panel');
+        var visiblePanels = 0;
+
+        panels.forEach(function (panel) {
+          var cKey = panel.getAttribute('data-cat-key');
+          var catMatches = (activeCatKey === 'all' || activeCatKey === cKey);
+          if (!catMatches) {
+            panel.style.display = 'none';
+            return;
+          }
+
+          var subBlocks = panel.querySelectorAll('[data-subcat-block]');
+          var panelHasHit = false;
+
+          subBlocks.forEach(function (sb) {
+            var subLabel = (sb.querySelector('.topic-subcat-label') || {}).textContent || '';
+            var items = sb.querySelectorAll('[data-search-item]');
+            var subHitCount = 0;
+
+            items.forEach(function (tile) {
+              var txt = (tile.textContent + ' ' + subLabel + ' ' + (tile.getAttribute('title') || '')).toLowerCase();
+              var show = !q || txt.indexOf(q) !== -1;
+              tile.style.display = show ? '' : 'none';
+              if (show) subHitCount++;
+            });
+
+            sb.style.display = subHitCount > 0 ? '' : 'none';
+            if (subHitCount > 0) panelHasHit = true;
+          });
+
+          panel.style.display = panelHasHit ? '' : 'none';
+          if (panelHasHit) {
+            visiblePanels++;
+            if (q || activeCatKey !== 'all') panel.open = true;
+          }
+        });
+
+        // Hide locked vault banner if user filtered exclusively to Reference or Academic
+        if (lockedCard && unlockedCatsMeta.length === 0) {
+          lockedCard.style.display = (activeCatKey === 'all' && !q) ? 'block' : 'none';
+        }
+
+        emptyNote.style.display = visiblePanels === 0 ? 'block' : 'none';
+      }
+
+      filterInp.addEventListener('input', applyFilters);
+
+      foldBtn.addEventListener('click', function () {
+        allCollapsed = !allCollapsed;
+        document.querySelectorAll('.topic-cat-panel').forEach(function (p) {
+          if (p.style.display !== 'none') p.open = !allCollapsed;
+        });
+        foldBtn.textContent = allCollapsed ? 'Expand All' : 'Collapse All';
+      });
 
       function b64ToBytes(b64) {
         var bin = atob(b64);
@@ -230,55 +713,133 @@
         return new TextDecoder('utf-8').decode(ptBuf);
       }
 
-      function escapeHtml(s) {
-        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      function groupToolsHierarchically(tools) {
+        var catOrder = [];
+        var catMap = {};
+        tools.forEach(function (t) {
+          var cKey = t.catKey || ('prog-' + (t.cat || 'general').toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+          if (!catMap[cKey]) {
+            catMap[cKey] = {
+              key: cKey,
+              shortLabel: t.cat || 'Programmes',
+              title: t.catTitle || t.cat || 'Chemistry Programmes',
+              blurb: t.catBlurb || 'Private scientific programmes by Dr. Sripati Jana.',
+              subOrder: [],
+              subMap: {},
+              count: 0
+            };
+            catOrder.push(catMap[cKey]);
+          }
+          var catObj = catMap[cKey];
+          var subName = t.subcat || t.cat || 'Programmes';
+          if (!catObj.subMap[subName]) {
+            catObj.subMap[subName] = [];
+            catObj.subOrder.push(subName);
+          }
+          catObj.subMap[subName].push(t);
+          catObj.count++;
+        });
+        return catOrder;
       }
 
       function renderUnlockedSuite(hubHtml) {
         var m = hubHtml.match(/var\s+TOOLS\s*=\s*(\[[\s\S]*?\]);/);
         var tools = m ? Function('"use strict"; return (' + m[1] + ');')() : [];
-        var cards = tools.map(function (t) {
-          var href = t.path.replace(/^\//, '');
+        var groupedCats = groupToolsHierarchically(tools);
+
+        unlockedCatsMeta = groupedCats.map(function (c) {
+          return { key: c.key, shortLabel: c.shortLabel, count: c.count };
+        });
+
+        var subcatTotal = groupedCats.reduce(function (a, c) { return a + c.subOrder.length; }, 0);
+
+        var panelsHtml = groupedCats.map(function (catObj) {
+          var subBlocksHtml = catObj.subOrder.map(function (subName) {
+            var subTools = catObj.subMap[subName];
+            var cardsHtml = subTools.map(function (t) {
+              var href = t.path.replace(/^\//, '');
+              return (
+                '<a class="link-tile" data-search-item href="' + escapeHtml(href) + '" target="_blank" rel="noopener" title="' + escapeHtml(t.desc) + '">' +
+                  '<span class="link-logo own">' + t.svg + '</span>' +
+                  '<span class="link-text"><span class="link-name">' + escapeHtml(t.name) + '</span><span class="link-desc">' + escapeHtml(t.desc) + '</span></span>' +
+                '</a>'
+              );
+            }).join('');
+
+            return (
+              '<div class="topic-subcat" data-subcat-block>' +
+                '<div class="topic-subcat-head">' +
+                  '<span class="topic-subcat-label">' + escapeHtml(subName) + '</span>' +
+                  '<span class="topic-subcat-line"></span>' +
+                  '<span class="topic-subcat-cnt">' + subTools.length + '</span>' +
+                '</div>' +
+                '<div class="link-grid">' + cardsHtml + '</div>' +
+              '</div>'
+            );
+          }).join('');
+
           return (
-            '<a class="link-tile" href="' + escapeHtml(href) + '" target="_blank" rel="noopener" aria-label="' + escapeHtml(t.desc) + '">' +
-              '<span class="link-logo own">' + t.svg + '</span>' +
-              '<span class="link-text"><span class="link-name">' + escapeHtml(t.name) + '</span><span class="link-desc">' + escapeHtml(t.desc) + '</span></span>' +
-            '</a>'
+            '<details class="topic-cat-panel" data-cat-key="' + escapeHtml(catObj.key) + '" open>' +
+              '<summary class="topic-cat-summary">' +
+                '<div class="topic-cat-head-left">' +
+                  '<div class="topic-cat-title-row">' +
+                    '<h3 class="topic-cat-title">' + escapeHtml(catObj.title) + '</h3>' +
+                    '<span class="link-count">' + catObj.count + '</span>' +
+                  '</div>' +
+                  '<p class="topic-cat-blurb">' + escapeHtml(catObj.blurb) + '</p>' +
+                '</div>' +
+                '<span class="topic-cat-chev" aria-hidden="true">&#9662;</span>' +
+              '</summary>' +
+              subBlocksHtml +
+            '</details>'
           );
         }).join('');
 
         unlockedArea.innerHTML =
-          '<a class="chemstudio-banner" href="chemstudio/">' +
-            '<img class="chemstudio-banner-icon" src="chemstudio/icons/icon-192.png" width="56" height="56" alt="Workspace App icon" />' +
-            '<div class="chemstudio-banner-body">' +
-              '<span class="chemstudio-banner-kicker">Unlocked Private Lab PWA &middot; &copy; Dr. Sripati Jana</span>' +
-              '<strong>ChemStudio — Unified Chemistry Workspace (' + tools.length + ' Tools)</strong>' +
-              '<span>Open all tools inside a single mobile-friendly workspace or tap <em>Add to Home Screen</em> for offline lab use.</span>' +
+          '<div class="suite-slim-bar">' +
+            '<div class="suite-slim-left">' +
+              '<img class="suite-slim-icon" src="chemstudio/icons/icon-192.png" width="40" height="40" alt="ChemStudio" />' +
+              '<div>' +
+                '<div class="suite-slim-title">ChemStudio — Scientific Programme Suite (' + tools.length + ' Programmes)</div>' +
+                '<div class="suite-slim-sub">' + groupedCats.length + ' topic categories &middot; ' + subcatTotal + ' subcategories &middot; Offline-ready PWA workspace</div>' +
+              '</div>' +
             '</div>' +
-            '<span class="chemstudio-banner-cta">Launch App &rarr;</span>' +
-          '</a>' +
-          '<div class="link-group">' +
-            '<div class="link-group-head" style="justify-content:space-between;">' +
-              '<div style="display:flex;align-items:center;gap:0.6rem;"><h3 class="useful-group-title">My Chemistry Tools</h3><span class="link-count">' + tools.length + '</span></div>' +
-              '<button type="button" id="suite-lock-btn" style="padding:0.32rem 0.75rem;border-radius:999px;border:1px solid rgba(148,163,184,0.4);background:transparent;color:inherit;font:inherit;font-size:0.78rem;font-weight:600;cursor:pointer;">🔒 Lock Suite</button>' +
+            '<div class="suite-slim-actions">' +
+              '<a class="suite-hub-cta" href="chemstudio/">Unified App Hub &rarr;</a>' +
+              '<button type="button" id="suite-lock-btn" class="suite-lock-pill">🔒 Lock</button>' +
             '</div>' +
-            '<p class="link-group-blurb">Private chemistry tools (&copy; Dr. Sripati Jana — All Rights Reserved).</p>' +
-            '<div class="link-grid featured">' + cards + '</div>' +
-          '</div>';
+          '</div>' +
+          panelsHtml;
 
         lockedCard.style.display = 'none';
         unlockedArea.style.display = 'block';
+
+        // Collapse Academic Affiliations neatly by default when personal tools are unlocked to keep page compact
+        if (academicPanel && activeCatKey === 'all') {
+          academicPanel.open = false;
+        }
+
+        renderCategoryPills();
+        applyFilters();
+
         var lockBtn = document.getElementById('suite-lock-btn');
         if (lockBtn) {
           lockBtn.addEventListener('click', function () {
             localStorage.removeItem(STORAGE_KEY);
             sessionStorage.removeItem(STORAGE_KEY);
+            unlockedCatsMeta = [];
+            if (activeCatKey.indexOf('prog-') === 0) activeCatKey = 'all';
             unlockedArea.innerHTML = '';
             unlockedArea.style.display = 'none';
             lockedCard.style.display = 'block';
+            if (academicPanel) academicPanel.open = true;
+            renderCategoryPills();
+            applyFilters();
           });
         }
       }
+
+      renderCategoryPills();
 
       async function tryAutoUnlockSuite() {
         var rawStr = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
@@ -297,7 +858,11 @@
       }
 
       tryAutoUnlockSuite().then(function (ok) {
-        if (!ok) lockedCard.style.display = 'block';
+        if (!ok) {
+          lockedCard.style.display = 'block';
+          renderCategoryPills();
+          applyFilters();
+        }
       });
 
       var form = document.getElementById('suite-unlock-form');
