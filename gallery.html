@@ -210,7 +210,10 @@
           Photography is something I do when I&rsquo;m not in the lab &mdash; a way of
           paying closer attention to light, mountains, and quiet landscapes.
         </p>
-        <span class="gallery-gear-pill">&#9673; Sony &alpha;6700 &middot; E 18&ndash;135mm</span>
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <span class="gallery-gear-pill">&#9673; Sony &alpha;6700 &middot; E 18&ndash;135mm</span>
+          <a href="photo-curator/" id="private-curator-link" class="gallery-gear-pill" style="display:none;text-decoration:none;color:var(--accent);border-color:var(--accent);font-weight:600;">&#10022; Curate / Add Photos &rarr;</a>
+        </div>
       </div>
 
       <div class="gallery-filters" id="gallery-filters" role="tablist"></div>
@@ -349,6 +352,14 @@
 
       renderFilters();
       renderGrid();
+
+      // Show private PhotoCurator shortcut only on devices unlocked with SSO vault
+      try {
+        if (localStorage.getItem('sj_vault_key_v1') || sessionStorage.getItem('sj_vault_key_v1')) {
+          var curLink = document.getElementById('private-curator-link');
+          if (curLink) curLink.style.display = 'inline-flex';
+        }
+      } catch (e) {}
 
       lbClose.addEventListener('click', closeLb);
       lbPrev.addEventListener('click', function () { openLb(current - 1); });
