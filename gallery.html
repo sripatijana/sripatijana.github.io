@@ -4,19 +4,183 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Photography — Dr. Sripati Jana</title>
-  <meta name="description" content="Photography by Dr. Sripati Jana — a personal gallery of favourite photos.">
+  <meta name="description" content="Photography by Dr. Sripati Jana — alpine landscapes, mountain valleys, and travel frames from Switzerland and Europe.">
   <meta name="author" content="Dr. Sripati Jana" />
   <link rel="canonical" href="https://sripatijana.github.io/gallery.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Dr. Sripati Jana" />
   <meta property="og:title" content="Photography — Dr. Sripati Jana" />
-  <meta property="og:description" content="Photography by Dr. Sripati Jana — a personal gallery of favourite photos." />
+  <meta property="og:description" content="Photography by Dr. Sripati Jana — alpine landscapes, mountain valleys, and travel frames from Switzerland and Europe." />
   <meta property="og:url" content="https://sripatijana.github.io/gallery.html" />
   <meta property="og:image" content="https://sripatijana.github.io/cover.jpg" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>(function(){var p=localStorage.getItem('sj_palette')||'teal';document.documentElement.setAttribute('data-palette',p);})();</script>
   <link rel="stylesheet" href="style.css?v=7" />
-  <script src="gallery/photos.js"></script>
+  <script src="gallery/photos.js?v=2"></script>
+  <style>
+    .gallery-head-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+    .gallery-intro {
+      margin-bottom: 0;
+      max-width: 580px;
+    }
+    .gallery-gear-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.36rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-surface);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+    .gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.6rem;
+    }
+    .gallery-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.36rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-surface);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .gallery-filter-btn:hover {
+      color: var(--navy);
+      border-color: var(--accent);
+    }
+    .gallery-filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    body.dark-mode .gallery-filter-btn.active {
+      color: #061518;
+    }
+    .gallery-filter-cnt {
+      font-size: 0.69rem;
+      opacity: 0.82;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+      list-style: none;
+    }
+    .gallery-item {
+      background: var(--card-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.24s ease, border-color 0.2s ease, box-shadow 0.24s ease;
+    }
+    .gallery-item:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    }
+    .gallery-thumb {
+      aspect-ratio: 3 / 2;
+      border-radius: 0;
+      background: var(--bg);
+    }
+    .gallery-cat-chip {
+      position: absolute;
+      top: 0.7rem;
+      left: 0.7rem;
+      padding: 0.2rem 0.58rem;
+      border-radius: 999px;
+      background: rgba(8, 18, 22, 0.66);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f1f5f9;
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      pointer-events: none;
+    }
+    .gallery-meta {
+      padding: 0.85rem 1rem 0.92rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+    }
+    .gallery-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    .gallery-title {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0;
+      line-height: 1.3;
+    }
+    .gallery-loc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .gallery-exif {
+      margin-top: 0.22rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      opacity: 0.9;
+    }
+
+    .lb-meta-wrap {
+      margin-top: 0.85rem;
+      text-align: center;
+      color: #f1f5f9;
+    }
+    .lb-title {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0 0 0.2rem;
+    }
+    .lb-sub {
+      font-size: 0.82rem;
+      color: rgba(226, 232, 240, 0.82);
+      margin: 0 0 0.28rem;
+    }
+    .lb-exif {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.73rem;
+      color: rgba(94, 234, 212, 0.92);
+    }
+
+    @media (max-width: 720px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 1.1rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -41,26 +205,17 @@
       <h2 class="section-title">Photography</h2>
       <div class="section-gap"></div>
 
-      <p class="gallery-intro">
-        Photography is something I do when I&rsquo;m not in the lab &mdash; a way of
-        paying closer attention to the world. A few favorites below.
-      </p>
+      <div class="gallery-head-row">
+        <p class="gallery-intro">
+          Photography is something I do when I&rsquo;m not in the lab &mdash; a way of
+          paying closer attention to light, mountains, and quiet landscapes.
+        </p>
+        <span class="gallery-gear-pill">&#9673; Sony &alpha;6700 &middot; E 18&ndash;135mm</span>
+      </div>
 
-      <!--
-        To add real photos:
-        1. Place image files in the gallery/ subfolder.
-        2. Replace each placeholder <li> with:
-           <li class="gallery-item" data-src="gallery/photo.jpg" data-caption="Your caption">
-             <div class="gallery-thumb">
-               <img src="gallery/photo.jpg" alt="Your caption" loading="lazy" />
-             </div>
-             <p class="gallery-caption">Your caption</p>
-           </li>
-      -->
+      <div class="gallery-filters" id="gallery-filters" role="tablist"></div>
 
-      <ul class="gallery-grid" id="gallery-grid">
-        <!-- photos loaded automatically from gallery/photos.json -->
-      </ul>
+      <ul class="gallery-grid" id="gallery-grid"></ul>
     </div>
   </section>
 
@@ -70,35 +225,87 @@
     <button class="lightbox-nav lightbox-prev" id="lb-prev" aria-label="Previous photo">&#8249;</button>
     <div class="lightbox-inner">
       <img class="lightbox-img" id="lb-img" src="" alt="" />
-      <p class="lightbox-caption" id="lb-caption"></p>
+      <div class="lb-meta-wrap">
+        <p class="lb-title" id="lb-title"></p>
+        <p class="lb-sub" id="lb-sub"></p>
+        <p class="lb-exif" id="lb-exif"></p>
+      </div>
     </div>
     <button class="lightbox-nav lightbox-next" id="lb-next" aria-label="Next photo">&#8250;</button>
   </div>
 
   <footer>
-    &copy; 2026 Dr. Sripati Jana &middot; EPFL &middot; Updated June 2026
+    &copy; 2026 Dr. Sripati Jana &middot; EPFL &middot; Updated December 2026
     &middot; <a class="footer-link" href="gallery.html">Photography</a>
     <br><img src="https://hits.sh/sripatijana.github.io.svg?style=flat&label=Visitors&color=2c5f8a&labelColor=1a2e4a" alt="Visitor counter" style="margin-top:0.5rem;vertical-align:middle;" />
   </footer>
 
   <script>
     (function () {
-      var grid    = document.getElementById('gallery-grid');
-      var lightbox = document.getElementById('lightbox');
-      var lbImg   = document.getElementById('lb-img');
-      var lbCap   = document.getElementById('lb-caption');
-      var lbClose = document.getElementById('lb-close');
-      var lbPrev  = document.getElementById('lb-prev');
-      var lbNext  = document.getElementById('lb-next');
-      var items   = [];
+      var grid      = document.getElementById('gallery-grid');
+      var filterBar = document.getElementById('gallery-filters');
+      var lightbox  = document.getElementById('lightbox');
+      var lbImg     = document.getElementById('lb-img');
+      var lbTitle   = document.getElementById('lb-title');
+      var lbSub     = document.getElementById('lb-sub');
+      var lbExif    = document.getElementById('lb-exif');
+      var lbClose   = document.getElementById('lb-close');
+      var lbPrev    = document.getElementById('lb-prev');
+      var lbNext    = document.getElementById('lb-next');
+
+      var allPhotos = (typeof GALLERY_PHOTOS !== 'undefined' && Array.isArray(GALLERY_PHOTOS)) ? GALLERY_PHOTOS : [];
+      var activeCat = 'All';
+      var visibleList = [];
       var current = 0;
 
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function renderFilters() {
+        var counts = {};
+        var order = [];
+        allPhotos.forEach(function (p) {
+          var c = p.category || 'Selected Frames';
+          if (!counts[c]) { counts[c] = 0; order.push(c); }
+          counts[c]++;
+        });
+
+        var pills = [{ name: 'All', count: allPhotos.length }].concat(
+          order.map(function (c) { return { name: c, count: counts[c] }; })
+        );
+
+        filterBar.innerHTML = pills.map(function (p) {
+          var cls = 'gallery-filter-btn' + (activeCat === p.name ? ' active' : '');
+          return '<button type="button" class="' + cls + '" data-cat="' + escapeHtml(p.name) + '">' +
+            escapeHtml(p.name) + ' <span class="gallery-filter-cnt">' + p.count + '</span>' +
+          '</button>';
+        }).join('');
+
+        filterBar.querySelectorAll('[data-cat]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeCat = btn.getAttribute('data-cat');
+            renderFilters();
+            renderGrid();
+          });
+        });
+      }
+
       function openLb(index) {
-        if (!items.length) return;
-        current = (index + items.length) % items.length;
-        lbImg.src = items[current].dataset.src;
-        lbImg.alt = items[current].dataset.caption;
-        lbCap.textContent = items[current].dataset.caption;
+        if (!visibleList.length) return;
+        current = (index + visibleList.length) % visibleList.length;
+        var p = visibleList[current];
+        var fullSrc = 'gallery/' + (p.full || p.src);
+        var title = p.title || p.caption || '';
+        lbImg.src = fullSrc;
+        lbImg.alt = title;
+        lbTitle.textContent = title;
+        lbSub.textContent = [p.location, p.date].filter(Boolean).join(' · ');
+        lbExif.textContent = [
+          p.camera,
+          p.exif,
+          '(' + (current + 1) + ' / ' + visibleList.length + ')'
+        ].filter(Boolean).join('  ·  ');
         lightbox.classList.add('open');
         document.body.style.overflow = 'hidden';
         lbClose.focus();
@@ -110,31 +317,38 @@
         lbImg.src = '';
       }
 
-      function buildGallery(photos) {
-        photos.forEach(function (photo, i) {
+      function renderGrid() {
+        visibleList = allPhotos.filter(function (p) {
+          return activeCat === 'All' || (p.category || 'Selected Frames') === activeCat;
+        });
+
+        grid.innerHTML = '';
+        visibleList.forEach(function (photo, i) {
+          var thumbSrc = 'gallery/' + (photo.thumb || photo.src);
+          var title = photo.title || photo.caption || '';
           var li = document.createElement('li');
           li.className = 'gallery-item';
-          li.dataset.src     = 'gallery/' + photo.src;
-          li.dataset.caption = photo.caption;
           li.setAttribute('tabindex', '0');
           li.innerHTML =
             '<div class="gallery-thumb">' +
-              '<img src="gallery/' + photo.src + '" alt="' + photo.caption + '" loading="lazy" />' +
+              '<img src="' + escapeHtml(thumbSrc) + '" alt="' + escapeHtml(title) + '" loading="lazy" decoding="async" />' +
+              (photo.category ? '<span class="gallery-cat-chip">' + escapeHtml(photo.category) + '</span>' : '') +
             '</div>' +
-            '<p class="gallery-caption">' + photo.caption + '</p>';
+            '<div class="gallery-meta">' +
+              '<div class="gallery-title-row"><h3 class="gallery-title">' + escapeHtml(title) + '</h3></div>' +
+              (photo.location ? '<p class="gallery-loc">' + escapeHtml(photo.location) + '</p>' : '') +
+              (photo.exif ? '<div class="gallery-exif">' + escapeHtml(photo.exif) + '</div>' : '') +
+            '</div>';
           li.addEventListener('click', function () { openLb(i); });
           li.addEventListener('keydown', function (e) {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(i); }
           });
           grid.appendChild(li);
         });
-        items = Array.from(document.querySelectorAll('.gallery-item[data-src]'));
       }
 
-      // Load photos from gallery/photos.js (works with file:// and hosted)
-      if (typeof GALLERY_PHOTOS !== 'undefined') {
-        buildGallery(GALLERY_PHOTOS);
-      }
+      renderFilters();
+      renderGrid();
 
       lbClose.addEventListener('click', closeLb);
       lbPrev.addEventListener('click', function () { openLb(current - 1); });
@@ -146,6 +360,20 @@
         if (e.key === 'ArrowLeft')  openLb(current - 1);
         if (e.key === 'ArrowRight') openLb(current + 1);
       });
+
+      // Mobile touch swipe navigation inside lightbox
+      var touchStartX = 0;
+      lightbox.addEventListener('touchstart', function (e) {
+        if (e.changedTouches && e.changedTouches.length) touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      lightbox.addEventListener('touchend', function (e) {
+        if (!lightbox.classList.contains('open') || !e.changedTouches || !e.changedTouches.length) return;
+        var dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 45) {
+          if (dx < 0) openLb(current + 1);
+          else openLb(current - 1);
+        }
+      }, { passive: true });
     })();
   </script>
 
