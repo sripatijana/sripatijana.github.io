@@ -211,7 +211,6 @@
           paying closer attention to light, mountains, and quiet landscapes.
         </p>
         <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-          <span class="gallery-gear-pill">&#9673; Sony &alpha;6700 &middot; E 18&ndash;135mm</span>
           <a href="photo-curator/" id="private-curator-link" class="gallery-gear-pill" style="display:none;text-decoration:none;color:var(--accent);border-color:var(--accent);font-weight:600;">&#10022; Curate / Add Photos &rarr;</a>
         </div>
       </div>
@@ -305,7 +304,6 @@
         lbTitle.textContent = title;
         lbSub.textContent = [p.location, p.date].filter(Boolean).join(' · ');
         lbExif.textContent = [
-          p.camera,
           p.exif,
           '(' + (current + 1) + ' / ' + visibleList.length + ')'
         ].filter(Boolean).join('  ·  ');
