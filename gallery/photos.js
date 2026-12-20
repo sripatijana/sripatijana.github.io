@@ -1,5 +1,17 @@
 var GALLERY_PHOTOS = [
   {
+    thumb: "https://lh3.googleusercontent.com/d/1DcPmZ-64Hua16HM9LYYBmwiy7bvgIAez=w800",
+    full: "https://lh3.googleusercontent.com/d/1DcPmZ-64Hua16HM9LYYBmwiy7bvgIAez=w2200",
+    driveFile: "winter-light-in-lausanne-81979.webp",
+    title: "Winter Light in Lausanne 🇨🇭",
+    location: "Lausanne, Switzerland",
+    category: "Evening & Night Light",
+    camera: "Apple iPhone 16 Pro",
+    lens: "iPhone 16 Pro back triple camera 6.765mm f/1.78",
+    exif: "6.8 mm · ƒ/1.8 · 1/50 s · ISO 250",
+    date: "December 2026"
+  },
+  {
     thumb: "thumbs/lauterbrunnen-staubbach.webp",
     full: "full/lauterbrunnen-staubbach.webp",
     title: "Lauterbrunnen Valley & Staubbach Fall",

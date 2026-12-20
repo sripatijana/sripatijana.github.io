@@ -3,7 +3,7 @@
    Scope: https://sripatijana.github.io/
    ========================================================================== */
 
-const CACHE_NAME = 'chemstudio-pwa-vault-v52';
+const CACHE_NAME = 'chemstudio-pwa-vault-v54';
 
 const CORE_ASSETS = [
   '/',
@@ -104,7 +104,8 @@ self.addEventListener('fetch', (event) => {
     (req.headers.get('accept') || '').includes('text/html') ||
     url.pathname.endsWith('/') ||
     url.pathname.endsWith('.html') ||
-    url.pathname.endsWith('.json');
+    url.pathname.endsWith('.json') ||
+    url.pathname.endsWith('/photos.js');
 
   if (isHTMLOrJSON) {
     // Network-First with 3.5s timeout -> falls back immediately to offline cache
