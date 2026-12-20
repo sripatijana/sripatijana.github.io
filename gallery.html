@@ -264,6 +264,12 @@
         return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
+      function resolveGalleryUrl(raw) {
+        var s = String(raw || '');
+        if (/^https?:\/\//i.test(s) || s.indexOf('//') === 0 || s.indexOf('data:') === 0) return s;
+        return 'gallery/' + s;
+      }
+
       function renderFilters() {
         var counts = {};
         var order = [];
@@ -297,8 +303,9 @@
         if (!visibleList.length) return;
         current = (index + visibleList.length) % visibleList.length;
         var p = visibleList[current];
-        var fullSrc = 'gallery/' + (p.full || p.src);
+        var fullSrc = resolveGalleryUrl(p.full || p.src);
         var title = p.title || p.caption || '';
+        lbImg.referrerPolicy = 'no-referrer';
         lbImg.src = fullSrc;
         lbImg.alt = title;
         lbTitle.textContent = title;
@@ -325,14 +332,14 @@
 
         grid.innerHTML = '';
         visibleList.forEach(function (photo, i) {
-          var thumbSrc = 'gallery/' + (photo.thumb || photo.src);
+          var thumbSrc = resolveGalleryUrl(photo.thumb || photo.src);
           var title = photo.title || photo.caption || '';
           var li = document.createElement('li');
           li.className = 'gallery-item';
           li.setAttribute('tabindex', '0');
           li.innerHTML =
             '<div class="gallery-thumb">' +
-              '<img src="' + escapeHtml(thumbSrc) + '" alt="' + escapeHtml(title) + '" loading="lazy" decoding="async" />' +
+              '<img src="' + escapeHtml(thumbSrc) + '" alt="' + escapeHtml(title) + '" referrerpolicy="no-referrer" loading="lazy" decoding="async" />' +
               (photo.category ? '<span class="gallery-cat-chip">' + escapeHtml(photo.category) + '</span>' : '') +
             '</div>' +
             '<div class="gallery-meta">' +
