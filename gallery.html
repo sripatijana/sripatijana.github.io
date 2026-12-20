@@ -16,7 +16,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>(function(){var p=localStorage.getItem('sj_palette')||'teal';document.documentElement.setAttribute('data-palette',p);})();</script>
   <link rel="stylesheet" href="style.css?v=7" />
-  <script src="gallery/photos.js?v=2"></script>
+  <script src="gallery/photos.js?v=3"></script>
   <style>
     .gallery-head-row {
       display: flex;
@@ -267,6 +267,11 @@
         return 'gallery/' + s;
       }
 
+      function extractDriveId(u) {
+        var m = String(u || '').match(/googleusercontent\.com\/d\/([A-Za-z0-9_-]{15,})/);
+        return m ? m[1] : '';
+      }
+
       function renderFilters() {
         var counts = {};
         var order = [];
@@ -344,6 +349,16 @@
               (photo.location ? '<p class="gallery-loc">' + escapeHtml(photo.location) + '</p>' : '') +
               (photo.exif ? '<div class="gallery-exif">' + escapeHtml(photo.exif) + '</div>' : '') +
             '</div>';
+          var imgEl = li.querySelector('img');
+          var dId = extractDriveId(thumbSrc);
+          if (imgEl && dId) {
+            imgEl.addEventListener('error', function () {
+              if (!imgEl.dataset.fallback) {
+                imgEl.dataset.fallback = '1';
+                imgEl.src = 'https://drive.google.com/thumbnail?id=' + dId + '&sz=w1000';
+              }
+            });
+          }
           li.addEventListener('click', function () { openLb(i); });
           li.addEventListener('keydown', function (e) {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(i); }
@@ -403,5 +418,6 @@
   </script>
   <script data-goatcounter="https://sripatijana.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script src="site-effects.js?v=5"></script>
+  <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(function(){}); }</script>
 </body>
 </html>
